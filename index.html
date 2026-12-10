@@ -34,7 +34,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offse
 h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>[data-gx],a[href="#noi-ai"],a[href="#nhai-theo"],a[href="#xep-hang"],a[href="#quan-tri"]{display:none!important}</style>
+<style>[data-gx],a[href="#noi-ai"],a[href="#xep-hang"],a[href="#quan-tri"]{display:none!important}</style>
 </head>
 <body>
 <style>
@@ -450,7 +450,20 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 
 <script>
 {
-const LEARN=true,NOCAP=()=>Promise.resolve(null);
+const LEARN=true,NOCAP=n=>n==='dictation'?new Promise(r=>{const w=()=>D?r(webDict()):setTimeout(w,200);w()}):Promise.resolve(null);
+// nhận giọng nói của trình duyệt (thay cho capability dictation)
+function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let r=null,on=false,cb={p:()=>{},f:()=>{},s:()=>{}};
+  const st=v=>{on=v;try{cb.s({state:v?'listening':'idle'})}catch(e){}};
+  return{onPartial:f=>{cb.p=f},onFinal:f=>{cb.f=f},onState:f=>{cb.s=f},
+    start(){return new Promise((ok,no)=>{try{r=new SR();r.lang='zh-CN';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+      r.onstart=()=>{st(true);ok()};
+      r.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}
+        if(part)cb.p({text:part});if(fin)cb.f({text:fin})};
+      r.onerror=e=>{st(false);no({code:(e.error==='not-allowed'||e.error==='service-not-allowed')?'not_granted':e.error})};
+      r.onend=()=>st(false);r.start()}catch(e){st(false);no(e)}})},
+    stop(){try{r&&r.stop()}catch(e){}st(false);return Promise.resolve()}}}
+
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
@@ -653,7 +666,7 @@ $('#hq').value=SET.q||'';$('#ver2').textContent='v'+WEBVER;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!busy()){e.preventDefault();$('#hq').focus()}});
 const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'tong-quan'};
 const GROUPS={hoc:['📖 Học',[['tu-vung','Từ vựng'],['hoi-thoai','Hội thoại'],['ngu-phap','Ngữ pháp'],['cau-hay-dung','Câu hay dùng'],['bai-khoa','Bài khóa']]],
-  luyen:['✏️ Luyện tập',[['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết']]],
+  luyen:['✏️ Luyện tập',[['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết'],['nhai-theo','🗣 Nghe & lặp lại']]],
   tt:['👤 Hồ sơ',[['ho-so','👤 Hồ sơ'],['thanh-tuu','🏆 Thành tựu']]],
   on:['🔁 Ôn tập',[['moi-ngay','⏱ Học mỗi ngày'],['on-tap','Thẻ từ'],['do-vui','❓ Đố vui'],['mini-game','🎮 Mini game']]]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g][1].some(x=>x[0]===v))||v;
