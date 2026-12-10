@@ -34,6 +34,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offse
 h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>.rpb{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 30px 8px 0;text-align:left}.rpb.me{margin:0 0 8px 30px;background:var(--jadebg);border-color:transparent}.rpb small{color:var(--mut,#887);display:block;font-size:13px}.rpb .qbig{font-size:1.25em}</style>
+<style>.brm{position:fixed;inset:0;z-index:60;background:rgba(20,8,5,.55);display:flex;align-items:center;justify-content:center;padding:16px}.brm[hidden]{display:none}.brc{position:relative;background:var(--bg,#fff);color:var(--ink);border-radius:18px;padding:16px;max-width:min(440px,94vw);max-height:94vh;overflow:auto}.brc img{display:block;width:100%;border-radius:12px;margin:0 0 10px}.brc .sbx{position:absolute;top:8px;right:8px}</style>
 <style>[data-gx],a[href="#noi-ai"],a[href="#xep-hang"],a[href="#quan-tri"]{display:none!important}</style>
 </head>
 <body>
@@ -468,11 +470,12 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:''} aria-label="Nghe">${SPK}</button>`;
-const VIEWS=['tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app'];
+const VIEWS=['tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='1.15.4',BUILD='261210.39';
-const CHANGES=[['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
+const WEBVER='1.16.0',BUILD='261210.40';
+const CHANGES=[['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
 ['1.15.1','10/12/2026','261210.36',['💾 Khi tiến độ không lưu được lên tài khoản (mở bằng link chia sẻ), Tổng quan nhắc và có nút sao chép mã tiến độ để cất giữ, chuyển máy.']],
@@ -666,7 +669,7 @@ $('#hq').value=SET.q||'';$('#ver2').textContent='v'+WEBVER;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!busy()){e.preventDefault();$('#hq').focus()}});
 const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'tong-quan'};
 const GROUPS={hoc:['📖 Học',[['tu-vung','Từ vựng'],['hoi-thoai','Hội thoại'],['ngu-phap','Ngữ pháp'],['cau-hay-dung','Câu hay dùng'],['bai-khoa','Bài khóa']]],
-  luyen:['✏️ Luyện tập',[['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết'],['nhai-theo','🗣 Nghe & lặp lại']]],
+  luyen:['✏️ Luyện tập',[['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết'],['nhai-theo','🗣 Nghe & lặp lại'],['nhap-vai','🎭 Nhập vai']]],
   tt:['👤 Hồ sơ',[['ho-so','👤 Hồ sơ'],['thanh-tuu','🏆 Thành tựu']]],
   on:['🔁 Ôn tập',[['moi-ngay','⏱ Học mỗi ngày'],['on-tap','Thẻ từ'],['do-vui','❓ Đố vui'],['mini-game','🎮 Mini game']]]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g][1].some(x=>x[0]===v))||v;
@@ -674,7 +677,7 @@ function render(){const v=view(),g=groupOf(v);if(GROUPS[g])SET['lg_'+g]=v;
   document.querySelectorAll('#tabs a').forEach(a=>{const ag=a.dataset.g;a.classList.toggle('on',ag===g||(ag==='home'&&v==='tong-quan'));if(GROUPS[ag])a.setAttribute('href','#'+(SET['lg_'+ag]||GROUPS[ag][1][0][0]))});
   const sn=$('#subtabs');if(GROUPS[g]){sn.hidden=false;sn.innerHTML='<div>'+GROUPS[g][1].map(([h,l])=>`<a href="#${h}" class="${h===v?'on':''}">${l}</a>`).join('')+'</div>'}else sn.hidden=true;
   document.body.classList.toggle('nopy',SET.py==='0');
-  ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'quan-tri':vAdmin,'cai-app':vInstall})[v]();paintAv();saveLocal()}
+  ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'nhap-vai':vRole,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'quan-tri':vAdmin,'cai-app':vInstall})[v]();paintAv();saveLocal()}
 const cnt=(ids,v,f)=>ids.reduce((a,i)=>a+(rt(i,f)===v?1:0),0);
 const pct=(a,b)=>b?Math.round(a*100/b):0;
 const tzb=z=>`<b class="${z.length>=5?'l5':z.length===4?'l4':z.length===3?'l3':''}">${esc(z)}</b>`;
@@ -1050,7 +1053,7 @@ function vInfo(){app.innerHTML=`<h1 class="h2">Thông tin</h1>
   <div class="small" style="margin-top:4px">${D.w.length.toLocaleString('vi-VN')} từ vựng · ${TOP.length} chủ đề · ${DLIST.length} bài hội thoại · ${D.meta.n.q} câu luyện tập · ${D.meta.n.p} câu hay dùng · ${D.meta.n.g} điểm ngữ pháp · ${D.by.length} bài khóa Boya.</div></div></div>
  <p class="small" style="margin:-4px 0 12px"><a href="#cai-app">📲 Cài HanyuPro lên điện thoại hoặc máy tính ›</a></p><details class="ib" open><summary>Có gì mới</summary><div>${CHANGES.map(([v,d,b,L],k)=>`<p class="small" style="margin:${k?10:0}px 0 2px"><b>${v}</b> · ${d}${b?' · bản dựng '+b:''}</p><ul class="small" style="margin:0;padding-left:20px">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div></details>
  <details class="ib"><summary>Lưu & khôi phục tiến độ</summary><div>${lsDiag()}Tiến độ (đánh dấu từ Trung – Việt và Trung – Anh, ngữ pháp, câu hay dùng, hội thoại, bài luyện tập, câu ★, bài khóa đã gõ, hồ sơ và huy hiệu) được lưu ngay trên trình duyệt của máy bạn đang dùng, không cần tài khoản. Mỗi máy, mỗi trình duyệt có tiến độ riêng: muốn chuyển sang máy khác, hãy dùng mã tiến độ bên dưới. Trên điện thoại, nên thêm HanyuPro vào màn hình chính (xem 📲 Cài app) và mở từ icon đó. Trạng thái hiện tại: <b id="syncInfo">${esc($('#sync').textContent)}</b>.<p>Mỗi khi app lên phiên bản mới, app tự cất một bản sao lưu tiến độ cũ (trên máy và trên tài khoản) trước khi đổi bất cứ gì, rồi gộp sang bản mới — không xoá mục nào. Nếu thấy thiếu, bấm nút dưới để bổ sung lại từ các bản sao lưu (chỉ điền vào chỗ đang trống, không đè lên những gì bạn học sau đó).<div class="tool" style="margin-top:8px"><button class="btn" data-restore="1">Khôi phục từ bản sao lưu</button><span class="small" id="rsMsg"></span></div></p><p><b>Chuyển sang máy khác bằng mã:</b> Sao chép đoạn mã tiến độ để cất giữ, hoặc dán mã đã sao chép vào ô dưới rồi bấm "Nạp".<div class="tool" style="margin-top:8px"><button class="btn" data-copy="1">Sao chép tiến độ</button><span class="small" id="cpMsg"></span></div>
-   <textarea id="imp" style="min-height:90px;font-size:14px" placeholder="Dán mã tiến độ ở đây"></textarea><div class="tool" style="margin-top:8px"><button class="btn" data-imp="1">Nạp tiến độ</button><span class="small" id="impMsg"></span></div></p></div></details>
+   <textarea id="imp" style="min-height:90px;font-size:14px" placeholder="Dán mã tiến độ ở đây"></textarea><div class="tool" style="margin-top:8px"><button class="btn" data-imp="1">Nạp tiến độ</button><span class="small" id="impMsg"></span></div></p><p><b>Sao lưu bằng file:</b> lưu toàn bộ tiến độ thành một file nhỏ, khi cần thì chọn lại file đó để nạp.<div class="tool" style="margin-top:8px"><button class="btn" data-bkfile="1">⬇ Lưu file sao lưu</button><label class="btn" style="cursor:pointer">📂 Nạp từ file<input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden></label><span class="small" id="bkMsg"></span></div></p></div></details>
  <details class="ib"><summary>Giọng đọc</summary><div>Trang dùng giọng đọc tiếng Trung có sẵn trên máy, không cần mạng. <span id="vi2"></span><br><b>iPhone / iPad:</b> tắt chế độ Im lặng (nút Tác vụ hoặc công tắc bên hông) và tăng âm lượng — khi máy ở chế độ Im lặng, trang web không phát được giọng đọc. Nếu trong ứng dụng Claude vẫn không nghe, mở trang bằng Safari.<br>iPhone / iPad / Mac: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Trung (Trung Quốc đại lục) → tải giọng nữ (Tingting) và giọng nam (Li-mu). Windows: Settings › Time & language › Speech › Add voices › 中文(中华人民共和国). Thiếu giọng nam thì vai nam được đọc bằng giọng nữ hạ trầm.</div></details>
  <details class="ib"><summary>Cách chấm điểm</summary><div>Gõ chữ Hán: phải đúng từng chữ (bỏ qua khoảng trắng). Gõ nghĩa: đúng trọn một nghĩa, có hoặc không dấu, hòa/hoà đều được, được bỏ "con, cái, quả…" (Trung – Anh: bỏ "to, a, the").</div></details>
  <details class="ib"><summary>Nguồn dữ liệu nét chữ</summary><p class="small">Hoạt hình thứ tự nét và chấm bài tập viết dùng thư viện Hanzi Writer (giấy phép MIT) và dữ liệu nét chữ của dự án Make Me a Hanzi (Arphic Public License).</p></details>
@@ -1249,7 +1252,7 @@ function shHtml(z){const h=(SH.heard+' '+SH.part).trim();if(!h)return SH.lis?'<s
   if(!H.length)return`<div class="muted">Máy nghe được: “${esc(h)}”. Chưa nhận ra tiếng Trung, bạn hãy tự chấm bên dưới.</div>`;
   const bag={};H.forEach(c=>bag[c]=(bag[c]||0)+1);let ok=0;const sp=T.map(c=>{if(bag[c]){bag[c]--;ok++;return`<span class="ok">${esc(c)}</span>`}return`<span class="no">${esc(c)}</span>`}).join('');
   const p=pct(ok,T.length);return`<div class="small muted">Máy nghe được: <span class="zh">${esc(h)}</span></div><div class="shcmp zh">${sp}</div><b>${p>=90?'😄':p>=60?'🙂':'😕'} Khớp ${p}%</b>`}
-function shShow(){const e=$('#shHeard');if(!e||view()!=='nhai-theo')return;const d=shLine(),ln=d.l[SH.k];if(ln)e.innerHTML=shHtml(ln[1])}
+function shShow(){const e=$('#shHeard');if(e&&view()==='nhap-vai'){const t=rpTarget();if(t)e.innerHTML=shHtml(t);return}if(!e||view()!=='nhai-theo')return;const d=shLine(),ln=d.l[SH.k];if(ln)e.innerHTML=shHtml(ln[1])}
 function shPlay(slow){const d=shLine(),ln=d.l[SH.k];if(!ln)return;stopAll();const v=(d.ro[ln[0]]||{}).v||'F1',sp=SET.speed;if(slow)SET.speed=sp-6;
   const p=speak(ln[1],v[0],(+v[1]||1)-1);if(slow)setTimeout(()=>{SET.speed=sp},60);return p}
 function vShadow(){const d=shLine();
@@ -1456,7 +1459,7 @@ function profHero(full){const s=stats(),lv=lvlOf(s.xp),n=ACHL.filter(a=>ST.ach[a
     <div class="phs"><span>🧭 <b>HSK ${LV()}</b></span><span>🔥 <b>${s.sk.cur}</b> ngày liên tiếp</span><span>🏅 <b>${n}</b>/${ACHL.length} huy hiệu</span><span>📚 <b>${s.wm.toLocaleString('vi-VN')}</b> từ đã thuộc</span><span>🧊 <b>${fzInfo().held}</b> lượt nghỉ</span>${p.hsk?`<span>🎯 HSK ${esc(String(p.hsk))}${ex!=null&&ex>=0?`: còn <b>${ex}</b> ngày`:''}</span>`:''}</div></div>
    ${show.length?`<div class="phb">${show.map(a=>`<a href="#thanh-tuu" class="phbd" title="${esc(a[3])}"><span>${a[1]}</span><small>${esc(a[2])}</small></a>`).join('')}</div>`:`<a class="phbd empty" href="#thanh-tuu"><span>🏆</span><small>Mở huy hiệu đầu tiên</small></a>`}</section>`}
 function vProfile(){const p=PF(),got=ACHL.filter(a=>ST.ach[a[0]]),sh=showList().map(a=>a[0]);
-  app.innerHTML=`<h1 class="h2">Hồ sơ của bạn</h1>${profHero(true)}
+  app.innerHTML=`<h1 class="h2">Hồ sơ của bạn</h1>${profHero(true)}<div class="tool" style="justify-content:center;margin:-4px 0 14px"><button class="btn pri" data-brag="1">📤 Khoe tiến độ</button></div>
   <div class="pgrid">
    <section class="pbox"><h3>👤 Tên & châm ngôn</h3><form class="pform" id="pfForm"><label>Tên hiển thị<input type="text" id="pfName" maxlength="40" value="${esc(NM())}" autocomplete="nickname" placeholder="Tên của bạn"></label>
      <label>Châm ngôn / lời tự nhắc<input type="text" id="pfMotto" maxlength="80" value="${esc(p.motto||'')}" placeholder="每天进步一点点 – Mỗi ngày tiến bộ một chút"></label><button class="btn pri">Lưu</button> <span class="small muted" id="pfMsg"></span></form></section>
@@ -1589,7 +1592,7 @@ function vAdmin(){if(!OWNER){app.innerHTML=`<h1 class="h2">Quản trị</h1><p c
   <h2 class="ph2">🗓 Dịp sắp tới (120 ngày)</h2><div class="ptab">${up.map(x=>{const T=SEASONS.find(s=>s[0]===x.k)||SEASONS[0];return`<div class="occ"><span class="oci">${T[2]}</span><span><b>${esc(x.n)}</b><small>${dm(x.ds)}/${x.ds.slice(0,4)} · ${x.left>0?'còn '+x.left+' ngày':x.left===0?'hôm nay':'đang diễn ra'} · nên đổi trước ${x.lead} ngày</small></span><span class="tool" style="margin:0"><button class="btn" data-sprev="${x.k}">Xem trước</button><button class="btn pri" data-sset="${x.k}" ${o.k===x.k?'disabled':''}>${o.k===x.k?'Đang dùng':'Áp dụng'}</button></span></div>`}).join('')}</div>
   <h2 class="ph2">Tất cả giao diện</h2><div class="sgrid">${SEASONS.map(T=>`<div class="scard ${o.k===T[0]?'on':''}"><div class="ssw" style="background:${T[5]||'linear-gradient(120deg,#8f1f15,#c62f22 55%,#dc5a2c)'}"><span>${T[2]}</span>${T[6]?`<em>${T[6]}${T[6]}${T[6]}</em>`:''}</div><b>${esc(T[1])}</b><small>${esc(T[7]||'Giao diện đỏ son quen thuộc')}</small>
     <span class="tool" style="margin:6px 0 0"><button class="btn" data-sprev="${T[0]}">Xem trước</button><button class="btn pri" data-sset="${T[0]}" ${o.k===T[0]?'disabled':''}>${o.k===T[0]?'Đang dùng':'Áp dụng'}</button></span></div>`).join('')}</div>
-  <p class="small muted">Lịch Tết, Giỗ Tổ và Trung thu tính theo âm lịch, đã có sẵn đến năm 2030. Người học chưa đăng nhập claude.ai sẽ thấy giao diện mặc định.</p>`}
+  <p class="small muted">Lịch Tết, Giỗ Tổ và Trung thu tính theo âm lịch, đã có sẵn đến năm 2030. Người học chưa đăng nhập claude.ai sẽ thấy giao diện mặc định. Website HanyuPro tự nhận giao diện bạn duyệt ở đây trong vòng một ngày.</p>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sprev],[data-sset],[data-sbx]');if(!t)return;const ds=t.dataset;
   if(ds.sprev!=null){SPREV=ds.sprev==='__off'?null:ds.sprev;applySeason();if(SPREV!=null&&view()!=='tong-quan')go('tong-quan');else render();scrollTo(0,0);return}
   if(ds.sset!=null){if(!OWNER)return;setSeason(ds.sset,ds.sset===(SET.season||{}).k?(SET.season||{}).msg:'');return}
@@ -1733,6 +1736,83 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().ca
 addEventListener('pagehide',()=>saveLocal());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLocal()});
 function lsDiag(){const f=t=>t?new Date(t).toLocaleString('vi-VN'):'chưa có';const sv=LDI.sv;
   return `<p class="small"><b>🔎 Kiểm tra lưu trên máy này:</b> bộ nhớ trình duyệt ${LSD.ls?'✓ ghi được':'✗ không ghi được'} · bản lưu thứ hai ${LSD.idb===null?'đang kiểm tra':LSD.idb?'✓ có':'✗ không dùng được'} · đã mở trang này <b>${LSD.opens}</b> lần · lần mở trước: ${esc(f(LSD.prev))}${LSD.rest?` · vừa nạp lại ${LSD.rest} mục từ bản lưu thứ hai`:''} · nơi lưu: ${esc(LSD.origin.replace(/^https?:\/\//,''))}<br>📥 Lúc mở trang: tìm thấy tiến độ ${LDI.len<0?'KHÔNG CÓ':esc((LDI.len/1024).toFixed(1))+' KB'}, nạp được ${LDI.k} mục${LDI.err?' · '+esc(LDI.err):''}<br>📤 Lần lưu cuối của lần mở trước: ${sv?esc(f(sv.t))+', '+sv.n+' mục, '+esc((sv.len/1024).toFixed(1))+' KB'+(sv.er?' · LỖI: '+esc(sv.er):' · không lỗi'):'chưa có'} · hiện có ${keysOf(ST).length} mục</p>`}
+// ---------- (1.16) 🎭 Nhập vai hội thoại ----------
+const RP={no:null,me:'',k:0,on:false,sc:[],hint:0,tok:0};
+function rpDlg(){const d=DL[RP.no]||DL[SET.dlg]||DLIST[0];if(RP.no!==d.no){RP.no=d.no;RP.k=0;RP.on=false;RP.sc=[]}const ro=Object.keys(d.ro);if(!ro.includes(RP.me))RP.me=ro[1]||ro[0];return d}
+function rpTarget(){const d=rpDlg(),ln=d.l[RP.k];return RP.on&&ln&&ln[0]===RP.me?ln[1]:''}
+function rpMatch(z,h){const T=[...z].filter(c=>HAN.test(c)),H=[...(h||'')].filter(c=>HAN.test(c));if(!T.length||!H.length)return null;const bag={};H.forEach(c=>bag[c]=(bag[c]||0)+1);let ok=0;T.forEach(c=>{if(bag[c]){bag[c]--;ok++}});return pct(ok,T.length)}
+function rpVoice(d,r){const v=(d.ro[r]||{}).v||'F1';return[v[0],(+v[1]||1)-1]}
+function vRole(){const d=rpDlg(),ro=Object.keys(d.ro),tok=++RP.tok,nm=r=>esc((d.ro[r]||{}).t||r);
+  const head=`<h1 class="h2">🎭 Nhập vai hội thoại</h1><p class="lead">Chọn bài và vai của bạn. App đọc lời người kia; đến lượt bạn, nhìn nghĩa tiếng Việt rồi nói câu tiếng Trung${DICT?' (bấm 🎙 để máy nghe và chấm)':''}. Cần thì bấm 💡 để xem gợi ý.</p>
+   <div class="tool"><select id="rpSel" aria-label="Bài hội thoại">${dlgOpts(d.no)}</select></div>
+   <div class="tool">${ro.map(r=>`<button class="btn${r===RP.me?' pri':''}" data-rpme="${esc(r)}">Tôi là ${nm(r)}</button>`).join('')}</div>`;
+  if(!RP.on){const mine=d.l.filter(l=>l[0]===RP.me).length;
+    app.innerHTML=head+`<div class="fc"><h2>${esc(d.ti)}</h2><p class="muted">${d.l.length} câu · bạn nói ${mine} câu (vai ${nm(RP.me)}).${RP.sc.length?` Lần trước: khớp trung bình ${Math.round(RP.sc.reduce((a,b)=>a+b,0)/RP.sc.length)}%.`:''}</p><div class="tool" style="justify-content:center"><button class="btn pri big" data-rpstart="1">▶ Bắt đầu nhập vai</button></div></div>`;return}
+  if(RP.k>=d.l.length){const av=RP.sc.length?Math.round(RP.sc.reduce((a,b)=>a+b,0)/RP.sc.length):0;RP.on=false;
+    app.innerHTML=head+`<div class="fc"><h2>${av>=85?'🌟 Xuất sắc!':av>=60?'👏 Tốt lắm!':'💪 Cố lên!'}</h2><p>Bạn đã nói ${RP.sc.length} câu · khớp trung bình <b>${av}%</b>.</p><p class="muted small">Đã nhập vai tổng cộng ${(ST.ga||{}).rp||0} lần.</p><div class="tool" style="justify-content:center"><button class="btn pri" data-rpstart="1">Làm lại</button>${ro.length>1?`<button class="btn" data-rpswap="1">Đổi vai</button>`:''}${DL[d.no+1]?`<button class="btn" data-rpgo="${d.no+1}">Bài tiếp →</button>`:''}</div></div>`;return}
+  const ln=d.l[RP.k],mineL=ln[0]===RP.me,prev=d.l.slice(Math.max(0,RP.k-2),RP.k);
+  const hist=prev.map(l=>`<div class="rpb ${l[0]===RP.me?'me':''}"><small>${nm(l[0])}</small><div class="zh">${esc(l[1])}</div></div>`).join('');
+  if(!mineL){app.innerHTML=head+`<div class="prog">Câu ${RP.k+1}/${d.l.length}</div><div class="qcard">${hist}<div class="rpb"><small>${nm(ln[0])} đang nói…</small><div class="qbig zh">${esc(ln[1])}</div><div class="py">${esc(ln[2])}</div><div class="muted">${esc(ln[3])}</div></div><div class="tool" style="justify-content:center"><button class="btn" data-rpnext="skip">⏭ Bỏ qua</button></div></div>`;
+    const [g,a]=rpVoice(d,ln[0]);Promise.all([speak(ln[1],g,a),wait(900)]).then(()=>{if(tok===RP.tok&&view()==='nhap-vai'){RP.k++;render()}});return}
+  const h=RP.hint;
+  app.innerHTML=head+`<div class="prog">Câu ${RP.k+1}/${d.l.length} · lượt của bạn</div><div class="qcard">${hist}<div class="rpb me"><small>Bạn (${nm(RP.me)}) hãy nói:</small><div class="qbig">${esc(ln[3])}</div>${h>=1?`<div class="py">${esc(ln[2])}</div>`:''}${h>=2?`<div class="zh" style="font-size:1.4em">${esc(ln[1])}</div>`:''}</div>
+   <div class="tool" style="justify-content:center">${DICT?`<button class="btn pri" data-shmic="1" id="shMic">${SH.lis?'⏹ Dừng':'🎙 Nói'}</button>`:''}${h<2?`<button class="btn" data-rphint="1">💡 Gợi ý ${h?'chữ Hán':'pinyin'}</button>`:''}<button class="btn" data-rplisten="1">🔊 Nghe mẫu</button></div>
+   <div id="shHeard">${shHtml(ln[1])}${SH.err?`<div class="small muted">${esc(SH.err)}</div>`:''}</div>
+   <p class="small muted" style="text-align:center;margin:4px 0">${DICT?'Nói xong thì bấm Tiếp, hoặc tự chấm:':'Nói to câu đó rồi tự chấm:'}</p><div class="fcbtn">${DICT?`<button class="btn pri" data-rpnext="mic">Tiếp ➜</button>`:''}<button class="btn" data-rpr="40">😕 Chưa được</button><button class="btn" data-rpr="70">🙂 Khá</button><button class="btn jade" data-rpr="100">😄 Tốt</button></div></div>`}
+function rpAdvance(score){const d=rpDlg();if(DICT&&SH.lis)DICT.stop().catch(()=>{});if(score!=null)RP.sc.push(score);RP.k++;RP.hint=0;SH.heard='';SH.part='';SH.err='';
+  if(RP.k>=d.l.length){ST.ga.rp=(ST.ga.rp||0)+1;tqAdd('q');touch(['ga:rp','tq:'+today()])}render()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rpme],[data-rpstart],[data-rpnext],[data-rpr],[data-rphint],[data-rplisten],[data-rpswap],[data-rpgo]');if(!t)return;const ds=t.dataset;
+  if(ds.rpme){RP.me=ds.rpme;RP.on=false;RP.sc=[];stopAll();render();return}
+  if(ds.rpstart){RP.on=true;RP.k=0;RP.sc=[];RP.hint=0;SH.heard='';SH.part='';SH.err='';render();return}
+  if(ds.rpswap){const ro=Object.keys(rpDlg().ro);RP.me=ro[(ro.indexOf(RP.me)+1)%ro.length];RP.on=true;RP.k=0;RP.sc=[];render();return}
+  if(ds.rpgo){RP.no=+ds.rpgo;RP.on=false;render();return}
+  if(ds.rphint){RP.hint++;render();return}
+  if(ds.rplisten){const d=rpDlg(),ln=d.l[RP.k];if(ln){stopAll();const [g,a]=rpVoice(d,ln[0]);speak(ln[1],g,a)}return}
+  if(ds.rpr){rpAdvance(+ds.rpr);return}
+  if(ds.rpnext==='skip'){stopAll();RP.tok++;RP.k++;render();return}
+  if(ds.rpnext==='mic'){const m=rpMatch(rpTarget(),(SH.heard+' '+SH.part).trim());rpAdvance(m==null?0:m);return}});
+document.addEventListener('change',e=>{if(e.target.id==='rpSel'){RP.no=+e.target.value;RP.on=false;RP.sc=[];stopAll();render()}});
+// ---------- (1.16) 📤 Ảnh khoe tiến độ + 💾 sao lưu bằng file ----------
+function saveBlob(blob,name,msgEl,okMsg){const m=t=>{const e=$(msgEl);if(e)e.textContent=t};
+  if(DLS){blob.arrayBuffer().then(b=>DLS.save({filename:name,data:new Uint8Array(b)})).then(()=>m(okMsg)).catch(er=>m(er&&er.code==='declined'?'Bạn đã huỷ.':'Không lưu được ở đây, hãy mở trang trên trình duyệt.'));return}
+  try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m(okMsg)}catch(er){m('Không lưu được ở đây.')}}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function loadImg(src){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src})}
+async function bragCanvas(){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const s=stats(),lv=lvlOf(s.xp),n=ACHL.filter(a=>ST.ach[a[0]]).length,k=rankOf(n),Rk=RANKS[k],F='"Be Vietnam Pro",system-ui,sans-serif',Z='"Noto Serif SC","Noto Sans SC",serif';
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#d23a2a');g.addColorStop(1,'#8f1d14');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=2;for(let x=0;x<=W;x+=90){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<=H;y+=90){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  const lg=await loadImg(document.querySelector('img.seal')?document.querySelector('img.seal').src:'logo.svg');if(lg)c.drawImage(lg,80,80,120,120);
+  c.fillStyle='#fff';c.font=`800 56px ${F}`;c.fillText('HanyuPro',224,140);c.font=`500 34px ${F}`;c.fillStyle='rgba(255,255,255,.85)';c.fillText('汉语 · Tự học tiếng Trung',226,188);
+  c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.arc(W/2,470,170,0,7);c.fill();c.strokeStyle='#f3c35b';c.lineWidth=8;c.beginPath();c.arc(W/2,470,170,0,7);c.stroke();
+  c.fillStyle='#fff';c.textAlign='center';c.font=`900 150px ${Z}`;c.fillText(Rk[1],W/2,522);
+  c.font=`800 64px ${F}`;const nm=(NM()||'Người học').slice(0,28);c.fillText(nm,W/2,730);
+  c.font=`600 40px ${F}`;c.fillStyle='#ffe3a3';c.fillText(`${Rk[2]} · Cấp ${lv.L} · ${rank(lv.L)}`,W/2,800);
+  const box=[['🔥',s.sk.cur,'ngày liên tiếp'],['📚',s.wm,'từ đã thuộc'],['🏅',n,'huy hiệu'],['⭐',s.xp,'điểm kinh nghiệm']];
+  box.forEach((b,i)=>{const x=80+(i%2)*470,y=870+Math.floor(i/2)*190;c.fillStyle='rgba(255,255,255,.13)';rr(c,x,y,450,165,28);c.fill();
+    c.textAlign='left';c.font=`56px ${F}`;c.fillStyle='#fff';c.fillText(b[0],x+30,y+100);c.font=`800 64px ${F}`;c.fillText(Number(b[1]).toLocaleString('vi-VN'),x+120,y+90);c.font=`500 30px ${F}`;c.fillStyle='rgba(255,255,255,.85)';c.fillText(b[2],x+122,y+135)});
+  c.textAlign='center';c.fillStyle='#fff';c.font=`600 34px ${F}`;c.fillText('Học tiếng Trung miễn phí cùng HanyuPro',W/2,1290-20);
+  c.font=`500 28px ${F}`;c.fillStyle='rgba(255,255,255,.8)';c.fillText(APPURL.replace(/^https?:\/\//,'').replace(/\/index\.html$/,'').replace(/\/$/,''),W/2,1310);
+  return cv}
+const BR={url:'',blob:null,msg:''};
+function bragModal(){let m=$('#brM');if(!m){m=document.createElement('div');m.id='brM';m.className='brm';m.setAttribute('role','dialog');document.body.appendChild(m)}
+  const canShare=!!(navigator.canShare&&BR.blob&&navigator.canShare({files:[new File([BR.blob],'HanyuPro.png',{type:'image/png'})]}));
+  m.innerHTML=`<div class="brc"><button class="sbx" data-brx="1" aria-label="Đóng">✕</button><h3 style="margin:0 0 8px">📤 Khoe tiến độ</h3>${BR.url?`<img src="${BR.url}" alt="Ảnh tiến độ HanyuPro">`:'<p class="muted">Đang tạo ảnh…</p>'}
+   <div class="tool" style="justify-content:center">${canShare?'<button class="btn pri" data-brs="1">📤 Gửi qua Zalo, Facebook…</button>':''}<button class="btn${canShare?'':' pri'}" data-brd="1">⬇ Lưu ảnh</button></div><p class="small muted" style="text-align:center;margin:6px 0 0" id="brMsg">${esc(BR.msg)||'Trên điện thoại: nhấn giữ ảnh để lưu hoặc chia sẻ.'}</p></div>`;m.hidden=false}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-brag],[data-brx],[data-brs],[data-brd],[data-bkfile],#brM');if(!t)return;const ds=t.dataset;
+  if(t.id==='brM'){if(e.target===t)t.hidden=true;return}
+  if(ds.brx){$('#brM').hidden=true;return}
+  if(ds.brag){BR.url='';BR.msg='';bragModal();try{await (document.fonts&&document.fonts.ready);const cv=await bragCanvas();BR.blob=await new Promise(r=>cv.toBlob(r,'image/png'));BR.url=cv.toDataURL('image/png')}catch(er){BR.msg='Không tạo được ảnh.'}bragModal();return}
+  if(ds.brs){try{await navigator.share({files:[new File([BR.blob],'HanyuPro.png',{type:'image/png'})],text:'Mình đang học tiếng Trung với HanyuPro! '+APPURL})}catch(er){}return}
+  if(ds.brd){if(BR.blob)saveBlob(BR.blob,'HanyuPro-tien-do.png','#brMsg','✓ Đã lưu ảnh.');return}
+  if(ds.bkfile){const d=new Date(),code=JSON.stringify({app:'thtt',st:ST,at:Date.now()});saveBlob(new Blob([code],{type:'application/json'}),`HanyuPro-sao-luu-${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}.json`,'#bkMsg','✓ Đã lưu file sao lưu.');return}});
+document.addEventListener('change',e=>{if(e.target.id!=='bkIn')return;const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{const ta=$('#imp');if(ta){ta.value=String(rd.result||'');const b=document.querySelector('[data-imp]');if(b)b.click();const im=$('#impMsg'),bm=$('#bkMsg');if(bm&&im)bm.textContent=im.textContent.replace('Mã','File')}};rd.readAsText(f)});
+// ---------- (web) giao diện dịp lễ do admin duyệt trên artifact ----------
+function webTheme(){fetch('theme.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
+  const nv={k:SEASONS.some(x=>x[0]===o.k)?String(o.k||''):'',msg:String(o.msg||'').slice(0,140),at:+o.at||0},old=SET.season||{};
+  SET.season=nv;saveLocal();if(old.k!==nv.k||old.msg!==nv.msg){applySeason();if(D&&!busy()&&view()==='tong-quan')render()}}).catch(()=>{})}
+webTheme();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')webTheme()});
 // ---------- tải dữ liệu ----------
 (async()=>{try{const res=await fetch('data.json');const tot=+res.headers.get('Content-Length')||0;const rd=res.body.getReader();let got=0;const parts=[];
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#loading').textContent=`Đang tải dữ liệu học… ${(got/1048576).toFixed(1)} MB${tot?' / '+(tot/1048576).toFixed(1)+' MB':''}`}
@@ -1777,8 +1857,9 @@ function lsDiag(){const f=t=>t?new Date(t).toLocaleString('vi-VN'):'chưa có';c
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='1.15.4+0c8cb516';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='1.16.0+c26dc439';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
