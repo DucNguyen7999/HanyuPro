@@ -2235,7 +2235,7 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='2.0.0-beta.8+3ce5530d';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.0.0-beta.8+6c4dc9af';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
