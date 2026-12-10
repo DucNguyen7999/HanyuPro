@@ -53,7 +53,7 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 #auM{z-index:80}
 #bnMe{position:relative}#bnMe.nl::after{content:"";position:absolute;top:3px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:#f59f00;border:2px solid var(--card)}#bnMe.cl::after{content:"☁";position:absolute;top:0;left:calc(50% + 6px);width:15px;height:15px;border-radius:50%;background:#2f9d7e;color:#fff;font-size:9px;display:grid;place-items:center;border:2px solid var(--card)}
 </style>
-<style>[data-gx],a[href="#noi-ai"],a[href="#xep-hang"]{display:none!important}</style>
+<style>a[href="#xep-hang"]{display:none!important}</style>
 </head>
 <body>
 <style>
@@ -427,6 +427,7 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 @keyframes zglow{50%{filter:drop-shadow(0 0 14px rgba(255,214,110,.85)) drop-shadow(0 2px 6px rgba(0,0,0,.35))}}
 .fpy{display:block;font-size:15px;opacity:.95;font-style:italic}
 .ftx .fvn{display:block;font-size:clamp(26px,4.6vw,40px);font-weight:800;line-height:1.15;margin:6px 0 2px;letter-spacing:.01em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}.flag{display:block;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.scard.sflash{outline:3px solid var(--gold);outline-offset:2px;animation:sfl 1s ease-in-out 2}@keyframes sfl{50%{outline-color:transparent}}
 .ftx p{margin:10px 0 0;font-size:15.5px;max-width:60ch;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .fws{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .fwd{font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .15s,transform .15s;min-height:44px}
@@ -472,7 +473,17 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 
 <script>
 {
-const LEARN=true,NOCAP=n=>n==='dictation'?new Promise(r=>{const w=()=>D?r(webDict()):setTimeout(w,200);w()}):n==='db'?webDB():n==='user'?webUser():Promise.resolve(null);
+const LEARN=true,NOCAP=n=>n==='dictation'?new Promise(r=>{const w=()=>D?r(webDict()):setTimeout(w,200);w()}):n==='db'?webDB():n==='user'?webUser():n==='sample'?Promise.resolve(webSample()):Promise.resolve(null);
+// (2.0) Luyện nói với AI trên web: Google Gemini (Firebase AI Logic, gói miễn phí), cần đăng nhập, giới hạn lượt/ngày mỗi máy
+const AIDAY=40;
+const aiUsed=()=>{let q={};try{q=JSON.parse(localStorage.getItem('hp-aiq')||'{}')}catch(e){}return q.d===today()?(+q.n||0):0};
+function webSample(){return async prompt=>{await new Promise(r=>window.FB?r():addEventListener('fbready',r,{once:true}));await FB.ready;
+  if(!FB.auth.currentUser)throw{code:'need_login'};const n=aiUsed();if(n>=AIDAY)throw{code:'quota_day'};let t;
+  try{t=await FB.ai(String(prompt))}catch(e){const m=String(e&&((e.code||'')+' '+(e.message||e)));console.warn('AI',m);throw{code:/429|RESOURCE_EXHAUSTED|quota/i.test(m)?'quota':/api-not-enabled|403|PERMISSION|disabled|has not been used|API_KEY_SERVICE_BLOCKED/i.test(m)?'off':'err'}}
+  try{localStorage.setItem('hp-aiq',JSON.stringify({d:today(),n:n+1}))}catch(e){}return{text:t}}}
+function webAIErr(c){return c==='need_login'?'Hãy đăng nhập (bấm ảnh đại diện góc trên) để dùng AI miễn phí.':c==='quota_day'?'Hôm nay bạn đã dùng hết '+AIDAY+' lượt AI trên máy này. Mai quay lại nhé!':c==='quota'?'AI miễn phí đang quá tải hoặc đã hết lượt chung hôm nay. Thử lại sau ít phút hoặc ngày mai nhé.':c==='off'?'AI chưa được bật trên máy chủ. Quản trị viên cần bật Firebase AI Logic.':''}
+function webAINote(){const u=window.FB&&FB.auth&&FB.auth.currentUser;
+  return(u?'':'<div class="expl bad">🔐 Hãy <b>đăng nhập</b> để luyện nói với AI (miễn phí). <button class="btn pri" data-auopen="1">Đăng nhập</button></div>')+`<p class="small muted">AI do Google Gemini cung cấp miễn phí · còn ${Math.max(0,AIDAY-aiUsed())}/${AIDAY} lượt hôm nay trên máy này. Đừng nhập thông tin cá nhân vào cuộc trò chuyện.</p>`}
 // nhận giọng nói của trình duyệt (thay cho capability dictation)
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
   let r=null,on=false,cb={p:()=>{},f:()=>{},s:()=>{}};
@@ -606,8 +617,8 @@ const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:'
 const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='2.0.0-beta.4',BUILD='beta.4';
-const CHANGES=[['2.0.0-beta.4','10/12/2026','beta.4',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 10 bậc, thêm 翰林 Hàn lâm và 大学士 Đại học sĩ.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='2.0.0-beta.5',BUILD='beta.5';
+const CHANGES=[['2.0.0-beta.5','10/12/2026','beta.5',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 10 bậc, thêm 翰林 Hàn lâm và 大学士 Đại học sĩ.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (miễn phí, cần đăng nhập, 40 lượt/ngày).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -802,7 +813,7 @@ $('#hq').value=SET.q||'';$('#ver2').textContent='v'+WEBVER;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!busy()){e.preventDefault();$('#hq').focus()}});
 const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'tong-quan'};
 const GROUPS={hoc:['📖 Học',[['phat-am','🔤 Phát âm'],['tu-vung','Từ vựng'],['hoi-thoai','Hội thoại'],['ngu-phap','Ngữ pháp'],['cau-hay-dung','Câu hay dùng'],['bai-khoa','Bài khóa']]],
-  luyen:['✏️ Luyện tập',[['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết'],['nhai-theo','🗣 Nghe & lặp lại'],['nhap-vai','🎭 Nhập vai']]],
+  luyen:['✏️ Luyện tập',[['noi-ai','🤖 Luyện nói với AI'],['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết'],['nhai-theo','🗣 Nghe & lặp lại'],['nhap-vai','🎭 Nhập vai']]],
   tt:['👤 Hồ sơ',[['ho-so','👤 Hồ sơ'],['tien-do','📊 Tiến độ'],['thanh-tuu','🏆 Thành tựu']]],
   on:['🔁 Ôn tập',[['moi-ngay','⏱ Học mỗi ngày'],['on-tap','Thẻ từ'],['do-vui','❓ Đố vui'],['mini-game','🎮 Mini game']]]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g][1].some(x=>x[0]===v))||v;
@@ -1594,7 +1605,7 @@ async function aiAsk(kind){if(!SAMPLE){AI.err='Trình duyệt này chưa dùng �
     else{const last=AI.msgs[AI.msgs.length-1];if(last&&last.r==='me'&&o.fix&&typeof o.fix==='object')last.fix={ok:!!o.fix.ok,zh:S_(o.fix.zh),py:S_(o.fix.py),note:S_(o.fix.note)};
       AI.msgs.push({r:'ai',zh:S_(o.zh),py:S_(o.py),vi:S_(o.vi),hint:(Array.isArray(o.hint)?o.hint:[]).slice(0,3).map(h=>({zh:S_(h&&h.zh),py:S_(h&&h.py),vi:S_(h&&h.vi)}))});AI.end=!!o.end;
       if(SET.aispk!==0&&o.zh)setTimeout(()=>{if(view()==='noi-ai'){stopAll();speak(String(o.zh),'F')}},80)}}
-  catch(e){const c=e&&e.code;AI.err=c==='not_granted'?'Bạn chưa cho phép app hỏi Claude. Bấm Thử lại để cho phép.':c==='rate_limited'?'AI đang bận, hãy đợi một lát rồi bấm Thử lại.':'Chưa nhận được câu trả lời của AI. Bấm Thử lại.';AI.retry=kind}
+  catch(e){const c=e&&e.code;AI.err=webAIErr(c)||(c==='not_granted'?'Bạn chưa cho phép app hỏi Claude. Bấm Thử lại để cho phép.':c==='rate_limited'?'AI đang bận, hãy đợi một lát rồi bấm Thử lại.':'Chưa nhận được câu trả lời của AI. Bấm Thử lại.');AI.retry=kind}
   AI.busy=false;SET.aic=AI;saveLocal();if(view()==='noi-ai'){render();const el=$('#aiIn');if(el&&matchMedia('(pointer:fine)').matches)el.focus({preventScroll:true})}aiScroll()}
 function aiScroll(){const c=$('#aiChat');if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function aiStart(sc){const s=AISC.find(x=>x[0]===sc);if(!s)return;const lv=s[3]||AIlv();Object.assign(AI,{on:true,sc,lv,msgs:[],busy:false,err:'',sum:null,end:false,dbuf:'',words:aiWords(lv)});SET.aic=AI;aiAsk('turn')}
@@ -1606,7 +1617,7 @@ function meBubble(m){const f=m.fix;return`<div class="aib me"><div>${esc(m.t)}</
 function vAI(){const head=`<h1 class="h2">🤖 Luyện nói với AI</h1>`,G=ST.ga||{},B=aiBest();
   if(!AI.on){const lv=AIlv(),L=AILV.find(x=>x[0]===lv),list=AISC.filter(s=>s[3]===lv||s[3]===0),done=list.filter(s=>s[3]&&(B[s[0]]||0)>=6).length;
     app.innerHTML=head+`<p class="lead">Chọn cấp và tình huống, nhập vai rồi trò chuyện bằng tiếng Trung. AI nói đúng độ khó của cấp bạn chọn, trả lời kèm pinyin và nghĩa, đọc to câu trả lời, sửa nhẹ nhàng câu bạn nói chưa đúng và gợi ý câu đáp.</p>
-    ${SAMPLE_OK===false?'<p class="expl bad">Trình duyệt này chưa dùng được AI. Hãy mở app trên claude.ai và đăng nhập.</p>':''}
+    ${webAINote()}
     <div class="ailvs">${AILV.map(([n,t,sub,ds])=>{const ls=AISC.filter(s=>s[3]===n),d=ls.filter(s=>(B[s[0]]||0)>=6).length;return`<button data-ailv="${n}" class="ailv ${n===lv?'on':''}"><b>${t}</b><span>${sub}</span><small>${d}/${ls.length} tình huống</small></button>`}).join('')}</div>
     <p class="small muted">${esc(L[1]+' · '+L[3])}. Hoàn thành ${done}/${list.length-1} tình huống của cấp này (đạt từ 6 điểm).${!SET.ailv?` Cấp đang theo trình độ HSK ${LV()} trong hồ sơ.`:''}</p>
     <div class="aisc">${list.map(s=>{const b=B[s[0]];return`<button class="aiscb ${b>=6?'ok':''}" data-aisc="${s[0]}"><span class="gi">${s[1]}</span><b>${esc(s[2])}</b><small>Bạn là ${esc(s[5])} · AI là ${esc(s[4])}</small><small class="muted">🎯 ${esc(s[6])}</small>${b?`<small class="aist">${stars(b)} ${b}/10</small>`:''}</button>`}).join('')}</div>
@@ -1751,7 +1762,7 @@ function lvCard(){const k=LV(),M=HSKMAP[k],ids=lvWords(k),kn=cnt(ids,3),n=lvNext
     ${n.tp?`<button class="lvs" data-gotp="${n.tp[1]}"><span>📗</span><b>Từ vựng</b><small>${esc(n.tp[0].n)} · ${cnt(n.tp[0].w,3)}/${n.tp[0].w.length}</small></button>`:''}
     ${n.dl?`<button class="lvs" data-godlg="${n.dl.no}"><span>💬</span><b>Hội thoại</b><small>${esc(n.dl.ti)}</small></button>`:''}
     ${n.gs!=null?`<button class="lvs" data-gogr="${n.gs}"><span>🧩</span><b>Ngữ pháp</b><small>${esc(D.g[n.gs].s.replace(/\s*\(BỔ SUNG theo HSK\)/,''))} · ${gDone(n.gs)}/${D.g[n.gs].i.length}</small></button>`:''}
-    <a class="lvs" href="#noi-ai"><span>🤖</span><b>Nói với AI</b><small>Tình huống ${AILV.find(x=>x[0]===Math.min(5,k))[1]}</small></a>
+    <a class="lvs" href="#noi-ai"><span>🤖</span><b>Luyện nói với AI</b><small>Tình huống ${AILV.find(x=>x[0]===Math.min(5,k))[1]}</small></a>
     <button class="lvs" data-goquiz="1"><span>❓</span><b>Đố vui</b><small>10 câu từ vựng HSK ${k}</small></button></div></section>`}
 const dailyN=()=>{const k=LV(),g=SET.dgoal||10;return k<=2?(g>=15?8:5):k<=4?(g>=15?10:6):(g>=15?12:8)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-setlv],[data-gotp],[data-godlg],[data-gogr],[data-goquiz]');if(!t)return;const ds=t.dataset;
@@ -1831,11 +1842,11 @@ function vAdmin(){if(!OWNER){app.innerHTML=`<h1 class="h2">Quản trị</h1><p c
   <section class="pbox"><h3>Đang dùng: ${cur[2]} ${esc(cur[1])}</h3><form class="pform row" id="smForm"><input type="text" id="smIn" maxlength="140" value="${esc(o.msg||'')}" placeholder="Lời chào riêng (để trống = dùng lời chào có sẵn của giao diện)"><button class="btn pri">Lưu lời chào</button></form>
    ${o.k?`<p style="margin:10px 0 0"><button class="btn" data-sset="">Về giao diện mặc định</button></p>`:''}</section>
   <h2 class="ph2">🗓 Dịp sắp tới (120 ngày)</h2><div class="ptab">${up.map(x=>{const T=SEASONS.find(s=>s[0]===x.k)||SEASONS[0];return`<div class="occ"><span class="oci">${T[2]}</span><span><b>${esc(x.n)}</b><small>${dm(x.ds)}/${x.ds.slice(0,4)} · ${x.left>0?'còn '+x.left+' ngày':x.left===0?'hôm nay':'đang diễn ra'} · nên đổi trước ${x.lead} ngày</small></span><span class="tool" style="margin:0"><button class="btn" data-sprev="${x.k}">Xem trước</button><button class="btn pri" data-sset="${x.k}" ${o.k===x.k?'disabled':''}>${o.k===x.k?'Đang dùng':'Áp dụng'}</button></span></div>`}).join('')}</div>
-  <h2 class="ph2">Tất cả giao diện</h2><div class="sgrid">${SEASONS.map(T=>`<div class="scard ${o.k===T[0]?'on':''}"><div class="ssw" style="background:${T[5]||'linear-gradient(120deg,#8f1f15,#c62f22 55%,#dc5a2c)'}"><span>${T[2]}</span>${T[6]?`<em>${T[6]}${T[6]}${T[6]}</em>`:''}</div><b>${esc(T[1])}</b><small>${esc(T[7]||'Giao diện đỏ son quen thuộc')}</small>
+  <h2 class="ph2">Tất cả giao diện</h2><div class="sgrid">${SEASONS.map(T=>`<div class="scard ${o.k===T[0]?'on':''}" id="sc-${T[0]||'mac-dinh'}"><div class="ssw" style="background:${T[5]||'linear-gradient(120deg,#8f1f15,#c62f22 55%,#dc5a2c)'}"><span>${T[2]}</span>${T[6]?`<em>${T[6]}${T[6]}${T[6]}</em>`:''}</div><b>${esc(T[1])}</b><small>${esc(T[7]||'Giao diện đỏ son quen thuộc')}</small>
     <span class="tool" style="margin:6px 0 0"><button class="btn" data-sprev="${T[0]}">Xem trước</button><button class="btn pri" data-sset="${T[0]}" ${o.k===T[0]?'disabled':''}>${o.k===T[0]?'Đang dùng':'Áp dụng'}</button></span></div>`).join('')}</div>
   <p class="small muted">Lịch Tết, Giỗ Tổ và Trung thu tính theo âm lịch, đã có sẵn đến năm 2030. Giao diện bạn chọn ở đây áp dụng ngay cho mọi người học trên website (kể cả chưa đăng nhập).</p>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sprev],[data-sset],[data-sbx]');if(!t)return;const ds=t.dataset;
-  if(ds.sprev!=null){SPREV=ds.sprev==='__off'?null:ds.sprev;applySeason();if(SPREV!=null&&view()!=='tong-quan')go('tong-quan');else render();scrollTo(0,0);return}
+  if(ds.sprev!=null){if(ds.sprev==='__off'){const k=SPREV;SPREV=null;applySeason();if(view()!=='quan-tri')go('quan-tri');else render();const f=(n)=>{const el=document.getElementById('sc-'+(k||'mac-dinh'));if(!el){if(n<20)setTimeout(()=>f(n+1),80);return}el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('sflash');setTimeout(()=>el.classList.remove('sflash'),2200)};setTimeout(()=>f(0),60);return}SPREV=ds.sprev;applySeason();if(view()!=='tong-quan')go('tong-quan');else render();scrollTo(0,0);return}
   if(ds.sset!=null){if(!OWNER)return;setSeason(ds.sset,ds.sset===(SET.season||{}).k?(SET.season||{}).msg:'');return}
   if(ds.sbx){const o=seasonNow();SET.sbx=o.k+'|'+(o.msg||'');saveLocal();render();return}});
 document.addEventListener('submit',e=>{if(e.target.id==='smForm'){e.preventDefault();if(!OWNER)return;const o=SET.season||{k:''};setSeason(o.k||'',$('#smIn').value.trim())}},true);
@@ -1962,7 +1973,7 @@ Cho đúng 3 ví dụ trong "v", dùng từ vựng dễ (HSK 1–3).`;
   try{const r=await SAMPLE(pr,{cache:false});const o=pjs(r.text)||{};const A=x=>Array.isArray(x)?x:[];
     const x={y:S_(o.y),c:A(o.c).slice(0,6).map(S_),v:A(o.v).slice(0,4).map(v=>({zh:S_(v&&v.zh),py:S_(v&&v.py),vi:S_(v&&v.vi)})).filter(v=>v.zh),l:A(o.l).slice(0,3).map(S_),s:S_(o.s)};
     if(!x.y&&!x.c.length)throw 0;GX[k]=x;delete GXB[k];try{localStorage.setItem('hp-gx-'+k,JSON.stringify(x))}catch(er){}}
-  catch(er){const c=er&&er.code;GXB[k]=c==='not_granted'?'Bạn chưa cho phép app hỏi Claude. Bấm lại để cho phép.':c==='rate_limited'?'AI đang bận, bấm lại sau ít phút.':'Chưa nhận được lời giải thích. Bấm lại để thử.'}
+  catch(er){const c=er&&er.code;GXB[k]=webAIErr(c)||(c==='not_granted'?'Bạn chưa cho phép app hỏi Claude. Bấm lại để cho phép.':c==='rate_limited'?'AI đang bận, bấm lại sau ít phút.':'Chưa nhận được lời giải thích. Bấm lại để thử.')}
   paint()});
 // ---------- (1.15.1) Nhắc lưu mã tiến độ khi không lưu được lên tài khoản ----------
 let LSMSG='';
@@ -2224,10 +2235,10 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='2.0.0-beta.4+9bca0b4e';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.0.0-beta.5+799a1ea6';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
-<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.4 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
+<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.5 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
 </body>
 </html>
