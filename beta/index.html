@@ -51,6 +51,7 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 .aubn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--jadebg);border:1px solid var(--jade);border-radius:14px;padding:10px 12px;margin:0 0 14px}.aubn>span{flex:1 1 220px}
 .aubox{grid-column:1/-1;border:1px solid var(--jade)!important}
 #auM{z-index:80}
+#bnMe{position:relative}#bnMe.nl::after{content:"";position:absolute;top:3px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:#f59f00;border:2px solid var(--card)}#bnMe.cl::after{content:"☁";position:absolute;top:0;left:calc(50% + 6px);width:15px;height:15px;border-radius:50%;background:#2f9d7e;color:#fff;font-size:9px;display:grid;place-items:center;border:2px solid var(--card)}
 </style>
 <style>[data-gx],a[href="#noi-ai"],a[href="#xep-hang"]{display:none!important}</style>
 </head>
@@ -84,12 +85,14 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 @media(max-width:600px){.gl{display:none}.gs{display:inline}.sync{display:none}.brand small{display:none}}
 </style>
 <header class="top"><div class="sdeco" id="sdeco" aria-hidden="true"></div>
-  <div class="topin"><a class="home" href="#tong-quan" title="Về trang chủ" aria-label="HanyuPro – về trang chủ"><img class="seal" src="logo.svg" alt="" width="40" height="40"><div class="brand">HanyuPro <span class="zs" style="font-weight:600">汉语</span><small>Tự học tiếng Trung · Boya I · Boya II · HSK 1–4</small></div></a><span class="sync" id="sync">Đang mở…</span><form class="hsearch" id="hform" role="search"><input type="search" id="hq" placeholder="Tra cứu: 你好 · nihao · xin chào · hello" autocomplete="off" lang="zh" aria-label="Tra cứu từ, ngữ pháp, câu"><button aria-label="Tìm">🔍</button></form><a class="hav" id="hav" href="#ho-so" aria-label="Menu hồ sơ của bạn" aria-haspopup="true" aria-expanded="false" title="Hồ sơ & tài khoản"></a><button class="gear" id="gear" aria-expanded="false"><span class="gl">Giọng & tốc độ</span><span class="gs">🔊 Giọng</span></button></div>
+  <div class="topin"><a class="home" href="#tong-quan" title="Về trang chủ" aria-label="HanyuPro – về trang chủ"><img class="seal" src="logo.svg" alt="" width="40" height="40"><div class="brand">HanyuPro <span class="zs" style="font-weight:600">汉语</span><small>Tự học tiếng Trung · Boya I · Boya II · HSK 1–4</small></div></a><span class="sync" id="sync">Đang mở…</span><button class="hsbtn" id="hsbtn" type="button" aria-label="Tra cứu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><form class="hsearch" id="hform" role="search"><input type="search" id="hq" placeholder="Tra cứu: 你好 · nihao · xin chào · hello" autocomplete="off" lang="zh" aria-label="Tra cứu từ, ngữ pháp, câu"><button aria-label="Tìm">🔍</button></form><a class="hav" id="hav" href="#ho-so" aria-label="Menu hồ sơ của bạn" aria-haspopup="true" aria-expanded="false" title="Hồ sơ & tài khoản"></a><button class="gear" id="gear" aria-expanded="false"><span class="gl">Giọng & tốc độ</span><span class="gs">🔊 Giọng</span></button></div>
   <nav class="tabs" id="tabs" aria-label="Mục chính">
     <a href="#tong-quan" data-g="home">Tổng quan</a><a href="#tu-vung" data-g="hoc">📖 Học</a><a href="#luyen-tap" data-g="luyen">✏️ Luyện tập</a><a href="#moi-ngay" data-g="on">🔁 Ôn tập</a>
   </nav>
   <nav class="subtabs" id="subtabs" aria-label="Mục con" hidden></nav>
 </header>
+<nav class="bnav" id="bnav" aria-label="Điều hướng nhanh"><a href="#tong-quan" data-g="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#tu-vung" data-g="hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Học</span></a><a href="#luyen-tap" data-g="luyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Luyện tập</span></a><a href="#moi-ngay" data-g="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>Ôn tập</span></a><a href="#ho-so" data-g="tt" id="bnMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Tôi</span></a></nav>
+
 
 <style>
 .wrap{max-width:1180px;margin:auto;padding:22px max(3vw,14px) 60px}
@@ -544,6 +547,7 @@ function WEBACCT(){const u=AU.u;if(u===undefined)return'';
   return`<div class="pmacct out">⚠️ Chưa đăng nhập: tiến độ chỉ nằm trên máy này.<div><button class="btn pri" data-auopen="1">Đăng nhập / Tạo tài khoản</button></div></div>`}
 function auPaint(){const m=$('#auM');if(m&&!m.hidden)m.innerHTML=`<div class="brc auc"><button class="sbx" data-aux="1" aria-label="Đóng">✕</button>${auInner()}</div>`;
   const h=$('#hav');if(h){h.classList.toggle('cl',!!AU.u);h.classList.toggle('nl',AU.u===null);h.title=AU.u?('Hồ sơ · đã đăng nhập '+(AU.u.email||'')):'Hồ sơ · chưa đăng nhập'}
+  const bm=$('#bnMe');if(bm){bm.classList.toggle('cl',!!AU.u);bm.classList.toggle('nl',AU.u===null)}
   const pm=$('#pmenu');if(pm&&!pm.hidden&&typeof pmOpen==='function')pmOpen();
   const x=$('#auBox');if(x)x.outerHTML=auBox();const l=$('#auLast');if(l&&AU.u)l.textContent='Lưu/tải lần cuối: '+auWhen(AU.last)}
 function auBox(){if(AU.u===undefined)return'<section class="pbox aubox" id="auBox"><h3>☁️ Tài khoản</h3><p class="small muted">Đang kiểm tra…</p></section>';
@@ -601,8 +605,8 @@ const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:'
 const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='2.0.0-beta.1',BUILD='beta.1';
-const CHANGES=[['2.0.0-beta.1','10/12/2026','beta.1',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 10 bậc, thêm 翰林 Hàn lâm và 大学士 Đại học sĩ.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='2.0.0-beta.2',BUILD='beta.2';
+const CHANGES=[['2.0.0-beta.2','10/12/2026','beta.2',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 10 bậc, thêm 翰林 Hàn lâm và 大学士 Đại học sĩ.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -802,7 +806,7 @@ const GROUPS={hoc:['📖 Học',[['phat-am','🔤 Phát âm'],['tu-vung','Từ v
   on:['🔁 Ôn tập',[['moi-ngay','⏱ Học mỗi ngày'],['on-tap','Thẻ từ'],['do-vui','❓ Đố vui'],['mini-game','🎮 Mini game']]]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g][1].some(x=>x[0]===v))||v;
 function render(){const v=view(),g=groupOf(v);if(GROUPS[g])SET['lg_'+g]=v;
-  document.querySelectorAll('#tabs a').forEach(a=>{const ag=a.dataset.g;a.classList.toggle('on',ag===g||(ag==='home'&&v==='tong-quan'));if(GROUPS[ag])a.setAttribute('href','#'+(SET['lg_'+ag]||GROUPS[ag][1][0][0]))});
+  document.querySelectorAll('#tabs a,#bnav a').forEach(a=>{const ag=a.dataset.g;a.classList.toggle('on',ag===g||(ag==='home'&&v==='tong-quan'));if(GROUPS[ag])a.setAttribute('href','#'+(SET['lg_'+ag]||GROUPS[ag][1][0][0]))});
   const sn=$('#subtabs');if(GROUPS[g]){sn.hidden=false;sn.innerHTML='<div>'+GROUPS[g][1].map(([h,l])=>`<a href="#${h}" class="${h===v?'on':''}">${l}</a>`).join('')+'</div>'}else sn.hidden=true;
   document.body.classList.toggle('nopy',SET.py==='0');
   ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'nhap-vai':vRole,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'phat-am':vPron,'quan-tri':vAdmin,'cai-app':vInstall})[v]();paintAv();auMount();saveLocal()}
@@ -1654,11 +1658,16 @@ function pmHtml(){const s=stats(),n=ACHL.filter(a=>ST.ach[a[0]]).length,k=rankOf
    <nav class="pml" role="menu">${it('ho-so','👤','Hồ sơ & tuỳ chỉnh','Tên, ảnh đại diện, khung, màu nền, mục tiêu')}${it('tien-do','📊','Tiến độ học','')}${it('thanh-tuu','🏆','Thành tựu & cấp bậc',`${n}/${ACHL.length} huy hiệu`)}${it('xep-hang','🏅','Bảng xếp hạng','')}
    <hr>${it('cai-app','📲','Cài app lên máy','')}${it('thong-tin','ℹ️','Thông tin & sao lưu','')}${OWNER?it('quan-tri','🎨','Quản trị giao diện',''):''}</nav>`}
 function pmOpen(){let m=$('#pmenu');if(!m){m=document.createElement('div');m.id='pmenu';m.className='pmenu';document.body.appendChild(m)}
-  m.innerHTML=pmHtml();m.hidden=false;const h=$('#hav');if(h)h.setAttribute('aria-expanded','true');const r=h?h.getBoundingClientRect():{bottom:60,right:innerWidth-10};
+  m.innerHTML=pmHtml();m.hidden=false;document.body.classList.add('pmopen');const h=$('#hav');if(h)h.setAttribute('aria-expanded','true');const r=h?h.getBoundingClientRect():{bottom:60,right:innerWidth-10};
   m.style.top=(r.bottom+8)+'px';m.style.right=Math.max(8,innerWidth-r.right-8)+'px'}
-function pmClose(){const m=$('#pmenu');if(m&&!m.hidden){m.hidden=true;const h=$('#hav');if(h)h.setAttribute('aria-expanded','false')}}
+function pmClose(){document.body.classList.remove('pmopen');const m=$('#pmenu');if(m&&!m.hidden){m.hidden=true;const h=$('#hav');if(h)h.setAttribute('aria-expanded','false')}}
 document.addEventListener('click',e=>{const h=e.target.closest('#hav');if(h){e.preventDefault();const m=$('#pmenu');if(m&&!m.hidden)pmClose();else pmOpen();return}
-  const m=$('#pmenu');if(m&&!m.hidden){if(e.target.closest('#pmenu a')||!e.target.closest('#pmenu'))pmClose()}},true);
+  const m=$('#pmenu');if(m&&!m.hidden){if(e.target.closest('#pmenu a')||!e.target.closest('#pmenu,#bnMe'))pmClose()}},true);
+
+// ---------- (2.0) tìm kiếm thu gọn trên điện thoại, nút "Tôi" mở menu ----------
+document.addEventListener('click',e=>{const b=e.target.closest('#hsbtn');if(b){const on=!document.body.classList.contains('hsopen');document.body.classList.toggle('hsopen',on);b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const q=$('#hq');if(q)q.focus()},30);return}
+  const me=e.target.closest('#bnMe');if(me){e.preventDefault();e.stopPropagation();const m=$('#pmenu');if(m&&!m.hidden)pmClose();else pmOpen();return}},true);
+addEventListener('hashchange',()=>{if(location.hash!=='#tra-cuu')document.body.classList.remove('hsopen')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pmClose()});addEventListener('hashchange',pmClose);addEventListener('resize',pmClose);
 
 const applyTheme=()=>{document.documentElement.style.colorScheme=SET.theme||''};applyTheme();
@@ -2118,6 +2127,64 @@ webTheme();document.addEventListener('visibilitychange',()=>{if(document.visibil
 .prtq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.prtq .btn{flex-direction:column;justify-content:center;min-height:62px}.prtq .btn.ok{background:var(--jadebg);border-color:var(--jade)}.prtq .btn.bad{background:var(--redbg);border-color:var(--red)}
 @media(max-width:520px){.prtq{grid-template-columns:repeat(2,1fr)}.prgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 </style>
+<style>
+/* ===== (2.0) giao diện mới: hiện đại, gọn, nhẹ ===== */
+:root{--bg:light-dark(#f6f4f1,#121010);--card:light-dark(#fff,#1c1917);--line:light-dark(#ebe5dd,#2e2825);--cover:light-dark(#efe9e1,#2a2421);
+ --sh1:0 1px 2px light-dark(rgba(40,20,10,.05),rgba(0,0,0,.4)),0 6px 18px -10px light-dark(rgba(60,25,10,.18),rgba(0,0,0,.6));
+ --sh2:0 2px 4px light-dark(rgba(40,20,10,.06),rgba(0,0,0,.4)),0 14px 34px -14px light-dark(rgba(60,25,10,.28),rgba(0,0,0,.7));--rad:16px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.h2{font-weight:800;letter-spacing:-.02em}.ph2{letter-spacing:-.01em}
+/* thẻ: viền mảnh + bóng mềm */
+.pbox,.qcard,.fc,.lvc,.quests,.wc,.side,.ptab,.prt,.prr,.prp,.bd,.rpb,.gcard,.tile,.hcard,.dl,.ex,.gp{box-shadow:var(--sh1)}
+.pbox,.qcard,.fc,.lvc,.quests,.side,.ptab,.wc{border-color:var(--line);border-radius:var(--rad)}
+.wc{border-left-width:4px}
+.btn{border-radius:12px;font-weight:600;transition:background .15s,box-shadow .15s,transform .08s;box-shadow:0 1px 0 light-dark(rgba(0,0,0,.03),transparent)}
+.btn:hover{background:var(--cover)}.btn:active{transform:translateY(1px)}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--red) 88%,#fff),var(--red));box-shadow:0 6px 14px -8px var(--red)}.btn.pri:hover{filter:brightness(1.05);background:linear-gradient(180deg,color-mix(in srgb,var(--red) 88%,#fff),var(--red))}
+.seg{border-radius:12px;box-shadow:var(--sh1)}.seg button{font-weight:600}
+select,input[type=text],input[type=search],input[type=email],input[type=password],input[type=date],textarea{border-radius:12px}
+.spk{box-shadow:var(--sh1)}
+/* header: gọn hơn, tab dạng viên thuốc */
+.top{box-shadow:0 8px 24px -14px rgba(80,10,5,.6)}
+.topin{padding-top:8px}
+.tabs{gap:4px;padding:6px max(3vw,14px) 8px}
+.tabs a{border-radius:999px;padding:7px 16px;font-weight:600;opacity:.92}
+.tabs a.on{background:#fff;color:var(--red);opacity:1;box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.subtabs{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+.subtabs a{font-weight:500;box-shadow:var(--sh1);border-color:transparent}.subtabs a.on{box-shadow:0 6px 14px -8px var(--red)}
+.hsbtn{display:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:50%;width:40px;height:40px;place-items:center;flex:none;padding:0}
+.bnav{display:none}
+@media(max-width:1000px){.brand small{display:none}}
+/* điện thoại: header 1 hàng + thanh điều hướng dưới như app */
+@media(max-width:760px){
+ .topin{flex-wrap:nowrap;gap:8px;padding:8px 12px}
+ .brand{font-size:17px}.seal{width:36px;height:36px}
+ .hsearch{display:none}
+ body.hsopen .topin{flex-wrap:wrap}body.hsopen .hsearch{display:flex;order:9;flex-basis:100%;max-width:none;margin:4px 0 2px}
+ .hsbtn{display:grid;margin-left:auto}
+ .gear{padding:0;width:40px;height:40px;min-height:40px;border-radius:50%;font-size:0;display:grid;place-items:center}.gear .gs{display:block;width:21px;overflow:hidden;white-space:nowrap;font-size:18px;line-height:1.2}.gear .gl{display:none}
+ .hav .hcar{display:none}
+ .tabs{display:none}
+ .subtabs>div{padding:8px 12px}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:65;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px rgba(0,0,0,.25)}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px;-webkit-tap-highlight-color:transparent}
+ .bnav svg{width:24px;height:24px}
+ .bnav a.on{color:var(--red)}.bnav a.on svg{background:var(--redbg);border-radius:12px;padding:3px 14px;width:52px;box-sizing:border-box;height:30px;margin:-3px 0}
+ body.pmopen #bnMe{color:var(--red)}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .wrap{padding:16px 12px 40px}
+ .pmenu{left:0!important;right:0!important;top:auto!important;bottom:0;width:auto;max-height:82vh;border-radius:22px 22px 0 0;padding:14px 14px calc(84px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -10px rgba(0,0,0,.45)}
+ .pmenu::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:-4px auto 10px}
+ #toast{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+ #hpI{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+ #betaBar{bottom:calc(78px + env(safe-area-inset-bottom))!important;font-size:11px!important;padding:4px 8px!important;opacity:.92}
+ .h2{font-size:26px}
+ .phero{gap:6px 14px;padding:14px 14px 12px;align-items:start}.phero .phl .pav{width:68px!important;height:68px!important;font-size:34px!important}
+ .phn{font-size:21px}.phero .phs{font-size:13px;gap:4px 12px}.phx small{font-size:12px}
+ .phb{gap:6px;margin-top:4px}.phbd{flex-direction:row;width:auto;padding:6px 10px;gap:6px;border-radius:12px}.phbd span{font-size:20px}.phbd small{text-align:left}
+ .lvh{gap:10px;align-items:flex-start}.lvb{width:64px;height:64px;border-radius:14px}
+}
+</style>
 <script src="fb.js"></script>
 <style>
 #hpI{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:#fff;color:#2a1a14;border-radius:18px;box-shadow:0 10px 40px rgba(60,20,10,.28);padding:14px 16px 14px 14px;display:flex;gap:12px;align-items:center;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;animation:hpIn .35s ease-out}
@@ -2156,10 +2223,10 @@ webTheme();document.addEventListener('visibilitychange',()=>{if(document.visibil
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='2.0.0-beta.1+d1684359';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.0.0-beta.2+cc856aab';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
-<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.1 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
+<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.2 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
 </body>
 </html>
