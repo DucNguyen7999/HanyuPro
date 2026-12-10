@@ -1666,7 +1666,7 @@ function instBtn(){if(DST==='available')return`<button class="btn pri big" data-
 function vInstall(){const C={
   win:['🪟','Windows',`<ol class="big3"><li>Mở HanyuPro bằng <b>Chrome</b> hoặc <b>Edge</b>.</li><li>Bấm biểu tượng <b>Cài đặt</b> ở cuối thanh địa chỉ (hoặc menu ⋮ › <b>Truyền, lưu và chia sẻ</b> › <b>Cài đặt trang dưới dạng ứng dụng</b>).</li><li>Bấm <b>Cài đặt</b>: HanyuPro có cửa sổ và icon 汉 PRO riêng trong menu Start.</li></ol>`],
   mac:['🍎','macOS',`<ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b> › menu <b>Tệp</b> › <b>Thêm vào Dock</b>.</li><li>Hoặc dùng <b>Chrome</b>: biểu tượng <b>Cài đặt</b> ở cuối thanh địa chỉ › <b>Cài đặt</b>.</li><li>Mở HanyuPro từ Dock hoặc Launchpad với icon 汉 PRO.</li></ol>`],
-  ios:['📱','iPhone · iPad',`<ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào MH chính</b> › <b>Thêm</b>: icon 汉 PRO xuất hiện trên màn hình chính.</li></ol><p class="small muted" style="margin:6px 0 0">Mở HanyuPro từ icon này để tiến độ được giữ lâu dài trên máy.</p>`],
+  ios:['📱','iPhone · iPad',`<p class="small" style="margin:0 0 6px"><b>Chỉ cài một lần</b>, từ đó app tự cập nhật mỗi khi có bản mới.</p><ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b> (nếu đang ở Zalo/Facebook: bấm ⋯ › <b>Mở bằng Safari</b>).</li><li>Bấm nút <b>Chia sẻ</b> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> ở thanh dưới cùng (iPad: góc trên bên phải).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b> ➕ › bấm <b>Thêm</b>.</li><li>Từ giờ mở HanyuPro bằng icon <b>汉 PRO</b> trên màn hình chính. Tiến độ được giữ, bản mới tự cập nhật, không cần cài lại.</li></ol>`],
   android:['🤖','Android',`<ol class="big3"><li>Mở HanyuPro bằng <b>Chrome</b>.</li><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) › <b>Thêm</b>.</li></ol>`]};
   const ord=['win','mac','ios','android'].sort((a,b)=>(b===OSK)-(a===OSK));
   app.innerHTML=`<h1 class="h2">📲 Cài app HanyuPro</h1><p class="lead">Cài HanyuPro lên điện thoại hoặc máy tính để mở nhanh như một app. Tiến độ được lưu ngay trên máy của bạn.</p>
@@ -1777,5 +1777,8 @@ function lsDiag(){const f=t=>t?new Date(t).toLocaleString('vi-VN'):'chưa có';c
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
+<script>{const V='1.15.4+0c8cb516';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
+addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 </body>
 </html>
