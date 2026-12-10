@@ -426,6 +426,7 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 .ftx b.zs{display:block;font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:4px 0 2px;letter-spacing:.06em;background:linear-gradient(180deg,#fff7d6,#ffd36b 55%,#f4a92b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));animation:zglow 3.2s ease-in-out infinite}
 @keyframes zglow{50%{filter:drop-shadow(0 0 14px rgba(255,214,110,.85)) drop-shadow(0 2px 6px rgba(0,0,0,.35))}}
 .fpy{display:block;font-size:15px;opacity:.95;font-style:italic}
+.ftx .fvn{display:block;font-size:clamp(26px,4.6vw,40px);font-weight:800;line-height:1.15;margin:6px 0 2px;letter-spacing:.01em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}.flag{display:block;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
 .ftx p{margin:10px 0 0;font-size:15.5px;max-width:60ch;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .fws{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .fwd{font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .15s,transform .15s;min-height:44px}
@@ -436,7 +437,7 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 .lans{display:flex;gap:6px;align-items:flex-start}.lan{transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite}.lans .lan:nth-child(2){animation-delay:-1.4s;margin-top:18px}
 .lan ellipse:first-of-type{filter:drop-shadow(0 0 10px rgba(255,170,60,.85))}
 @keyframes swing{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
-.flagw{display:inline-block;animation:wave 2.6s ease-in-out infinite;transform-origin:0 50%}@keyframes wave{50%{transform:skewY(-4deg) scaleX(.96)}}
+.flagw{display:inline-block}.fart:has(.flagw){opacity:1!important}
 .moon{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffbe6,#ffe58a 45%,#f2b53a);box-shadow:0 0 30px 8px rgba(255,220,120,.6),0 0 80px 20px rgba(255,200,90,.3);animation:mglow 4s ease-in-out infinite}
 @keyframes mglow{50%{box-shadow:0 0 40px 14px rgba(255,220,120,.8),0 0 110px 30px rgba(255,200,90,.4)}}
 .sun{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#fff6b0,#ffd43b 55%,#ff9f1c);box-shadow:0 0 0 10px rgba(255,212,59,.25),0 0 50px 16px rgba(255,190,40,.55);animation:mglow 3s ease-in-out infinite}
@@ -457,7 +458,7 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 #sideDeco .sl{display:none;position:fixed;top:150px}#sideDeco .sl.l{left:10px}#sideDeco .sl.r{right:10px}#sideDeco .sl .lan{animation-duration:4s}#sideDeco .sl.r .lan{animation-delay:-2s}
 @media(min-width:1320px){#sideDeco .sl{display:block}}
 #sideDeco .topgarl{display:none}
-@media(max-width:760px){.fest{grid-template-columns:1fr;padding:22px 16px 18px}.fart{order:-1;justify-content:flex-end;position:absolute;right:12px;top:22px;opacity:.55;transform:scale(.7);transform-origin:top right}.ftx{padding-right:40px}.bigemo{font-size:56px}.fwd small{max-width:110px}}
+@media(max-width:760px){.fest{grid-template-columns:1fr;padding:22px 16px 18px}.fart{order:-1;justify-content:flex-end;position:absolute;right:12px;top:22px;opacity:.55;transform:scale(.7);transform-origin:top right}.ftx{padding-right:40px}.bigemo{font-size:56px}.fwd small{max-width:110px}.fart:has(.flagw){position:static;order:-1;transform:none;justify-content:flex-start;margin-bottom:-4px}.fart:has(.flagw) .flag{width:84px;height:56px}}
 @media (prefers-reduced-motion:reduce){.ffx,#sideDeco{display:none}.top::after,.fest::after{display:none}}
 [hidden]{display:none!important}
 .inurl{display:flex;gap:14px;align-items:center;margin:0 0 14px}.inurl img{border-radius:16px;flex:none;box-shadow:0 6px 16px -8px rgba(120,20,10,.5)}.inurl>div{min-width:0}.inurl code{display:block;font-size:13.5px;overflow-wrap:anywhere;margin-top:4px;color:var(--mute)}
@@ -605,8 +606,8 @@ const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:'
 const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='2.0.0-beta.2',BUILD='beta.2';
-const CHANGES=[['2.0.0-beta.2','10/12/2026','beta.2',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 10 bậc, thêm 翰林 Hàn lâm và 大学士 Đại học sĩ.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='2.0.0-beta.3',BUILD='beta.3';
+const CHANGES=[['2.0.0-beta.3','10/12/2026','beta.3',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 10 bậc, thêm 翰林 Hàn lâm và 大学士 Đại học sĩ.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -1769,11 +1770,11 @@ const SEASONS=[['','Mặc định · Đỏ son','🀄',null,null,'','',''],
  ['tet','Tết Nguyên đán','🧧',['#c8102e','#ff6262'],['#c99000','#f5c542'],'linear-gradient(120deg,#8d0b1b,#c8102e 60%,#d99a00)','🌸','🧧 Chúc mừng năm mới! 新春快乐 · 恭喜发财 Gōngxǐ fācái'],
  ['valentine','Lễ Tình nhân 14/2','💝',['#c2255c','#ff86b0'],['#d6336c','#ffa8c5'],'linear-gradient(120deg,#8c1640,#c2255c 60%,#e64980)','💗','💝 Valentine ngọt ngào! 情人节快乐 Qíngrén jié kuàilè'],
  ['8-3','Quốc tế Phụ nữ 8/3','💐',['#9c36b5','#dd9bff'],['#d6336c','#ff9ec3'],'linear-gradient(120deg,#5f1f73,#9c36b5 60%,#d6336c)','🌷','💐 Chúc mừng ngày Quốc tế Phụ nữ 8/3! 妇女节快乐'],
- ['gio-to','Giỗ Tổ Hùng Vương','🥁',['#8b3a1a','#ec9a6c'],['#a8791c','#e7b85a'],'linear-gradient(120deg,#4a200d,#8b3a1a 60%,#a8791c)','','🥁 Uống nước nhớ nguồn · Giỗ Tổ Hùng Vương mùng 10 tháng 3'],
- ['30-4','Thống nhất 30/4 & Lao động 1/5','🇻🇳',['#c8161d','#ff5f57'],['#d4a000','#ffd43b'],'linear-gradient(120deg,#9e0f15,#c8161d 65%,#d4a000)','⭐','🇻🇳 Mừng ngày Thống nhất 30/4 và Quốc tế Lao động 1/5'],
+ ['gio-to','Giỗ Tổ Hùng Vương','🥁',['#8b3a1a','#ec9a6c'],['#a8791c','#e7b85a'],'linear-gradient(120deg,#4a200d,#8b3a1a 60%,#a8791c)','','🥁 Uống nước nhớ nguồn · Giỗ Tổ Hùng Vương mùng 10 tháng 3 âm lịch'],
+ ['30-4','Giải phóng miền Nam 30/4 & Quốc tế Lao động 1/5','⭐',['#c8161d','#ff5f57'],['#d4a000','#ffd43b'],'linear-gradient(120deg,#9e0f15,#c8161d 65%,#d4a000)','⭐','Mừng ngày Giải phóng miền Nam, thống nhất đất nước 30/4 và ngày Quốc tế Lao động 1/5'],
  ['1-6','Quốc tế Thiếu nhi 1/6','🎈',['#d9480f','#ff9a5c'],['#1c7ed6','#74c0fc'],'linear-gradient(120deg,#1864ab,#1c7ed6 45%,#f08c00)','🎈','🎈 Chúc các bạn nhỏ ngày Thiếu nhi vui vẻ! 儿童节快乐'],
  ['he','Mùa hè','🌊',['#0b7285','#4fd1e3'],['#e67700','#ffc078'],'linear-gradient(120deg,#0b5563,#0b7285 60%,#1098ad)','','🌊 Mùa hè học vui: mỗi ngày 10 phút tiếng Trung nhé!'],
- ['2-9','Quốc khánh 2/9','🇻🇳',['#c8161d','#ff5f57'],['#d4a000','#ffd43b'],'linear-gradient(120deg,#9e0f15,#c8161d 65%,#d4a000)','⭐','🇻🇳 Mừng Quốc khánh 2/9'],
+ ['2-9','Quốc khánh Việt Nam 2/9','⭐',['#c8161d','#ff5f57'],['#d4a000','#ffd43b'],'linear-gradient(120deg,#9e0f15,#c8161d 65%,#d4a000)','⭐','Kỷ niệm ngày Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập (2/9/1945), khai sinh nước Việt Nam Dân chủ Cộng hòa.'],
  ['trung-thu','Tết Trung thu','🥮',['#c2410c','#ff8f4c'],['#b7791f','#f0b955'],'linear-gradient(120deg,#2d1a4a,#6b2a6b 45%,#c2410c)','🏮','🥮 Trung thu đoàn viên! 中秋节快乐 Zhōngqiū jié kuàilè'],
  ['thu','Mùa thu','🍂',['#b45309','#ffa24d'],['#a16207','#f2c14e'],'linear-gradient(120deg,#6b2a0c,#b45309 60%,#ca8a04)','🍂','🍂 Mùa thu – mùa tựu trường, cùng học chăm nhé!'],
  ['20-10','Phụ nữ Việt Nam 20/10','🌹',['#c2255c','#ff8fb5'],['#9c36b5','#d8a2ff'],'linear-gradient(120deg,#7d1a43,#c2255c 60%,#e8590c)','🌹','🌹 Chúc mừng ngày Phụ nữ Việt Nam 20/10!'],
@@ -1791,7 +1792,7 @@ const SEASONS=[['','Mặc định · Đỏ son','🀄',null,null,'','',''],
 // dịp lễ để nhắc quản trị viên: [chủ đề, tên, ngày (MM-DD hoặc theo năm), nhắc trước bao nhiêu ngày, kéo dài bao nhiêu ngày]
 const OCC=[['nam-moi','Năm mới dương lịch','01-01',4,2],['tet','Tết Nguyên đán',{2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03',2031:'01-23'},10,8],
  ['valentine','Lễ Tình nhân','02-14',3,1],['8-3','Quốc tế Phụ nữ','03-08',3,1],['gio-to','Giỗ Tổ Hùng Vương',{2027:'04-16',2028:'04-04',2029:'04-23',2030:'04-12'},3,1],
- ['30-4','Thống nhất 30/4 & Lao động 1/5','04-30',4,3],['1-6','Quốc tế Thiếu nhi','06-01',3,1],['he','Mùa hè','06-15',3,60],['2-9','Quốc khánh','09-02',4,2],
+ ['30-4','Giải phóng miền Nam 30/4 & Quốc tế Lao động 1/5','04-30',4,3],['1-6','Quốc tế Thiếu nhi','06-01',3,1],['he','Mùa hè','06-15',3,60],['2-9','Quốc khánh Việt Nam','09-02',4,2],
  ['trung-thu','Tết Trung thu',{2027:'09-15',2028:'10-03',2029:'09-22',2030:'09-12'},5,2],['20-10','Phụ nữ Việt Nam','10-20',3,1],['20-11','Nhà giáo Việt Nam','11-20',3,1],
  ['dong','Mùa đông','12-01',3,15],['nguyen-tieu','Rằm tháng Giêng',{2027:'02-20',2028:'02-09',2029:'02-27',2030:'02-17'},4,1],['thanh-minh','Tiết Thanh minh',{2027:'04-05',2028:'04-04',2029:'04-04',2030:'04-05'},3,1],
  ['doan-ngo','Tết Đoan ngọ',{2027:'06-09',2028:'05-28',2029:'06-16',2030:'06-05'},4,1],['that-tich','Thất tịch',{2027:'08-08',2028:'08-26',2029:'08-16',2030:'08-05'},3,1],['vu-lan','Lễ Vu Lan',{2027:'08-16',2028:'09-03',2029:'08-24',2030:'08-13'},4,1],
@@ -1848,10 +1849,10 @@ const FEST={'giang-sinh':['圣诞快乐','Shèngdàn kuàilè','Giáng sinh vui 
  'valentine':['情人节快乐','Qíngrén jié kuàilè','Valentine hạnh phúc','情人节 玫瑰 巧克力 爱 喜欢 礼物',['hearts','twinkle']],
  '8-3':['妇女节快乐','Fùnǚ jié kuàilè','Chúc mừng ngày Quốc tế Phụ nữ','花 礼物 祝 快乐 妈妈',['hearts','twinkle']],
  'gio-to':['饮水思源','Yǐn shuǐ sī yuán','Uống nước nhớ nguồn','祖先 历史 传统 节日',['drum','twinkle']],
- '30-4':['和平 · 团结','Hépíng · Tuánjié','Hòa bình · Đoàn kết · Thống nhất','和平 国家 历史 放假 劳动',['flag','fireworks','twinkle']],
+ '30-4':['和平 · 团结','Hépíng · Tuánjié','Hòa bình · Đoàn kết · Thống nhất','越南 和平 国家 历史 放假 劳动',['flag','fireworks','twinkle'],'Mừng ngày thống nhất đất nước'],
  '1-6':['儿童节快乐','Értóng jié kuàilè','Chúc các bạn nhỏ vui vẻ','孩子 玩 气球 礼物 快乐',['balloons','twinkle']],
  'he':['夏天快乐','Xiàtiān kuàilè','Mùa hè rực rỡ','夏天 热 游泳 海边 西瓜',['sun','twinkle']],
- '2-9':['国庆节快乐','Guóqìng jié kuàilè','Mừng Quốc khánh','国庆节 国家 放假 节日',['flag','fireworks','twinkle']],
+ '2-9':['国庆节快乐','Guóqìng jié kuàilè','Quốc khánh vui vẻ','越南 国庆节 国家 独立 放假 节日',['flag','fireworks','twinkle'],'Mừng Quốc khánh Việt Nam'],
  'trung-thu':['中秋节快乐','Zhōngqiū jié kuàilè','Trung thu đoàn viên','中秋节 月饼 月亮 灯笼 团圆 家人',['moon','lanterns','twinkle']],
  'thu':['秋天到了','Qiūtiān dào le','Mùa thu đã về','秋天 凉快 树叶 开学',['leaves','twinkle']],
  '20-10':['节日快乐','Jiérì kuàilè','Chúc mừng ngày Phụ nữ Việt Nam','花 玫瑰 礼物 祝 妈妈',['hearts','twinkle']],
@@ -1874,8 +1875,8 @@ function svgLantern(big){const id='lg'+(FGID++);return`<svg class="lan" viewBox=
   <g stroke="#f2c14e" stroke-width="2"><line x1="24" y1="87" x2="22" y2="114"/><line x1="30" y1="87" x2="30" y2="117"/><line x1="36" y1="87" x2="38" y2="114"/></g></svg>`}
 function svgTree(){return`<svg class="tree" viewBox="0 0 100 120" width="104" aria-hidden="true"><polygon points="50,14 86,62 14,62" fill="#1f7a4a"/><polygon points="50,34 92,90 8,90" fill="#17663d"/><polygon points="50,56 98,112 2,112" fill="#11552f"/><rect x="43" y="110" width="14" height="10" fill="#7a4a1d"/>
   <polygon points="50,0 54,10 65,10 56,16 59,27 50,20 41,27 44,16 35,10 46,10" fill="#ffd43b" class="tw"/>${[[38,52,'#ff6b6b'],[60,46,'#ffd43b'],[30,78,'#74c0fc'],[66,74,'#ff6b6b'],[48,70,'#ffd43b'],[22,100,'#ffd43b'],[78,100,'#74c0fc'],[50,96,'#ff8787']].map(([x,y,c],k)=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}" class="bl" style="animation-delay:${k*.25}s"/>`).join('')}</svg>`}
-function svgFlag(){const pts=[];for(let k=0;k<10;k++){const r=k%2?7.5:18,a=-Math.PI/2+k*Math.PI/5;pts.push((45+r*Math.cos(a)).toFixed(1)+','+(30+r*Math.sin(a)).toFixed(1))}
-  return`<svg class="flag" viewBox="0 0 90 60" width="120" aria-hidden="true"><rect width="90" height="60" rx="3" fill="#da251d"/><polygon points="${pts.join(' ')}" fill="#ffcd00"/></svg>`}
+function svgFlag(){const R=6,r=R*Math.sin(Math.PI/10)/Math.sin(7*Math.PI/10),pts=[];for(let k=0;k<10;k++){const q=k%2?r:R,a=-Math.PI/2+k*Math.PI/5;pts.push((15+q*Math.cos(a)).toFixed(3)+','+(10+q*Math.sin(a)).toFixed(3))}
+  return`<svg class="flag" viewBox="0 0 30 20" width="132" height="88" role="img" aria-label="Quốc kỳ Việt Nam"><rect width="30" height="20" fill="#da251d"/><polygon points="${pts.join(' ')}" fill="#ffff00"/></svg>`}
 function svgDrum(){return`<svg class="drum" viewBox="0 0 120 120" width="118" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#b07a2a"/><circle cx="60" cy="60" r="50" fill="none" stroke="#7a4f12" stroke-width="2"/><circle cx="60" cy="60" r="38" fill="none" stroke="#7a4f12" stroke-width="2" stroke-dasharray="4 3"/><circle cx="60" cy="60" r="26" fill="none" stroke="#7a4f12" stroke-width="2"/>
   <polygon points="${Array.from({length:28},(_,k)=>{const r=k%2?6:18,a=k*Math.PI/14;return(60+r*Math.cos(a)).toFixed(1)+','+(60+r*Math.sin(a)).toFixed(1)}).join(' ')}" fill="#ffd877"/></svg>`}
 function festArt(L){const a=[];
@@ -1892,7 +1893,7 @@ const garland=()=>`<div class="garl" aria-hidden="true">${Array.from({length:28}
 function festHtml(T,o){const F=FEST[T[0]];if(!F)return`<div class="sban"><span>${esc(o.msg||T[7])}</span><button class="sbx" data-sbx="1" aria-label="Ẩn lời chào">✕</button></div>`;
   if(!ZIX&&D){ZIX={};D.w.forEach((w,i)=>{if(ZIX[w[0]]==null)ZIX[w[0]]=i})}const ws=F[3].split(' ').map(z=>ZIX&&ZIX[z]).filter(i=>i!=null).slice(0,6);
   return`<section class="fest" style="background:radial-gradient(circle at 80% 0%,rgba(255,236,170,.35),transparent 45%),${T[5]}">${F[4].includes('garland')?garland():''}<div class="ffx" aria-hidden="true">${festFx(F[4])}</div>
-   <div class="ftx"><small>${T[2]} ${esc(T[1])}</small><b class="zs">${esc(F[0])}</b><span class="fpy">${esc(F[1])} · ${esc(F[2])}</span><p>${esc(o.msg||T[7])}</p>
+   <div class="ftx"><small>${T[2]} ${esc(T[1])}</small>${F[5]?`<strong class="fvn">${esc(F[5])}</strong>`:''}<b class="zs">${esc(F[0])}</b><span class="fpy">${esc(F[1])} · ${esc(F[2])}</span><p>${esc(o.msg||T[7])}</p>
     ${ws.length?`<div class="fws">${ws.map(i=>`<button class="fwd" data-say="${esc(D.w[i][0])}"><span class="zh">${esc(D.w[i][0])}</span><small>${esc(D.w[i][1])} · ${esc(MEAN(i))}</small></button>`).join('')}</div>`:''}</div>
    <div class="fart" aria-hidden="true">${festArt(F[4])}</div><button class="sbx fsx" data-sbx="1" aria-label="Ẩn lời chào">✕</button></section>`}
 function sideDeco(){let d=$('#sideDeco');if(!d){d=document.createElement('div');d.id='sideDeco';d.setAttribute('aria-hidden','true');document.body.appendChild(d)}
@@ -1940,7 +1941,7 @@ function gxHtml(k){const x=gxGet(k);
   if(!x)return`<div class="gxb"><button class="btn" data-gx="${k}">🤖 Giải thích kỹ hơn</button>${GXB[k]?`<span class="small" style="color:var(--red)">${esc(GXB[k])}</span>`:''}</div>`;
   return`<div class="gx"><b class="gul">🤖 Giải thích chi tiết</b>${x.y?`<p>${esc(x.y)}</p>`:''}${x.c&&x.c.length?`<ol>${x.c.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}
    ${x.v&&x.v.length?`<div class="gxv">${x.v.map(v=>`<div class="ex"><div><div class="z zh">${esc(v.zh)}</div><div class="p">${esc(v.py)}</div><div class="t">${esc(v.vi)}</div></div>${spk(v.zh)}</div>`).join('')}</div>`:''}
-   ${x.l&&x.l.length?`<div class="gur w"><span>⚠</span><div><b>Lỗi hay gặp:</b><ul>${x.l.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div></div>`:''}${x.s?`<div class="gur"><span>🇻🇳</span><div><b>So với tiếng Việt:</b> ${esc(x.s)}</div></div>`:''}</div>`}
+   ${x.l&&x.l.length?`<div class="gur w"><span>⚠</span><div><b>Lỗi hay gặp:</b><ul>${x.l.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div></div>`:''}${x.s?`<div class="gur"><span>💬</span><div><b>So với tiếng Việt:</b> ${esc(x.s)}</div></div>`:''}</div>`}
 function gpCard(it,k,extra){return`<h3 class="zh">${esc(it[0])}</h3>${it[9]?`<div class="gpy">${esc(it[9])}</div>`:''}
   <div class="gform"><small>Công thức</small><div class="struct zh">${esc(it[1])}</div>${it[10]?`<div class="spy">${esc(it[10])}</div>`:''}</div>
   ${gpUse(it)}<div class="ex"><div><div class="z zh">${esc(it[3])}</div><div class="p">${esc(it[4])}</div><div class="t">${esc(it[5])}</div></div>${spk(it[3])}</div>${extra||''}<div id="gx-${k}">${gxHtml(k)}</div>`}
@@ -2223,10 +2224,10 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='2.0.0-beta.2+cc856aab';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.0.0-beta.3+ed4314b2';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
-<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.2 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
+<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.3 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
 </body>
 </html>
