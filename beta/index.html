@@ -2197,7 +2197,7 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
  .lvh{gap:10px;align-items:flex-start}.lvb{width:64px;height:64px;border-radius:14px}
 }
 </style>
-<script src="fb.js"></script>
+<script src="fb.js?v=8299bcc2"></script>
 <style>
 #hpI{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:#fff;color:#2a1a14;border-radius:18px;box-shadow:0 10px 40px rgba(60,20,10,.28);padding:14px 16px 14px 14px;display:flex;gap:12px;align-items:center;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;animation:hpIn .35s ease-out}
 #hpI[hidden]{display:none}
@@ -2235,7 +2235,7 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='2.0.0-beta.8+6c4dc9af';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.0.0-beta.8+126ef431';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
