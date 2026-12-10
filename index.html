@@ -1740,5 +1740,42 @@ function lsDiag(){const f=t=>t?new Date(t).toLocaleString('vi-VN'):'chưa có';c
   prep();addLevelAch();if(SET.tp>=TOP.length)SET.tp=0;checkAch(!Object.keys(ST.ach).length);render();tryFreeze();setTimeout(()=>tryFreeze(true),12000);if((ST.pf||{}).lb)setTimeout(lbPush,3000)}catch(err){app.innerHTML='<p class="empty">Không tải được dữ liệu học. Hãy tải lại trang.</p>'}})();
 }
 </script>
+<style>
+#hpI{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:#fff;color:#2a1a14;border-radius:18px;box-shadow:0 10px 40px rgba(60,20,10,.28);padding:14px 16px 14px 14px;display:flex;gap:12px;align-items:center;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;animation:hpIn .35s ease-out}
+#hpI[hidden]{display:none}
+#hpI img{width:48px;height:48px;border-radius:12px;flex:none}
+#hpI b{display:block;font-size:16px;margin-bottom:2px}
+#hpI .s{font-size:14px;color:#6b5a52}
+#hpI .sh{display:inline-block;vertical-align:-4px;width:18px;height:18px}
+#hpI .go{flex:none;background:#c62f22;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:700 15px inherit;cursor:pointer;min-height:44px}
+#hpI .x{position:absolute;top:4px;right:6px;background:none;border:0;font-size:18px;color:#9a8a82;cursor:pointer;width:32px;height:32px}
+#hpI.ios:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+@media (prefers-color-scheme:dark){#hpI{background:#2a211d;color:#f3e9e4}#hpI .s{color:#c9b8af}#hpI.ios:after{border-top-color:#2a211d}}
+@keyframes hpIn{from{opacity:0;transform:translate(-50%,20px)}}
+@media (prefers-reduced-motion:reduce){#hpI{animation:none}}
+</style>
+<div id="hpI" hidden role="dialog" aria-label="Cài HanyuPro"></div>
+<script>
+{const box=document.getElementById('hpI'),K='hp-inst-x',ua=navigator.userAgent;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const snoozed=()=>{try{return Date.now()-(+localStorage.getItem(K)||0)<14*864e5}catch(e){return false}};
+ const snooze=()=>{try{localStorage.setItem(K,Date.now())}catch(e){}box.hidden=true};
+ const IOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const INAPP=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|Claude/i.test(ua);
+ const SAFARI=IOS&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)&&!INAPP;
+ const ICON='<img src="apple-touch-icon.png" alt="">';
+ const SHARE='<svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Chia sẻ"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
+ const show=(html,cls)=>{box.className=cls||'';box.innerHTML=html+'<button class="x" aria-label="Đóng">✕</button>';box.hidden=false;box.querySelector('.x').onclick=snooze};
+ let ev=null;
+ if(!standalone){
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(snoozed())return;
+    show(ICON+'<div style="flex:1"><b>Cài HanyuPro</b><span class="s">Mở nhanh như app, có icon riêng.</span></div><button class="go">📲 Cài</button>');
+    box.querySelector('.go').onclick=async()=>{box.hidden=true;try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome!=='accepted')snooze()}catch(er){}ev=null}});
+  addEventListener('appinstalled',()=>{box.hidden=true});
+  setTimeout(()=>{if(!box.hidden||snoozed())return;
+    if(IOS&&INAPP)show(ICON+'<div style="flex:1;padding-right:18px"><b>Mở bằng Safari để giữ tiến độ</b><span class="s">Bấm ⋯ hoặc biểu tượng la bàn › <b style="display:inline">Mở bằng Safari</b>. Trong ứng dụng này, tiến độ có thể bị xoá.</span></div>');
+    else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
+  },4000)}}
+</script>
 </body>
 </html>
