@@ -36,6 +36,26 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 </style>
 <style>.rpb{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 30px 8px 0;text-align:left}.rpb.me{margin:0 0 8px 30px;background:var(--jadebg);border-color:transparent}.rpb small{color:var(--mut,#887);display:block;font-size:13px}.rpb .qbig{font-size:1.25em}</style>
 <style>.brm{position:fixed;inset:0;z-index:60;background:rgba(20,8,5,.55);display:flex;align-items:center;justify-content:center;padding:16px}.brm[hidden]{display:none}.brc{position:relative;background:var(--bg,#fff);color:var(--ink);border-radius:18px;padding:16px;max-width:min(440px,94vw);max-height:94vh;overflow:auto}.brc img{display:block;width:100%;border-radius:12px;margin:0 0 10px}.brc .sbx{position:absolute;top:8px;right:8px}</style>
+<style>
+.aub{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--red,#c62f22);border:0;border-radius:22px;padding:7px 13px;min-height:38px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;flex:none;box-shadow:0 2px 8px -3px rgba(0,0,0,.3)}
+.aub.in{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.aub[hidden]{display:none!important}
+@media(max-width:520px){.aub .aul{display:none}.aub{width:36px;height:36px;min-height:36px;padding:0;justify-content:center;font-size:17px}}
+.auc{width:min(420px,94vw)}
+.auc label{display:block;font-size:14px;font-weight:600;margin:0 0 10px}
+.auc input[type=email],.auc input[type=password],.auc input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.auc .auf .btn.pri{width:100%;justify-content:center;min-height:44px}
+.aug{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;font-weight:600}
+.auor{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0 10px}.auor:before,.auor:after{content:"";flex:1;height:1px;background:var(--line)}
+.autab{display:flex;background:var(--cover);border-radius:12px;padding:3px;margin:0 0 12px}.autab button{flex:1;border:0;background:none;padding:8px;border-radius:10px;font:600 14px inherit;font-family:inherit;color:var(--mute);cursor:pointer}.autab button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.aue{color:var(--red);background:var(--redbg);border-radius:10px;padding:8px 10px;font-size:14px;margin:0 0 10px}
+.auok{color:var(--jade);background:var(--jadebg);border-radius:10px;padding:8px 10px;font-size:14px;margin:0 0 10px}
+.auwarn{background:var(--goldbg);border-radius:10px;padding:8px 10px;font-size:14px;margin:0 0 10px}
+.aume{display:flex;gap:12px;align-items:center;margin:0 0 10px}.aume img,.auini{width:48px;height:48px;border-radius:50%;flex:none}.auini{display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:700;font-size:20px}
+.aubn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--jadebg);border:1px solid var(--jade);border-radius:14px;padding:10px 12px;margin:0 0 14px}.aubn>span{flex:1 1 220px}
+.aubox{grid-column:1/-1;border:1px solid var(--jade)!important}
+@media(max-width:430px){.topin{gap:8px}.brand .zs{display:none}.gear{padding:8px 11px}}
+</style>
 <style>[data-gx],a[href="#noi-ai"],a[href="#xep-hang"],a[href="#quan-tri"]{display:none!important}</style>
 </head>
 <body>
@@ -452,7 +472,7 @@ html[data-season]:not([data-season=""]) .top::after{content:"";position:absolute
 
 <script>
 {
-const LEARN=true,NOCAP=n=>n==='dictation'?new Promise(r=>{const w=()=>D?r(webDict()):setTimeout(w,200);w()}):Promise.resolve(null);
+const LEARN=true,NOCAP=n=>n==='dictation'?new Promise(r=>{const w=()=>D?r(webDict()):setTimeout(w,200);w()}):n==='db'?webDB():n==='user'?webUser():Promise.resolve(null);
 // nhận giọng nói của trình duyệt (thay cho capability dictation)
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
   let r=null,on=false,cb={p:()=>{},f:()=>{},s:()=>{}};
@@ -465,6 +485,110 @@ function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
       r.onerror=e=>{st(false);no({code:(e.error==='not-allowed'||e.error==='service-not-allowed')?'not_granted':e.error})};
       r.onend=()=>st(false);r.start()}catch(e){st(false);no(e)}})},
     stop(){try{r&&r.stop()}catch(e){}st(false);return Promise.resolve()}}}
+// ---------- (web) tài khoản HanyuPro: đăng nhập Google / email (Firebase), tiến độ lưu trên mây ----------
+const AU={u:undefined,mode:'in',msg:'',err:'',busy:0,last:0,out:0};
+const fbWait=ms=>new Promise(r=>{if(window.FB)return r(window.FB);const t=setTimeout(()=>r(null),ms);addEventListener('fbready',()=>{clearTimeout(t);r(window.FB)},{once:true})});
+async function fbUser(){const F=await fbWait(9000);if(!F)return null;const u=await Promise.race([F.ready,new Promise(r=>setTimeout(()=>r(undefined),9000))]);return u===undefined?F.auth.currentUser:u}
+const webSnap=s=>({exists:s.exists(),id:s.id,data:()=>s.data()||{},metadata:{fromCache:false}});
+const stObj=()=>{const o={r:ST.r,e:ST.e,m:JSON.stringify(ST.m),ts:ST.ts,v:3,wv:WEBVER};for(const f of MAPS)o[f]=JSON.stringify(ST[f]);return o};
+function webDoc(seg){const prog=seg[seg.length-1]==='progress';
+  return{
+    // trước khi ghi tiến độ: đọc bản trên mây và gộp (máy khác có thể vừa lưu), rồi mới ghi bản đã gộp
+    async set(o){if(prog){const s=await FB.get(...seg);if(s.exists()){const r=merge(s.data());if(r.changed){if(D)checkAch(true);saveLocal();if(D&&!busy())render()}}o=stObj()}
+      await FB.set(o,...seg);if(prog){AU.last=Date.now();auPaint()}},
+    get:()=>FB.get(...seg).then(webSnap),delete:()=>FB.del(...seg),
+    onSnapshot(cb,er){let on=true,bz=0;const run=()=>{if(!on||bz)return;bz=1;FB.get(...seg).then(s=>{bz=0;if(!on)return;if(prog){AU.last=Date.now()}cb(webSnap(s));if(prog)auPaint()}).catch(e=>{bz=0;er&&er(e)})};run();
+      const v=()=>{if(document.visibilityState==='visible')run()};document.addEventListener('visibilitychange',v);const t=setInterval(v,5*60e3);
+      return()=>{on=false;clearInterval(t);document.removeEventListener('visibilitychange',v)}}}}
+const webNo={set:()=>Promise.reject(new Error('web')),get:()=>Promise.resolve({exists:false,data:()=>({}),docs:[]}),delete:()=>Promise.resolve(),onSnapshot:()=>()=>{}};
+webNo.doc=webNo.where=webNo.orderBy=webNo.limit=()=>webNo;
+async function webDB(){const u=await fbUser();if(!u)return null;
+  return{collection:p=>p==='data/users/'+u.uid?{doc:id=>webDoc(['users',u.uid,'data',String(id)]),get:()=>FB.list('users',u.uid,'data').then(q=>({docs:q.docs.map(webSnap)})),onSnapshot:()=>()=>{}}:webNo,doc:()=>webNo}}
+async function webUser(){const u=await fbUser();if(!u)return null;return{id:async()=>u.uid,isOwner:async()=>false,name:async()=>u.displayName||''}}
+// lưu lên mây gom lại (đỡ tốn lượt ghi), và lưu ngay khi rời app
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dbRef&&srvSeen&&touch.t){clearTimeout(touch.t);touch.t=0;push()}});
+const INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Zalo|Line\/|Messenger|MicroMessenger|TikTok|Claude/i.test(navigator.userAgent||'');
+const AUE={'invalid-email':'Email chưa đúng định dạng.','missing-email':'Bạn chưa nhập email.','missing-password':'Bạn chưa nhập mật khẩu.','user-not-found':'Email hoặc mật khẩu chưa đúng.','wrong-password':'Email hoặc mật khẩu chưa đúng.','invalid-credential':'Email hoặc mật khẩu chưa đúng. Nếu bạn từng đăng nhập bằng Google, hãy bấm "Tiếp tục với Google".','invalid-login-credentials':'Email hoặc mật khẩu chưa đúng.','email-already-in-use':'Email này đã có tài khoản. Bạn chuyển sang "Đăng nhập" nhé (hoặc dùng Google nếu từng đăng nhập bằng Google).','weak-password':'Mật khẩu cần ít nhất 6 ký tự.','popup-closed-by-user':'Bạn đã đóng cửa sổ đăng nhập Google.','cancelled-popup-request':'Bạn đã đóng cửa sổ đăng nhập Google.','popup-blocked':'Trình duyệt chặn cửa sổ đăng nhập Google. Bạn cho phép cửa sổ bật lên rồi bấm lại, hoặc đăng nhập bằng email.','network-request-failed':'Không có mạng. Bạn kiểm tra kết nối rồi thử lại.','too-many-requests':'Thử sai quá nhiều lần. Bạn đợi vài phút hoặc bấm "Quên mật khẩu?".','unauthorized-domain':'Trang này chưa được phép đăng nhập. Bạn báo cho quản trị HanyuPro nhé.','operation-not-allowed':'Cách đăng nhập này chưa được bật. Bạn báo cho quản trị HanyuPro nhé.','user-disabled':'Tài khoản này đã bị khoá.','web-storage-unsupported':'Trình duyệt đang chặn lưu dữ liệu (chế độ ẩn danh?). Bạn mở bằng cửa sổ thường nhé.','account-exists-with-different-credential':'Email này đã đăng ký bằng mật khẩu. Bạn đăng nhập bằng email và mật khẩu nhé.'};
+const auErr=e=>{const c=String(e&&e.code||'').replace('auth/','');return AUE[c]||('Chưa đăng nhập được'+(c?' ('+c+')':'')+'. Bạn thử lại nhé.')};
+const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const auWhen=t=>{if(!t)return'chưa';const s=Math.round((Date.now()-t)/1000);return s<60?'vừa xong':s<3600?Math.round(s/60)+' phút trước':new Date(t).toLocaleString('vi-VN')};
+function auInner(){const u=AU.u;
+  if(u){const nm=esc(u.displayName||NM()||'Người học'),em=esc(u.email||'');
+    if(AU.out)return`<h3 style="margin:0 0 8px">Đăng xuất?</h3><p class="small">Tiến độ của bạn <b>vẫn nằm an toàn trong tài khoản</b>. Khi đăng xuất, HanyuPro sẽ xoá tiến độ khỏi <b>máy này</b> để người khác dùng máy không thấy được. Lần sau đăng nhập lại là có đủ.</p>
+      ${AU.err?`<p class="aue">${esc(AU.err)}</p>`:''}<div class="tool" style="justify-content:flex-end"><button class="btn" data-auback="1">Ở lại</button><button class="btn pri" data-auoutok="1" ${AU.busy?'disabled':''}>${AU.busy?'Đang lưu…':'Đăng xuất'}</button></div>`;
+    return`<h3 style="margin:0 0 10px">☁️ Tài khoản của bạn</h3><div class="aume">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:`<span class="auini">${esc((u.displayName||u.email||'?').trim().charAt(0).toUpperCase())}</span>`}<div><b>${nm}</b><div class="small muted">${em}</div></div></div>
+      <p class="small">✅ Tiến độ học tự lưu vào tài khoản. Mở HanyuPro ở máy khác và đăng nhập cùng tài khoản là học tiếp được ngay.</p>
+      <p class="small muted" id="auLast">Lưu/tải lần cuối: ${auWhen(AU.last)}</p>${AU.err?`<p class="aue">${esc(AU.err)}</p>`:''}${AU.msg?`<p class="auok">${esc(AU.msg)}</p>`:''}
+      <div class="tool" style="justify-content:flex-end"><button class="btn" data-ausync="1">🔄 Đồng bộ ngay</button><button class="btn" data-auout="1">Đăng xuất</button></div>`}
+  const m=AU.mode,dis=AU.busy?'disabled':'';
+  if(m==='reset')return`<h3 style="margin:0 0 6px">Quên mật khẩu</h3><p class="small muted">Nhập email bạn đã dùng để tạo tài khoản. HanyuPro sẽ gửi thư có đường dẫn đặt lại mật khẩu (xem cả hộp thư Spam/Quảng cáo).</p>
+    <form id="auF" class="auf"><label>Email<input type="email" name="em" autocomplete="email" required></label>${AU.err?`<p class="aue">${esc(AU.err)}</p>`:''}${AU.msg?`<p class="auok">${esc(AU.msg)}</p>`:''}
+    <button class="btn pri" ${dis}>Gửi email đặt lại mật khẩu</button></form><p class="small" style="text-align:center"><a href="#" data-aumode="in">← Quay lại đăng nhập</a></p>`;
+  return`<h3 style="margin:0 0 4px">${m==='up'?'Tạo tài khoản HanyuPro':'Đăng nhập HanyuPro'}</h3><p class="small muted" style="margin:0 0 12px">Đăng nhập để tiến độ học <b>tự lưu</b> và mở được trên <b>mọi máy</b>: điện thoại, máy tính, máy tính bảng.</p>
+    ${INAPP?`<p class="auwarn">Bạn đang mở trong Zalo/Facebook/Messenger. Google không cho đăng nhập ở đây: hãy bấm ⋯ › <b>Mở bằng trình duyệt</b> (Safari/Chrome), hoặc dùng email bên dưới.</p>`:''}
+    <button class="btn aug" data-augoogle="1" ${dis}>${GSVG}<span>Tiếp tục với Google</span></button>
+    <div class="auor"><span>hoặc dùng email bất kỳ</span></div>
+    <div class="autab"><button type="button" class="${m==='in'?'on':''}" data-aumode="in">Đăng nhập</button><button type="button" class="${m==='up'?'on':''}" data-aumode="up">Tạo tài khoản</button></div>
+    <form id="auF" class="auf">${m==='up'?`<label>Tên của bạn<input type="text" name="nm" maxlength="40" autocomplete="name" value="${esc(NM())}" placeholder="Ví dụ: Minh Anh"></label>`:''}
+      <label>Email<input type="email" name="em" autocomplete="email" required placeholder="ten@gmail.com"></label>
+      <label>Mật khẩu${m==='up'?' (ít nhất 6 ký tự)':''}<input type="password" name="pw" autocomplete="${m==='up'?'new-password':'current-password'}" minlength="6" required></label>
+      ${AU.err?`<p class="aue">${esc(AU.err)}</p>`:''}${AU.msg?`<p class="auok">${esc(AU.msg)}</p>`:''}
+      <button class="btn pri" ${dis}>${AU.busy?'Đang xử lý…':m==='up'?'Tạo tài khoản':'Đăng nhập'}</button></form>
+    ${m==='in'?'<p class="small" style="text-align:center;margin:10px 0 0"><a href="#" data-aumode="reset">Quên mật khẩu?</a></p>':''}
+    <p class="small muted" style="margin:12px 0 0">Tiến độ đang có trên máy này sẽ được gộp vào tài khoản, không mất gì. Không đăng nhập vẫn học bình thường, chỉ là tiến độ chỉ nằm trên máy này.</p>`}
+function auOpen(mode){AU.err='';AU.msg='';AU.out=0;if(mode)AU.mode=mode;let m=$('#auM');if(!m){m=document.createElement('div');m.id='auM';m.className='brm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Tài khoản');document.body.appendChild(m)}
+  m.hidden=false;auPaint();setTimeout(()=>{const i=m.querySelector('input:not([type=hidden])');if(i&&!('ontouchstart' in window))i.focus()},50)}
+function auClose(){const m=$('#auM');if(m)m.hidden=true}
+function auPaint(){const m=$('#auM');if(m&&!m.hidden)m.innerHTML=`<div class="brc auc"><button class="sbx" data-aux="1" aria-label="Đóng">✕</button>${auInner()}</div>`;
+  const b=$('#aub');if(b){b.hidden=AU.u===undefined;b.className='aub'+(AU.u?' in':'');b.innerHTML=AU.u?'<span aria-hidden="true">☁️</span><span class="aul">Đã lưu</span>':'<span aria-hidden="true">👤</span><span class="aul">Đăng nhập</span>';b.title=AU.u?('Tài khoản: '+(AU.u.email||AU.u.displayName||'')):'Đăng nhập để lưu tiến độ trên mọi máy'}
+  const x=$('#auBox');if(x)x.outerHTML=auBox();const l=$('#auLast');if(l&&AU.u)l.textContent='Lưu/tải lần cuối: '+auWhen(AU.last)}
+function auBox(){if(AU.u===undefined)return'<section class="pbox aubox" id="auBox"><h3>☁️ Tài khoản</h3><p class="small muted">Đang kiểm tra…</p></section>';
+  if(AU.u)return`<section class="pbox aubox" id="auBox"><h3>☁️ Tài khoản & đồng bộ</h3><p class="small">Đã đăng nhập: <b>${esc(AU.u.email||AU.u.displayName||'')}</b>. Tiến độ tự lưu vào tài khoản, mở trên máy khác vẫn còn.</p><div class="tool"><button class="btn" data-auopen="1">Quản lý tài khoản</button></div></section>`;
+  return`<section class="pbox aubox" id="auBox"><h3>☁️ Lưu tiến độ trên mọi máy</h3><p class="small">Đăng nhập bằng <b>Google</b> hoặc <b>email</b> để không bao giờ mất tiến độ (kể cả khi đổi điện thoại, xoá dữ liệu trình duyệt) và học tiếp trên máy khác.</p><div class="tool"><button class="btn pri" data-auopen="1">Đăng nhập / Tạo tài khoản</button></div></section>`}
+function auBanner(){if(AU.u!==null)return'';let x=0;try{x=+localStorage.getItem('hp-aub')||0}catch(e){}if(Date.now()-x<5*864e5)return'';
+  return`<div class="aubn" id="auBn"><span>☁️ <b>Đăng nhập để giữ tiến độ</b> trên mọi máy, không lo mất khi đổi điện thoại.</span><button class="btn pri" data-auopen="1">Đăng nhập</button><button class="sbx" data-aubx="1" aria-label="Để sau">✕</button></div>`}
+// gắn vào trang: nút trên thanh đầu, thẻ ở Hồ sơ, nhắc ở Tổng quan
+function auMount(){const v=view();
+  if(v==='ho-so'){const h=app.querySelector('h1');if(h&&!$('#auBox'))h.insertAdjacentHTML('afterend',auBox())}
+  if(v==='tong-quan'&&!$('#auBn')){const b=auBanner();if(b)app.insertAdjacentHTML('afterbegin',b)}}
+function wipeLocal(){dbRef=null;dbCol=null;clearTimeout(touch.t);
+  ST.r='';ST.e='';ST.m={};ST.ts=0;for(const f of MAPS)ST[f]={};
+  try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k.startsWith(LK+'-bak-')||k==='hp-save'))localStorage.removeItem(k)}}catch(e){}
+  saveLocal();clearTimeout(saveLocal.t);return idbPut(LK,'').catch(()=>{})}
+async function auAfterLogin(u){let prev='';try{prev=localStorage.getItem('hp-uid')||''}catch(e){}
+  if(prev&&prev!==u.uid)await wipeLocal();try{localStorage.setItem('hp-uid',u.uid)}catch(e){}
+  AU.msg='Đăng nhập thành công! Đang tải tiến độ của bạn…';AU.err='';auPaint();setTimeout(()=>location.reload(),600)}
+async function auSignOut(){AU.busy=1;AU.err='';auPaint();
+  try{if(dbRef){if(!srvSeen)throw new Error('chưa tải');clearTimeout(touch.t);await dbRef.set(stObj())}
+    await FB.signOut();await wipeLocal();try{localStorage.removeItem('hp-uid')}catch(e){}location.reload()}
+  catch(e){AU.busy=0;AU.err='Chưa lưu được tiến độ lên tài khoản (có thể đang mất mạng). Bạn kết nối mạng rồi bấm Đăng xuất lại, để không mất phần vừa học.';auPaint()}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-auopen],[data-aux],[data-aumode],[data-augoogle],[data-auout],[data-auoutok],[data-auback],[data-ausync],[data-aubx],#aub,#auM');if(!t)return;const ds=t.dataset;
+  if(t.id==='auM'){if(e.target===t)auClose();return}
+  if(t.id==='aub'||ds.auopen){e.preventDefault();auOpen(AU.u?null:'in');return}
+  if(ds.aux){auClose();return}
+  if(ds.aubx){try{localStorage.setItem('hp-aub',Date.now())}catch(er){}const b=$('#auBn');if(b)b.remove();return}
+  if(ds.aumode){e.preventDefault();AU.mode=ds.aumode;AU.err='';AU.msg='';auPaint();return}
+  if(ds.auback){AU.out=0;AU.err='';auPaint();return}
+  if(ds.auout){AU.out=1;AU.err='';auPaint();return}
+  if(ds.auoutok){auSignOut();return}
+  if(ds.ausync){AU.msg='';AU.err='';if(!dbRef){AU.err='Chưa kết nối được tài khoản. Bạn tải lại trang nhé.';auPaint();return}
+    clearTimeout(touch.t);dbRef.set(stObj()).then(()=>{AU.msg='Đã đồng bộ xong.';auPaint()}).catch(()=>{AU.err='Chưa đồng bộ được (có thể đang mất mạng).';auPaint()});return}
+  if(ds.augoogle){if(!window.FB){AU.err='Chưa tải xong phần đăng nhập. Bạn kiểm tra mạng rồi thử lại.';auPaint();return}
+    AU.busy=1;AU.err='';auPaint();FB.google().then(c=>auAfterLogin(c.user)).catch(er=>{AU.busy=0;AU.err=auErr(er);auPaint()});return}},true);
+document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='auF')return;e.preventDefault();e.stopPropagation();if(!window.FB){AU.err='Chưa tải xong phần đăng nhập. Bạn kiểm tra mạng rồi thử lại.';auPaint();return}
+  const f=e.target,em=(f.em.value||'').trim(),pw=f.pw?f.pw.value:'',nm=f.nm?f.nm.value.trim():'';AU.busy=1;AU.err='';AU.msg='';auPaint();
+  const ok=()=>{AU.busy=0},bad=er=>{AU.busy=0;AU.err=auErr(er);auPaint();const g=$('#auF');if(g&&g.em)g.em.value=em};
+  if(AU.mode==='reset'){FB.reset(em).then(()=>{ok();AU.msg='Đã gửi! Bạn mở email (xem cả Spam), bấm đường dẫn để đặt mật khẩu mới rồi quay lại đăng nhập.';auPaint()}).catch(bad);return}
+  if(AU.mode==='up'){FB.signUp(em,pw,nm).then(c=>{if(nm&&!NM()){ST.pf.name=nm;touch('pf:name')}auAfterLogin(c.user)}).catch(bad);return}
+  FB.signIn(em,pw).then(c=>auAfterLogin(c.user)).catch(bad)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#auM');if(m&&!m.hidden)auClose()}});
+setTimeout(function auInit(){const h=$('#hav');if(h&&!$('#aub')){const b=document.createElement('button');b.id='aub';b.type='button';b.hidden=true;h.parentNode.insertBefore(b,h)}
+  fbWait(9000).then(F=>{if(!F){AU.u=null;auPaint();return}
+    F.onUser(u=>{const was=AU.u;AU.u=u||null;
+      if(u){try{if(!localStorage.getItem('hp-uid'))localStorage.setItem('hp-uid',u.uid)}catch(e){}
+        // tên hiển thị: lấy từ Google nếu người học chưa đặt (đợi tải xong tiến độ trên mây)
+        const nmw=()=>{if(!srvSeen)return setTimeout(nmw,1500);if(!NM()&&u.displayName&&D){ST.pf.name=u.displayName.slice(0,40);touch('pf:name');if(!busy())render()}};nmw()}
+      auPaint();if(was===undefined&&D&&!busy()&&(view()==='tong-quan'||view()==='ho-so'))render()})})},0);
 
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -473,8 +597,8 @@ const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:'
 const VIEWS=['tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='1.16.0',BUILD='261210.40';
-const CHANGES=[['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='1.17.0',BUILD='261210.41';
+const CHANGES=[['1.17.0','10/12/2026','261210.41',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -529,7 +653,7 @@ const pad2=n=>String(n).padStart(2,'0'),today=(d=new Date())=>`${d.getFullYear()
 function touch(k){ST.ts=Date.now();if(k){const ks=[].concat(k);ks.forEach(mark);
     if(ks.some(x=>!/^(pf|ach|days|tq|ga|fz):/.test(x))){const td=today();ST.days[td]=(ST.days[td]||0)+1;mark('days:'+td);const h=new Date().getHours();
       if(h<7&&!ST.ga.early){ST.ga.early=1;mark('ga:early')}if(h>=22&&!ST.ga.late){ST.ga.late=1;mark('ga:late')}}}
-  if(k&&D)checkAch(false);saveLocal();if(D&&(ST.pf||{}).lb){clearTimeout(touch.lb);touch.lb=setTimeout(lbPush,4000)}if(dbRef&&srvSeen){clearTimeout(touch.t);touch.t=setTimeout(push,1200)}}
+  if(k&&D)checkAch(false);saveLocal();if(D&&(ST.pf||{}).lb){clearTimeout(touch.lb);touch.lb=setTimeout(lbPush,4000)}if(dbRef&&srvSeen){clearTimeout(touch.t);touch.t=setTimeout(()=>{touch.t=0;push()},5000)}}
 async function push(){if(inflight){again=true;return}inflight=true;
   try{const o={r:ST.r,e:ST.e,m:JSON.stringify(ST.m),ts:ST.ts,v:3,wv:WEBVER};for(const f of MAPS)o[f]=JSON.stringify(ST[f]);await dbRef.set(o);setSync('Đã đồng bộ mọi thiết bị');if(CLOUD!==true){CLOUD=true;if(D&&view()==='tong-quan'&&!busy())render()}}
   catch(e){setSync('Chưa đồng bộ được · đã lưu trên máy này');if(CLOUD!==false){CLOUD=false;if(D&&view()==='tong-quan'&&!busy())render()}}
@@ -677,7 +801,7 @@ function render(){const v=view(),g=groupOf(v);if(GROUPS[g])SET['lg_'+g]=v;
   document.querySelectorAll('#tabs a').forEach(a=>{const ag=a.dataset.g;a.classList.toggle('on',ag===g||(ag==='home'&&v==='tong-quan'));if(GROUPS[ag])a.setAttribute('href','#'+(SET['lg_'+ag]||GROUPS[ag][1][0][0]))});
   const sn=$('#subtabs');if(GROUPS[g]){sn.hidden=false;sn.innerHTML='<div>'+GROUPS[g][1].map(([h,l])=>`<a href="#${h}" class="${h===v?'on':''}">${l}</a>`).join('')+'</div>'}else sn.hidden=true;
   document.body.classList.toggle('nopy',SET.py==='0');
-  ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'nhap-vai':vRole,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'quan-tri':vAdmin,'cai-app':vInstall})[v]();paintAv();saveLocal()}
+  ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'nhap-vai':vRole,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'quan-tri':vAdmin,'cai-app':vInstall})[v]();paintAv();auMount();saveLocal()}
 const cnt=(ids,v,f)=>ids.reduce((a,i)=>a+(rt(i,f)===v?1:0),0);
 const pct=(a,b)=>b?Math.round(a*100/b):0;
 const tzb=z=>`<b class="${z.length>=5?'l5':z.length===4?'l4':z.length===3?'l3':''}">${esc(z)}</b>`;
@@ -1052,7 +1176,7 @@ function vInfo(){app.innerHTML=`<h1 class="h2">Thông tin</h1>
  <div class="icard"><img src="logo.svg" alt="Logo HanyuPro" width="64" height="64"><div><b>HanyuPro 汉语</b><div class="small">Phiên bản ${WEBVER} (bản dựng ${BUILD})</div><div class="small muted">Dữ liệu cập nhật ${esc(D.meta.date)} · © 2026 Duc Nguyen. All rights reserved.</div>
   <div class="small" style="margin-top:4px">${D.w.length.toLocaleString('vi-VN')} từ vựng · ${TOP.length} chủ đề · ${DLIST.length} bài hội thoại · ${D.meta.n.q} câu luyện tập · ${D.meta.n.p} câu hay dùng · ${D.meta.n.g} điểm ngữ pháp · ${D.by.length} bài khóa Boya.</div></div></div>
  <p class="small" style="margin:-4px 0 12px"><a href="#cai-app">📲 Cài HanyuPro lên điện thoại hoặc máy tính ›</a></p><details class="ib" open><summary>Có gì mới</summary><div>${CHANGES.map(([v,d,b,L],k)=>`<p class="small" style="margin:${k?10:0}px 0 2px"><b>${v}</b> · ${d}${b?' · bản dựng '+b:''}</p><ul class="small" style="margin:0;padding-left:20px">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div></details>
- <details class="ib"><summary>Lưu & khôi phục tiến độ</summary><div>${lsDiag()}Tiến độ (đánh dấu từ Trung – Việt và Trung – Anh, ngữ pháp, câu hay dùng, hội thoại, bài luyện tập, câu ★, bài khóa đã gõ, hồ sơ và huy hiệu) được lưu ngay trên trình duyệt của máy bạn đang dùng, không cần tài khoản. Mỗi máy, mỗi trình duyệt có tiến độ riêng: muốn chuyển sang máy khác, hãy dùng mã tiến độ bên dưới. Trên điện thoại, nên thêm HanyuPro vào màn hình chính (xem 📲 Cài app) và mở từ icon đó. Trạng thái hiện tại: <b id="syncInfo">${esc($('#sync').textContent)}</b>.<p>Mỗi khi app lên phiên bản mới, app tự cất một bản sao lưu tiến độ cũ (trên máy và trên tài khoản) trước khi đổi bất cứ gì, rồi gộp sang bản mới — không xoá mục nào. Nếu thấy thiếu, bấm nút dưới để bổ sung lại từ các bản sao lưu (chỉ điền vào chỗ đang trống, không đè lên những gì bạn học sau đó).<div class="tool" style="margin-top:8px"><button class="btn" data-restore="1">Khôi phục từ bản sao lưu</button><span class="small" id="rsMsg"></span></div></p><p><b>Chuyển sang máy khác bằng mã:</b> Sao chép đoạn mã tiến độ để cất giữ, hoặc dán mã đã sao chép vào ô dưới rồi bấm "Nạp".<div class="tool" style="margin-top:8px"><button class="btn" data-copy="1">Sao chép tiến độ</button><span class="small" id="cpMsg"></span></div>
+ <details class="ib"><summary>Lưu & khôi phục tiến độ</summary><div>${lsDiag()}Tiến độ (đánh dấu từ Trung – Việt và Trung – Anh, ngữ pháp, câu hay dùng, hội thoại, bài luyện tập, câu ★, bài khóa đã gõ, hồ sơ và huy hiệu) được lưu ngay trên trình duyệt của máy bạn đang dùng. <b>Đăng nhập</b> (nút trên thanh đầu, bằng Google hoặc email) để tiến độ tự lưu vào tài khoản và học tiếp trên mọi máy. Không đăng nhập thì mỗi máy có tiến độ riêng: muốn chuyển sang máy khác, hãy dùng mã tiến độ bên dưới. Trên điện thoại, nên thêm HanyuPro vào màn hình chính (xem 📲 Cài app) và mở từ icon đó. Trạng thái hiện tại: <b id="syncInfo">${esc($('#sync').textContent)}</b>.<p>Mỗi khi app lên phiên bản mới, app tự cất một bản sao lưu tiến độ cũ (trên máy và trên tài khoản) trước khi đổi bất cứ gì, rồi gộp sang bản mới — không xoá mục nào. Nếu thấy thiếu, bấm nút dưới để bổ sung lại từ các bản sao lưu (chỉ điền vào chỗ đang trống, không đè lên những gì bạn học sau đó).<div class="tool" style="margin-top:8px"><button class="btn" data-restore="1">Khôi phục từ bản sao lưu</button><span class="small" id="rsMsg"></span></div></p><p><b>Chuyển sang máy khác bằng mã:</b> Sao chép đoạn mã tiến độ để cất giữ, hoặc dán mã đã sao chép vào ô dưới rồi bấm "Nạp".<div class="tool" style="margin-top:8px"><button class="btn" data-copy="1">Sao chép tiến độ</button><span class="small" id="cpMsg"></span></div>
    <textarea id="imp" style="min-height:90px;font-size:14px" placeholder="Dán mã tiến độ ở đây"></textarea><div class="tool" style="margin-top:8px"><button class="btn" data-imp="1">Nạp tiến độ</button><span class="small" id="impMsg"></span></div></p><p><b>Sao lưu bằng file:</b> lưu toàn bộ tiến độ thành một file nhỏ, khi cần thì chọn lại file đó để nạp.<div class="tool" style="margin-top:8px"><button class="btn" data-bkfile="1">⬇ Lưu file sao lưu</button><label class="btn" style="cursor:pointer">📂 Nạp từ file<input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden></label><span class="small" id="bkMsg"></span></div></p></div></details>
  <details class="ib"><summary>Giọng đọc</summary><div>Trang dùng giọng đọc tiếng Trung có sẵn trên máy, không cần mạng. <span id="vi2"></span><br><b>iPhone / iPad:</b> tắt chế độ Im lặng (nút Tác vụ hoặc công tắc bên hông) và tăng âm lượng — khi máy ở chế độ Im lặng, trang web không phát được giọng đọc. Nếu trong ứng dụng Claude vẫn không nghe, mở trang bằng Safari.<br>iPhone / iPad / Mac: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Trung (Trung Quốc đại lục) → tải giọng nữ (Tingting) và giọng nam (Li-mu). Windows: Settings › Time & language › Speech › Add voices › 中文(中华人民共和国). Thiếu giọng nam thì vai nam được đọc bằng giọng nữ hạ trầm.</div></details>
  <details class="ib"><summary>Cách chấm điểm</summary><div>Gõ chữ Hán: phải đúng từng chữ (bỏ qua khoảng trắng). Gõ nghĩa: đúng trọn một nghĩa, có hoặc không dấu, hòa/hoà đều được, được bỏ "con, cái, quả…" (Trung – Anh: bỏ "to, a, the").</div></details>
@@ -1672,7 +1796,7 @@ function vInstall(){const C={
   ios:['📱','iPhone · iPad',`<p class="small" style="margin:0 0 6px"><b>Chỉ cài một lần</b>, từ đó app tự cập nhật mỗi khi có bản mới.</p><ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b> (nếu đang ở Zalo/Facebook: bấm ⋯ › <b>Mở bằng Safari</b>).</li><li>Bấm nút <b>Chia sẻ</b> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> ở thanh dưới cùng (iPad: góc trên bên phải).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b> ➕ › bấm <b>Thêm</b>.</li><li>Từ giờ mở HanyuPro bằng icon <b>汉 PRO</b> trên màn hình chính. Tiến độ được giữ, bản mới tự cập nhật, không cần cài lại.</li></ol>`],
   android:['🤖','Android',`<ol class="big3"><li>Mở HanyuPro bằng <b>Chrome</b>.</li><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) › <b>Thêm</b>.</li></ol>`]};
   const ord=['win','mac','ios','android'].sort((a,b)=>(b===OSK)-(a===OSK));
-  app.innerHTML=`<h1 class="h2">📲 Cài app HanyuPro</h1><p class="lead">Cài HanyuPro lên điện thoại hoặc máy tính để mở nhanh như một app. Tiến độ được lưu ngay trên máy của bạn.</p>
+  app.innerHTML=`<h1 class="h2">📲 Cài app HanyuPro</h1><p class="lead">Cài HanyuPro lên điện thoại hoặc máy tính để mở nhanh như một app. Tiến độ được lưu trên máy của bạn, và tự đồng bộ giữa các thiết bị khi bạn đăng nhập.</p>
   ${INS.msg?`<div class="expl ${/✓/.test(INS.msg)?'ok':'bad'}">${esc(INS.msg)}</div>`:''}
   <section class="pbox inurl"><img src="logo.svg" alt="Icon HanyuPro" width="72" height="72"><div><b>Đường dẫn HanyuPro</b><code>${APPURL}</code><div class="tool" style="margin:8px 0 0"><button class="btn pri" data-copyurl="1">📋 Sao chép đường dẫn</button><a class="btn" href="${APPURL}" target="_blank" rel="noopener">Mở trong tab mới</a></div></div></section>
   <div class="ingrid">${ord.map(k=>`<section class="pbox inc${k===OSK?' mine':''}"><h3>${C[k][0]} ${C[k][1]}${k===OSK?' <span class="tag">Thiết bị của bạn</span>':''}</h3>${C[k][2]}</section>`).join('')}</div>`}
@@ -1820,6 +1944,7 @@ webTheme();document.addEventListener('visibilitychange',()=>{if(document.visibil
   prep();addLevelAch();if(SET.tp>=TOP.length)SET.tp=0;checkAch(!Object.keys(ST.ach).length);render();tryFreeze();setTimeout(()=>tryFreeze(true),12000);if((ST.pf||{}).lb)setTimeout(lbPush,3000)}catch(err){app.innerHTML='<p class="empty">Không tải được dữ liệu học. Hãy tải lại trang.</p>'}})();
 }
 </script>
+<script src="fb.js"></script>
 <style>
 #hpI{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:#fff;color:#2a1a14;border-radius:18px;box-shadow:0 10px 40px rgba(60,20,10,.28);padding:14px 16px 14px 14px;display:flex;gap:12px;align-items:center;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;animation:hpIn .35s ease-out}
 #hpI[hidden]{display:none}
@@ -1857,7 +1982,7 @@ webTheme();document.addEventListener('visibilitychange',()=>{if(document.visibil
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='1.16.0+c26dc439';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='1.17.0+67e203f2';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
