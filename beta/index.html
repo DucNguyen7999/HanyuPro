@@ -85,7 +85,7 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 @media(max-width:600px){.gl{display:none}.gs{display:inline}.sync{display:none}.brand small{display:none}}
 </style>
 <header class="top"><div class="sdeco" id="sdeco" aria-hidden="true"></div>
-  <div class="topin"><a class="home" href="#tong-quan" title="Về trang chủ" aria-label="HanyuPro – về trang chủ"><img class="seal" src="logo.svg" alt="" width="40" height="40"><div class="brand">HanyuPro <span class="zs" style="font-weight:600">汉语</span><small>Tự học tiếng Trung · Boya I · Boya II · HSK 1–4</small></div></a><span class="sync" id="sync">Đang mở…</span><button class="hsbtn" id="hsbtn" type="button" aria-label="Tra cứu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><form class="hsearch" id="hform" role="search"><input type="search" id="hq" placeholder="Tra cứu: 你好 · nihao · xin chào · hello" autocomplete="off" lang="zh" aria-label="Tra cứu từ, ngữ pháp, câu"><button aria-label="Tìm">🔍</button></form><a class="hadm" id="hadm" href="#quan-tri" hidden aria-label="Quản trị giao diện" title="Quản trị giao diện">🎨</a><a class="hav" id="hav" href="#ho-so" aria-label="Menu hồ sơ của bạn" aria-haspopup="true" aria-expanded="false" title="Hồ sơ & tài khoản"></a></div>
+  <div class="topin"><a class="home" href="#tong-quan" title="Về trang chủ" aria-label="HanyuPro – về trang chủ"><img class="seal" src="logo.svg" alt="" width="40" height="40"><div class="brand">HanyuPro <span class="zs" style="font-weight:600">汉语</span><small>Tự học tiếng Trung · Boya I · Boya II · HSK 1–4</small></div></a><span class="sync" id="sync">Đang mở…</span><button class="hinst" id="hinst" type="button" data-hpgo hidden aria-label="Cài HanyuPro lên máy (thêm vào màn hình chính)" title="Cài HanyuPro lên máy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6.5M9.2 11.4 12 14.2l2.8-2.8"/><path d="M10.5 18.3h3"/></svg><span class="hil">Cài app</span></button><button class="hsbtn" id="hsbtn" type="button" aria-label="Tra cứu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><form class="hsearch" id="hform" role="search"><input type="search" id="hq" placeholder="Tra cứu: 你好 · nihao · xin chào · hello" autocomplete="off" lang="zh" aria-label="Tra cứu từ, ngữ pháp, câu"><button aria-label="Tìm">🔍</button></form><a class="hadm" id="hadm" href="#quan-tri" hidden aria-label="Quản trị giao diện" title="Quản trị giao diện">🎨</a><a class="hav" id="hav" href="#ho-so" aria-label="Menu hồ sơ của bạn" aria-haspopup="true" aria-expanded="false" title="Hồ sơ & tài khoản"></a></div>
   <nav class="tabs" id="tabs" aria-label="Mục chính">
     <a href="#tong-quan" data-g="home">Tổng quan</a><a href="#tu-vung" data-g="hoc">📖 Học</a><a href="#luyen-tap" data-g="luyen">✏️ Luyện tập</a><a href="#moi-ngay" data-g="on">🔁 Ôn tập</a><a href="#quan-tri" data-g="quan-tri" class="tadm" id="tadm" hidden>🎨 Quản trị</a>
   </nav>
@@ -605,8 +605,8 @@ const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:'
 const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai','cai-dat'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='2.0.1-beta.1',BUILD='beta.1';
-const CHANGES=[['2.0.1-beta.1','11/12/2026','beta.1',['📱 Trên điện thoại bỏ ảnh đại diện bị trùng ở góc trên: Hồ sơ, Cài đặt, Tiến độ, Thành tựu… mở bằng nút “Tôi” ở thanh dưới. Máy tính vẫn bấm ảnh đại diện góc trên như cũ.']],['2.0.0','11/12/2026','261211.44',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Cài đặt, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 11 bậc, thêm 翰林 Hàn lâm, 大学士 Đại học sĩ và bậc tối thượng 太傅 Thái phó.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (mỗi ngày 40 lượt miễn phí, cần đăng nhập).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.','🛡 Website bảo vệ lượt AI miễn phí bằng Google App Check (reCAPTCHA), chỉ nhận yêu cầu từ chính HanyuPro.','💾 Nạp tiến độ bằng mã hoặc file: mục Lưu & khôi phục giữ nguyên trên màn hình và báo rõ đã gộp bao nhiêu mục.','📅 Lịch học mới ở Tổng quan và Thành tựu: xem theo Tuần hoặc Tháng, có ngày lễ, ngày hoàn hảo ⭐ và lượt đóng băng 🧊. Bấm vào một ngày để xem hôm đó thuộc thêm bao nhiêu từ, đúng bao nhiêu câu, học mấy phút và xong nhiệm vụ nào. Mục tiêu tuần nằm ngay trong lịch tuần.','🖼 Khung ảnh đại diện làm mới hoàn toàn: 23 khung chia 5 độ hiếm (Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại). Khung càng hiếm càng nhiều hiệu ứng: vòng xoay, hào quang, lấp lánh, hạt sáng bay vòng, vương miện.','⭐ Khung mở theo cấp độ: Trúc xanh (cấp 5), Phượng lửa (cấp 10), Lôi điện (cấp 15), Thiên hà (cấp 20), Nhật nguyệt (cấp 30).','🎟 Khung sự kiện giới hạn: Băng tuyết (mùa đông), Pháo xuân (Tết), Trái tim (Lễ tình nhân), Thuyền rồng (Đoan ngọ), Trăng rằm (Trung thu), nhận khi hoàn thành sự kiện.','👑 Cấp bậc kiểu VIP: mỗi bậc một chất liệu (giấy, đồng, bạc, vàng, ngọc bích, lam ngọc, tử ngọc, hồng ngọc, kim cương, hoàng kim, thần thoại). Bậc cao có ánh kim, phát sáng, vương miện; lên bậc có màn chúc mừng và tặng khung mới.','🌟 Mỗi bậc chia 3 sao ★ để lên dần (cứ vài huy hiệu lại lên một sao), thêm bậc tối thượng 太傅 Thái phó.','🖼 Icon mới cho HanyuPro 2.0: chữ 汉 to và rõ hơn trên nền đỏ, nhìn đẹp cả khi icon nhỏ trên màn hình chính.','⚙️ Trang Cài đặt mới (bấm ảnh đại diện › Cài đặt): bấm vào giọng nào là nghe thử giọng đó, chỉnh tốc độ 0,5x–2x bằng nút nhanh hoặc thanh kéo; nghĩa, pinyin, giao diện cũng gom về đây.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='2.1.0-beta.1',BUILD='beta.1';
+const CHANGES=[['2.1.0-beta.1','11/12/2026','beta.1',['📲 Website: nút “Cài app” ở thanh đầu. Android và máy tính (Chrome, Edge): bấm một lần là hiện hộp cài đặt. iPhone, iPad: bấm để xem từng bước thêm vào màn hình chính, có mũi tên chỉ đúng chỗ bấm. Nút tự ẩn khi bạn đang mở HanyuPro dạng app.','📱 Trên điện thoại bỏ ảnh đại diện bị trùng ở góc trên: Hồ sơ, Cài đặt, Tiến độ, Thành tựu… mở bằng nút “Tôi” ở thanh dưới. Máy tính vẫn bấm ảnh đại diện góc trên như cũ.']],['2.0.0','11/12/2026','261211.44',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Cài đặt, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 11 bậc, thêm 翰林 Hàn lâm, 大学士 Đại học sĩ và bậc tối thượng 太傅 Thái phó.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (mỗi ngày 40 lượt miễn phí, cần đăng nhập).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.','🛡 Website bảo vệ lượt AI miễn phí bằng Google App Check (reCAPTCHA), chỉ nhận yêu cầu từ chính HanyuPro.','💾 Nạp tiến độ bằng mã hoặc file: mục Lưu & khôi phục giữ nguyên trên màn hình và báo rõ đã gộp bao nhiêu mục.','📅 Lịch học mới ở Tổng quan và Thành tựu: xem theo Tuần hoặc Tháng, có ngày lễ, ngày hoàn hảo ⭐ và lượt đóng băng 🧊. Bấm vào một ngày để xem hôm đó thuộc thêm bao nhiêu từ, đúng bao nhiêu câu, học mấy phút và xong nhiệm vụ nào. Mục tiêu tuần nằm ngay trong lịch tuần.','🖼 Khung ảnh đại diện làm mới hoàn toàn: 23 khung chia 5 độ hiếm (Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại). Khung càng hiếm càng nhiều hiệu ứng: vòng xoay, hào quang, lấp lánh, hạt sáng bay vòng, vương miện.','⭐ Khung mở theo cấp độ: Trúc xanh (cấp 5), Phượng lửa (cấp 10), Lôi điện (cấp 15), Thiên hà (cấp 20), Nhật nguyệt (cấp 30).','🎟 Khung sự kiện giới hạn: Băng tuyết (mùa đông), Pháo xuân (Tết), Trái tim (Lễ tình nhân), Thuyền rồng (Đoan ngọ), Trăng rằm (Trung thu), nhận khi hoàn thành sự kiện.','👑 Cấp bậc kiểu VIP: mỗi bậc một chất liệu (giấy, đồng, bạc, vàng, ngọc bích, lam ngọc, tử ngọc, hồng ngọc, kim cương, hoàng kim, thần thoại). Bậc cao có ánh kim, phát sáng, vương miện; lên bậc có màn chúc mừng và tặng khung mới.','🌟 Mỗi bậc chia 3 sao ★ để lên dần (cứ vài huy hiệu lại lên một sao), thêm bậc tối thượng 太傅 Thái phó.','🖼 Icon mới cho HanyuPro 2.0: chữ 汉 to và rõ hơn trên nền đỏ, nhìn đẹp cả khi icon nhỏ trên màn hình chính.','⚙️ Trang Cài đặt mới (bấm ảnh đại diện › Cài đặt): bấm vào giọng nào là nghe thử giọng đó, chỉnh tốc độ 0,5x–2x bằng nút nhanh hoặc thanh kéo; nghĩa, pinyin, giao diện cũng gom về đây.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -2076,10 +2076,11 @@ function instBtn(){if(DST==='available')return`<button class="btn pri big" data-
 function vInstall(){const C={
   win:['🪟','Windows',`<ol class="big3"><li>Mở HanyuPro bằng <b>Chrome</b> hoặc <b>Edge</b>.</li><li>Bấm biểu tượng <b>Cài đặt</b> ở cuối thanh địa chỉ (hoặc menu ⋮ › <b>Truyền, lưu và chia sẻ</b> › <b>Cài đặt trang dưới dạng ứng dụng</b>).</li><li>Bấm <b>Cài đặt</b>: HanyuPro có cửa sổ và icon 汉 PRO riêng trong menu Start.</li></ol>`],
   mac:['🍎','macOS',`<ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b> › menu <b>Tệp</b> › <b>Thêm vào Dock</b>.</li><li>Hoặc dùng <b>Chrome</b>: biểu tượng <b>Cài đặt</b> ở cuối thanh địa chỉ › <b>Cài đặt</b>.</li><li>Mở HanyuPro từ Dock hoặc Launchpad với icon 汉 PRO.</li></ol>`],
-  ios:['📱','iPhone · iPad',`<p class="small" style="margin:0 0 6px"><b>Chỉ cài một lần</b>, từ đó app tự cập nhật mỗi khi có bản mới.</p><ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b> (nếu đang ở Zalo/Facebook: bấm ⋯ › <b>Mở bằng Safari</b>).</li><li>Bấm nút <b>Chia sẻ</b> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> ở thanh dưới cùng (iPad: góc trên bên phải).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b> ➕ › bấm <b>Thêm</b>.</li><li>Từ giờ mở HanyuPro bằng icon <b>汉 PRO</b> trên màn hình chính. Tiến độ được giữ, bản mới tự cập nhật, không cần cài lại.</li></ol>`],
+  ios:['📱','iPhone · iPad',`<p class="small" style="margin:0 0 6px"><b>Chỉ cài một lần</b>, từ đó app tự cập nhật mỗi khi có bản mới.</p><ol class="big3"><li>Mở HanyuPro bằng <b>Safari</b> (nếu đang ở Zalo/Facebook: bấm ⋯ › <b>Mở bằng Safari</b>).</li><li>Bấm nút <b>Chia sẻ</b> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> (iOS 26: bấm <b>⋯</b> cạnh thanh địa chỉ › <b>Chia sẻ</b>; iOS cũ hơn: nút ở thanh dưới cùng; iPad: góc trên bên phải).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b> ➕, giữ bật <b>Mở dưới dạng ứng dụng web</b> (nếu có) › bấm <b>Thêm</b>.</li><li>Từ giờ mở HanyuPro bằng icon <b>汉 PRO</b> trên màn hình chính. App có bộ nhớ riêng, tách khỏi Safari: <b>đăng nhập lại</b> trong app là tiến độ về đủ. Bản mới tự cập nhật, không cần cài lại.</li></ol>`],
   android:['🤖','Android',`<ol class="big3"><li>Mở HanyuPro bằng <b>Chrome</b>.</li><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) › <b>Thêm</b>.</li></ol>`]};
   const ord=['win','mac','ios','android'].sort((a,b)=>(b===OSK)-(a===OSK));
   app.innerHTML=`<h1 class="h2">📲 Cài app HanyuPro</h1><p class="lead">Cài HanyuPro lên điện thoại hoặc máy tính để mở nhanh như một app. Tiến độ được lưu trên máy của bạn, và tự đồng bộ giữa các thiết bị khi bạn đăng nhập.</p>
+  ${window.hpiHero?hpiHero():''}
   ${INS.msg?`<div class="expl ${/✓/.test(INS.msg)?'ok':'bad'}">${esc(INS.msg)}</div>`:''}
   <section class="pbox inurl"><img src="logo.svg" alt="Icon HanyuPro" width="72" height="72"><div><b>Đường dẫn HanyuPro</b><code>${APPURL}</code><div class="tool" style="margin:8px 0 0"><button class="btn pri" data-copyurl="1">📋 Sao chép đường dẫn</button><a class="btn" href="${APPURL}" target="_blank" rel="noopener">Mở trong tab mới</a></div></div></section>
   <div class="ingrid">${ord.map(k=>`<section class="pbox inc${k===OSK?' mine':''}"><h3>${C[k][0]} ${C[k][1]}${k===OSK?' <span class="tag">Thiết bị của bạn</span>':''}</h3>${C[k][2]}</section>`).join('')}</div>`}
@@ -2658,46 +2659,235 @@ details.sthelp ul{margin:8px 0 2px;padding-left:20px;font-size:14px;line-height:
 </style>
 <script src="fb.js?v=60b93980"></script>
 <style>
-#hpI{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:#fff;color:#2a1a14;border-radius:18px;box-shadow:0 10px 40px rgba(60,20,10,.28);padding:14px 16px 14px 14px;display:flex;gap:12px;align-items:center;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;animation:hpIn .35s ease-out}
+/* ===== (2.1) Cài app một chạm (chỉ website): nút trên thanh đầu, hộp hướng dẫn theo máy, mũi tên chỉ chỗ bấm, khung nhắc ===== */
+.hinst{display:none}
+.hinst:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:40px;min-width:40px;padding:0 15px 0 11px;border:0;border-radius:999px;background:#fff;color:var(--red);font:700 14.5px/1 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px -6px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .15s}
+.hinst svg{width:20px;height:20px;flex:none}
+.hinst:hover{box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+.hinst:active{transform:scale(.95)}
+.hinst:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+@media(min-width:761px){.hinst{order:1}.hav{order:2}}
+@media(max-width:760px){
+ .hinst:not([hidden]){margin-left:auto;height:38px;padding:0 13px 0 10px;font-size:14px}
+ .hinst:not([hidden])+.hsbtn{margin-left:0}
+}
+@media(max-width:380px){.hinst:not([hidden]){padding:0 11px 0 8px;gap:4px;font-size:13.5px}}
+@media(max-width:339px){.hinst:not([hidden]){width:40px;padding:0}.hinst .hil{display:none}.topin:has(.hinst:not([hidden])) .brand .zs{display:none}}
+@media(max-width:404px){.topin:has(#hadm:not([hidden])) .hinst:not([hidden]){width:40px;padding:0}.topin:has(#hadm:not([hidden])) .hinst .hil{display:none}}
+body.hpsopen{overflow:hidden}
+#hpS{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif}
+#hpS[hidden]{display:none}
+#hpS.hps-top{justify-content:flex-start}
+#hpS .hps-bg{position:absolute;inset:0;background:rgba(25,12,8,.55);animation:hpF .2s ease-out}
+#hpS .hps-bx{position:relative;width:min(520px,100%);max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -16px 50px -12px rgba(0,0,0,.45);animation:hpU .3s cubic-bezier(.2,.8,.25,1);outline:none}
+#hpS.hps-top .hps-bx{border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top)) 14px 14px;box-shadow:0 16px 50px -12px rgba(0,0,0,.45);animation-name:hpD}
+@media(min-width:761px){#hpS,#hpS.hps-top{justify-content:center;padding:24px}#hpS .hps-bx,#hpS.hps-top .hps-bx{border-radius:24px;padding:22px 24px 20px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);box-shadow:0 24px 70px -18px rgba(0,0,0,.55);animation-name:hpZ}}
+#hpS .hps-hd{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding-right:44px;position:relative}
+#hpS .hps-hd img{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#hpS .hps-hd h2{margin:0;font-size:17.5px;line-height:1.25;font-weight:800}
+#hpS .hps-hd p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+#hpS .hps-x{position:absolute;top:50%;right:-4px;margin-top:-20px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);color:var(--mute);font-size:17px;cursor:pointer}
+#hpS .hps-now{display:flex;width:100%;min-height:52px;font-size:17px;font-weight:800;gap:8px;margin:0}
+#hpS .hps-now svg{width:22px;height:22px}
+#hpS .hps-or{margin:10px 0 8px;font-size:13.5px;color:var(--mute);text-align:center}
+#hpS ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:hp}
+#hpS li{counter-increment:hp;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:9px 11px}
+#hpS li::before{content:counter(hp);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14.5px;display:grid;place-items:center}
+#hpS li small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin-top:3px}
+.hk{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:1px 8px;min-height:26px;font-weight:700;font-size:14px;line-height:1.3;box-shadow:0 1px 0 var(--line);margin:1px 0}
+.hk svg{width:18px;height:18px;flex:none}
+.hk.hkb{color:#0a7aff;background:light-dark(#e8f2ff,#10243b);border-color:transparent;box-shadow:none}
+.hk.hkr{background:var(--red);color:#fff;border-color:var(--red);box-shadow:none}
+.hk .hksw{width:30px;height:18px;border-radius:9px;background:#34c759;position:relative;flex:none}
+.hk .hksw::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+#hpS .hps-nt{margin:8px 0 0;font-size:13.5px;line-height:1.5;border-radius:14px;padding:9px 12px;background:var(--goldbg)}
+#hpS .hps-nt.hps-w{background:var(--redbg)}
+#hpS .hps-nt .btn{margin-top:8px;min-height:40px}
+#hpS .hps-ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#hpS .hps-ft .btn{flex:1 1 180px;min-height:46px;font-weight:700;font-size:15.5px}
+#hpS .hps-hide{display:block;margin:4px auto 0;background:none;border:0;color:var(--mute);font-size:13px;font-weight:500;line-height:1.4;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+#hpA{position:fixed;z-index:10001;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;animation:hpB 1.1s ease-in-out infinite}
+#hpA[hidden]{display:none}
+#hpA .hpa-l{background:#ffd43b;color:#2a1a14;font:800 14px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}
+#hpA svg{width:46px;height:46px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+#hpA.br{right:6px;bottom:calc(2px + env(safe-area-inset-bottom));align-items:flex-end}
+#hpA.br svg{margin-right:8px}
+#hpA.bc{left:0;right:0;bottom:calc(2px + env(safe-area-inset-bottom))}
+#hpA.tr{right:6px;top:calc(2px + env(safe-area-inset-top));flex-direction:column-reverse;align-items:flex-end;animation-name:hpBu}
+#hpA.tr svg{transform:rotate(180deg);margin-right:8px}
+@media(min-width:761px){#hpA.tr{right:96px}}
+#hpN{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10002;width:max-content;max-width:min(92vw,480px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font:14.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.3);cursor:pointer}
+#hpN[hidden]{display:none}
+@media(max-width:760px){#hpN{bottom:calc(86px + env(safe-area-inset-bottom))}}
+.hpihero{display:flex;gap:14px;align-items:center;margin:0 0 16px;background:linear-gradient(135deg,var(--redbg),var(--card) 72%);border-color:color-mix(in srgb,var(--red) 28%,var(--line))}
+.hpihero>img{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
+.hpihero>div>b{font-size:17px;display:block}
+.hpihero p{margin:4px 0 10px}
+.hpihero .hpibt{display:flex;flex-wrap:wrap;gap:8px}
+.hpihero .hpibig{min-height:50px;font-size:16.5px;font-weight:800;padding:10px 20px;gap:8px}
+.hpihero .hpibig svg{width:21px;height:21px}
+.hpihero .hpilk{background:none;border:0;padding:6px 2px;color:var(--mute);font-size:13.5px;font-weight:500;line-height:1.4;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+@media(max-width:520px){.hpihero{align-items:flex-start}.hpihero>img{width:52px;height:52px;border-radius:13px}.hpihero .hpibig{width:100%}}
+#hpI{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px rgba(60,20,10,.28);padding:12px 14px 12px 12px;display:flex;gap:12px;align-items:center;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;animation:hpIn .35s ease-out}
 #hpI[hidden]{display:none}
 #hpI img{width:48px;height:48px;border-radius:12px;flex:none}
-#hpI b{display:block;font-size:16px;margin-bottom:2px}
-#hpI .s{font-size:14px;color:#6b5a52}
-#hpI .sh{display:inline-block;vertical-align:-4px;width:18px;height:18px}
-#hpI .go{flex:none;background:#c62f22;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:700 15px inherit;cursor:pointer;min-height:44px}
-#hpI .x{position:absolute;top:4px;right:6px;background:none;border:0;font-size:18px;color:#9a8a82;cursor:pointer;width:32px;height:32px}
-#hpI.ios:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
-@media (prefers-color-scheme:dark){#hpI{background:#2a211d;color:#f3e9e4}#hpI .s{color:#c9b8af}#hpI.ios:after{border-top-color:#2a211d}}
+#hpI .hpi-t{flex:1}
+#hpI .hpi-t b{display:block;font-size:15.5px;margin-bottom:2px}
+#hpI .hpi-t span{font-size:13.5px;color:var(--mute)}
+#hpI .hpi-go{flex:none;background:var(--red);color:#fff;border:0;border-radius:12px;padding:10px 14px;font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;min-height:44px}
+#hpI .hpi-x{position:absolute;top:-10px;right:-8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 @keyframes hpIn{from{opacity:0;transform:translate(-50%,20px)}}
-@media (prefers-reduced-motion:reduce){#hpI{animation:none}}
+@keyframes hpF{from{opacity:0}}
+@keyframes hpU{from{transform:translateY(100%)}}
+@keyframes hpD{from{transform:translateY(-100%)}}
+@keyframes hpZ{from{opacity:0;transform:scale(.94)}}
+@keyframes hpB{50%{translate:0 8px}}
+@keyframes hpBu{50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){#hpI,#hpS .hps-bg,#hpS .hps-bx,#hpA{animation:none}}
 </style>
 <div id="hpI" hidden role="dialog" aria-label="Cài HanyuPro"></div>
+<div id="hpS" hidden><div class="hps-bg" data-hpsx></div><div class="hps-bx" role="dialog" aria-modal="true" aria-labelledby="hpsT" tabindex="-1"></div></div>
+<div id="hpA" hidden aria-hidden="true"><span class="hpa-l"></span><svg viewBox="0 0 48 48"><path d="M24 5v30M11 23l13 13 13-13" fill="none" stroke="#3a1c12" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 5v30M11 23l13 13 13-13" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="hpN" hidden role="status"></div>
 <script>
-{const box=document.getElementById('hpI'),K='hp-inst-x',ua=navigator.userAgent;
- const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
- const snoozed=()=>{try{return Date.now()-(+localStorage.getItem(K)||0)<14*864e5}catch(e){return false}};
- const snooze=()=>{try{localStorage.setItem(K,Date.now())}catch(e){}box.hidden=true};
- const IOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const INAPP=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|Claude/i.test(ua);
- const SAFARI=IOS&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)&&!INAPP;
- const ICON='<img src="apple-touch-icon.png?v=4c6208c8" alt="">';
- const SHARE='<svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Chia sẻ"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
- const show=(html,cls)=>{box.className=cls||'';box.innerHTML=html+'<button class="x" aria-label="Đóng">✕</button>';box.hidden=false;box.querySelector('.x').onclick=snooze};
- let ev=null;
- if(!standalone){
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(snoozed())return;
-    show(ICON+'<div style="flex:1"><b>Cài HanyuPro</b><span class="s">Mở nhanh như app, có icon riêng.</span></div><button class="go">📲 Cài</button>');
-    box.querySelector('.go').onclick=async()=>{box.hidden=true;try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome!=='accepted')snooze()}catch(er){}ev=null}});
-  addEventListener('appinstalled',()=>{box.hidden=true});
-  setTimeout(()=>{if(!box.hidden||snoozed())return;
-    if(IOS&&INAPP)show(ICON+'<div style="flex:1;padding-right:18px"><b>Mở bằng Safari để giữ tiến độ</b><span class="s">Bấm ⋯ hoặc biểu tượng la bàn › <b style="display:inline">Mở bằng Safari</b>. Trong ứng dụng này, tiến độ có thể bị xoá.</span></div>');
-    else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
-  },4000)}}
+{const d=document,ua=navigator.userAgent,MT=navigator.maxTouchPoints||0,$i=id=>d.getElementById(id);
+ // khoá riêng cho bản beta (cùng tên miền với bản chính)
+ const KP='hp-inst-'+(/\/beta\//.test(location.pathname)?'b-':'');
+ const LG=k=>{try{return localStorage.getItem(KP+k)}catch(e){return null}},LS=(k,v)=>{try{v==null?localStorage.removeItem(KP+k):localStorage.setItem(KP+k,String(v))}catch(e){}};
+ // ---- nhận biết máy & trình duyệt ----
+ const IPAD=/iPad/.test(ua)||(/Macintosh/.test(ua)&&MT>1),IOS=/iPhone|iPod/.test(ua)||IPAD,AND=/Android/i.test(ua);
+ const INAPP=/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Claude/i.test(ua)||(AND&&/; wv\)/.test(ua))||(IOS&&!/Safari\//.test(ua));
+ const SV=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
+ const kind=IOS?(INAPP?'ios-inapp':/CriOS/.test(ua)?'ios-chrome':/EdgiOS|FxiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo|Focus\//.test(ua)?'ios-other':IPAD?(SV>=26||!SV?'ipad26':'ipad'):(SV>=26||!SV?'ios26':'ios18'))
+  :AND?(INAPP?'and-inapp':/SamsungBrowser/.test(ua)?'samsung':/Firefox\//.test(ua)?'and-firefox':/EdgA|OPR\/|Opera|YaBrowser|MiuiBrowser|HuaweiBrowser|UCBrowser|coc_coc|Brave/i.test(ua)?'and-other':'and-chrome')
+  :INAPP?'desk-inapp':/Firefox\//.test(ua)?'desk-firefox':/Edg\//.test(ua)?'desk-edge':/Chrome\//.test(ua)?'desk-chrome':(/Safari\//.test(ua)&&/Macintosh/.test(ua))?(SV>=17?'mac-safari':'mac-old'):'desk-other';
+ const DEV=IPAD?'iPad':IOS?'iPhone':AND?'điện thoại Android':/Macintosh/.test(ua)?'Mac':'máy tính';
+ const SA=()=>navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches);
+ const IOSK=/^(ios|ipad)/.test(kind)&&kind!=='ios-inapp'&&kind!=='ios-other';
+ const logged=()=>!!(window.FB&&FB.auth&&FB.auth.currentUser);
+ // ---- hình nhỏ giống nút thật ----
+ const V='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+ const I={share:V.replace('currentColor','#0a7aff')+'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>',
+  dots:V+'<circle cx="12" cy="12" r="10"/><circle cx="7.6" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16.4" cy="12" r="1" fill="currentColor"/></svg>',
+  plus:V+'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+  kebab:V+'<circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>',
+  menu:V+'<path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  inst:V+'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7.5v6M9.3 11 12 13.7 14.7 11M8 20.5h8"/></svg>',
+  app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6.5M9.2 11.4 12 14.2l2.8-2.8"/><path d="M10.5 18.3h3"/></svg>'};
+ const K=(h,c)=>'<span class="hk'+(c?' '+c:'')+'">'+h+'</span>';
+ const BTN=K(I.app+' Cài app','hkr'),ADDH=K('Thêm vào MH chính '+I.plus),WEBAPP=K('<i class="hksw"></i> Mở dưới dạng ứng dụng web'),ADD=K('Thêm','hkb');
+ // ---- các bước theo từng trình duyệt; arw = chỗ mũi tên chỉ (br dưới phải, bc dưới giữa, tr trên phải) ----
+ function guide(){const g={t:'Cài HanyuPro lên '+DEV,sub:'',L:[],arw:'',lab:'',note:'',warn:'',copy:0};
+  switch(kind){
+   case'ios26':Object.assign(g,{t:'Thêm HanyuPro vào màn hình chính',sub:'iPhone · Safari',arw:'br',lab:'Bấm ⋯ ở đây'});
+    g.L=['Bấm nút '+K(I.dots)+' ở góc dưới bên phải, cạnh thanh địa chỉ.<small>Thanh dưới thu nhỏ thì chạm vào nó trước. Thấy sẵn nút '+K(I.share)+' thì bấm luôn.</small>',
+     'Chọn '+K(I.share+' Chia sẻ')+'.',
+     'Kéo xuống, chọn '+ADDH+'<small>Chưa thấy thì bấm <b>Xem thêm</b>.</small>',
+     'Giữ bật '+WEBAPP+' rồi bấm '+ADD+' ở góc trên bên phải.'];break;
+   case'ios18':Object.assign(g,{t:'Thêm HanyuPro vào màn hình chính',sub:'iPhone · Safari',arw:'bc',lab:'Bấm Chia sẻ ở đây'});
+    g.L=['Bấm nút '+K(I.share+' Chia sẻ')+' ở thanh dưới cùng.<small>Không thấy thanh dưới thì chạm vào cuối màn hình hoặc kéo trang lên một chút.</small>','Kéo xuống, chọn '+ADDH,'Bấm '+ADD+' ở góc trên bên phải.'];break;
+   case'ipad26':case'ipad':Object.assign(g,{t:'Thêm HanyuPro vào màn hình chính',sub:'iPad · Safari',arw:'tr',lab:'Bấm Chia sẻ ở đây'});
+    g.L=['Bấm nút '+K(I.share+' Chia sẻ')+' ở góc trên bên phải'+(kind==='ipad26'?'<small>Không thấy thì bấm '+K(I.dots)+' rồi chọn Chia sẻ.</small>':'.'),'Chọn '+ADDH,kind==='ipad26'?'Giữ bật '+WEBAPP+' rồi bấm '+ADD+'.':'Bấm '+ADD+'.'];break;
+   case'ios-chrome':Object.assign(g,{t:'Thêm HanyuPro vào màn hình chính',sub:DEV+' · Chrome',arw:'tr',lab:'Bấm Chia sẻ ở đây'});
+    g.L=['Bấm nút '+K(I.share)+' ở cuối thanh địa chỉ.<small>Không thấy thì bấm '+K('⋯')+' rồi chọn <b>Chia sẻ</b>.</small>','Kéo xuống, chọn '+ADDH+'<small>Chưa thấy thì bấm <b>Xem thêm</b>.</small>','Bấm '+ADD+'.'];break;
+   case'ios-other':Object.assign(g,{t:'Mở bằng Safari để cài',sub:DEV,copy:1,note:'Trình duyệt này có thể cũng có <b>Chia sẻ › Thêm vào MH chính</b> trong menu, nhưng dùng Safari là chắc chắn nhất.'});
+    g.L=['Bấm '+K('📋 Sao chép đường dẫn')+' ở dưới.','Mở <b>Safari</b>, dán vào thanh địa chỉ rồi mở trang.','Bấm lại nút '+BTN+' ở thanh đầu và làm theo hướng dẫn.'];break;
+   case'ios-inapp':Object.assign(g,{t:'Mở bằng Safari trước đã',sub:'Bạn đang mở HanyuPro trong một ứng dụng khác (Zalo, Facebook…)',copy:1,warn:'Trong ứng dụng này không thêm được vào màn hình chính, và tiến độ học có thể bị xoá khi đóng.'});
+    g.L=['Bấm '+K('⋯')+' hoặc biểu tượng '+K('🧭')+' ở góc màn hình.','Chọn '+K('Mở bằng Safari')+' (hoặc <b>Mở trong trình duyệt</b>).<small>Không thấy mục này: bấm Sao chép đường dẫn ở dưới rồi dán vào Safari.</small>','Trong Safari, bấm lại nút '+BTN+' ở thanh đầu.'];break;
+   case'and-chrome':Object.assign(g,{sub:'Chrome',arw:'tr',lab:'Bấm ⋮ ở đây',note:'Menu hiện <b>Mở ứng dụng</b> nghĩa là HanyuPro đã được cài: mở bằng icon trên màn hình chính.'});
+    g.L=['Bấm '+K(I.kebab)+' ở góc trên bên phải Chrome.','Chọn '+K('Thêm vào màn hình chính')+' hoặc '+K('Cài đặt ứng dụng')+'.','Bấm '+K('Cài đặt','hkb')+' để xác nhận.'];break;
+   case'samsung':Object.assign(g,{sub:'Samsung Internet',arw:'br',lab:'Bấm ☰ ở đây',note:'Thấy biểu tượng <b>⬇ Cài đặt</b> trên thanh địa chỉ thì bấm vào đó cũng được.'});
+    g.L=['Bấm '+K(I.menu)+' ở góc dưới bên phải.','Chọn '+K('Thêm trang vào')+' › '+K('Màn hình chính')+'.','Bấm '+K('Thêm','hkb')+'.'];break;
+   case'and-firefox':Object.assign(g,{sub:'Firefox'});
+    g.L=['Bấm '+K(I.kebab)+' (menu của Firefox).','Chọn '+K('Thêm vào màn hình chính')+' (hoặc <b>Cài đặt</b>).','Bấm '+K('Thêm','hkb')+'.'];break;
+   case'and-other':Object.assign(g,{copy:1});
+    g.L=['Mở menu của trình duyệt ('+K(I.kebab)+' hoặc '+K(I.menu)+').','Chọn '+K('Thêm vào màn hình chính')+' hoặc '+K('Cài đặt ứng dụng')+'.','Không thấy mục này? Mở HanyuPro bằng <b>Chrome</b> rồi bấm lại nút '+BTN+'.'];break;
+   case'and-inapp':Object.assign(g,{t:'Mở bằng Chrome trước đã',sub:'Bạn đang mở HanyuPro trong một ứng dụng khác (Zalo, Facebook…)',copy:1,warn:'Trong ứng dụng này không cài được app, và tiến độ học có thể bị xoá khi đóng.'});
+    g.L=['Bấm '+K(I.kebab)+' hoặc '+K('⋯')+' ở góc trên bên phải.','Chọn '+K('Mở bằng trình duyệt')+' (hoặc <b>Mở trong Chrome</b>).<small>Không thấy mục này: bấm Sao chép đường dẫn ở dưới rồi dán vào Chrome.</small>','Trong Chrome, bấm lại nút '+BTN+': chỉ một chạm là cài xong.'];break;
+   case'desk-chrome':case'desk-edge':Object.assign(g,{sub:kind==='desk-edge'?'Microsoft Edge':'Chrome',arw:'tr',lab:'Biểu tượng cài đặt ở thanh địa chỉ',note:'Thấy <b>Mở trong ứng dụng</b> nghĩa là HanyuPro đã được cài trên máy này.'});
+    g.L=['Bấm biểu tượng '+K(I.inst+' Cài đặt')+' ở cuối thanh địa chỉ.',kind==='desk-edge'?'Không thấy thì mở menu '+K('⋯')+' › <b>Ứng dụng</b> › <b>Cài đặt trang web này dưới dạng ứng dụng</b>.':'Không thấy thì mở menu '+K(I.kebab)+' › <b>Truyền, lưu và chia sẻ</b> › <b>Cài đặt trang dưới dạng ứng dụng</b>.','Bấm '+K('Cài đặt','hkb')+': HanyuPro có cửa sổ và icon riêng.'];break;
+   case'mac-safari':Object.assign(g,{t:'Thêm HanyuPro vào Dock',sub:'Safari trên Mac'});
+    g.L=['Bấm menu '+K('Tệp')+' trên thanh menu (hoặc nút '+K(I.share)+' Chia sẻ).','Chọn '+K('Thêm vào Dock')+'.','Bấm '+K('Thêm','hkb')+': HanyuPro có cửa sổ và icon riêng trên Dock.'];break;
+   default:Object.assign(g,{t:'Trình duyệt này chưa cài app được',sub:kind==='desk-firefox'?'Firefox':kind==='mac-old'?'Safari bản cũ':'',copy:1});
+    g.L=['Mở HanyuPro bằng <b>Chrome</b>, <b>Edge</b> hoặc <b>Cốc Cốc</b>'+(/Macintosh/.test(ua)?' (hoặc Safari trên macOS Sonoma trở lên)':'')+'.<small>Bấm Sao chép đường dẫn ở dưới rồi dán vào trình duyệt đó.</small>','Bấm nút '+BTN+' ở thanh đầu: chỉ một chạm là cài xong.']}
+  return g}
+ // ---- trạng thái ----
+ const B=$i('hinst'),S=$i('hpS'),BX=S.querySelector('.hps-bx'),A=$i('hpA'),N=$i('hpN'),box=$i('hpI');
+ let ev=null,on=false,last=null;
+ const wide=()=>matchMedia('(min-width:761px)').matches;
+ function sync(){if(B)B.hidden=SA()||!!LG('hide')||!!LG('ok')}
+ function note(m){N.textContent=m;N.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>{N.hidden=true},6500)}
+ N.addEventListener('click',()=>{N.hidden=true});
+ function paint(){const g=guide();
+  S.className=(g.arw==='br'||g.arw==='bc')&&!wide()?'hps-top':'';
+  BX.innerHTML='<div class="hps-hd"><img src="apple-touch-icon.png?v=4c6208c8" alt=""><div><h2 id="hpsT">'+g.t+'</h2>'+(g.sub?'<p>'+g.sub+'</p>':'')+'</div><button class="hps-x" type="button" data-hpsx aria-label="Đóng">✕</button></div>'
+   +(ev?'<button class="btn pri hps-now" type="button" data-hpgo>'+I.app+' Cài ngay, chỉ một chạm</button><p class="hps-or">hoặc tự cài theo các bước:</p>':'')
+   +'<ol>'+g.L.map(x=>'<li><div>'+x+'</div></li>').join('')+'</ol>'
+   +(g.warn?'<p class="hps-nt hps-w">⚠️ '+g.warn+'</p>':'')+(g.note?'<p class="hps-nt">'+g.note+'</p>':'')
+   +(IOSK?'<div class="hps-nt">💡 App ở màn hình chính có <b>bộ nhớ riêng</b>, tách khỏi trình duyệt: '+(logged()?'mở app rồi <b>đăng nhập lại</b> cùng tài khoản là tiến độ về đủ.':'hãy <b>đăng nhập trước</b> để tiến độ lưu lên tài khoản, rồi đăng nhập lại trong app.<br><button class="btn pri" type="button" data-auopen="1">Đăng nhập</button>')+'</div>':'')
+   +'<div class="hps-ft">'+(g.copy?'<button class="btn pri" type="button" data-hpcopy>📋 Sao chép đường dẫn</button><button class="btn" type="button" data-hpsok>Đóng</button>':'<button class="btn pri" type="button" data-hpsok>Đã hiểu</button>')+'</div>'
+   +(!SA()&&B&&!B.hidden?'<button class="hps-hide" type="button" data-hpihide>Đã cài rồi? Ẩn nút “Cài app” ở thanh đầu</button>':'');
+  A.className=g.arw;A.querySelector('.hpa-l').textContent=g.lab;A.hidden=!g.arw}
+ function open(){clearTimeout(close.t);if(box)box.hidden=true;LS('x',Date.now());last=d.activeElement;paint();S.hidden=false;on=true;d.body.classList.add('hpsopen');
+  setTimeout(()=>{try{BX.focus({preventScroll:true})}catch(e){}},40)}
+ function close(coach){if(!on)return;on=false;S.hidden=true;d.body.classList.remove('hpsopen');clearTimeout(close.t);
+  if(coach&&!A.hidden)close.t=setTimeout(()=>{A.hidden=true},8000);else A.hidden=true;
+  try{if(last&&last.focus&&d.contains(last))last.focus({preventScroll:true})}catch(e){}}
+ async function go(){if(!ev){open();return}
+  const e=ev;ev=null;close();if(box)box.hidden=true;
+  try{const p=e.prompt();const r=await Promise.race([p,e.userChoice].filter(x=>x&&x.then));
+   if(r&&r.outcome==='accepted')note('✓ Đang cài HanyuPro. Xong sẽ có icon 汉 PRO '+(AND?'trên màn hình chính':'trên máy')+', mở như một app.');
+   else note('Bạn đã huỷ. Lúc nào muốn cài, bấm lại nút “Cài app”.')}
+  catch(er){open()}
+  heroUp()}
+ // ---- khung nhắc nổi (mỗi 14 ngày tối đa một lần) ----
+ const snoozed=()=>Date.now()-(+LG('x')||0)<14*864e5;
+ function banner(why){if(!box||!box.hidden||on||SA()||snoozed()||LG('hide')||LG('ok'))return;
+  const h=why==='bip'?'<b>Cài HanyuPro</b><span>Mở nhanh như app, có icon riêng.</span>'
+   :kind==='ios-inapp'?'<b>Mở bằng Safari để giữ tiến độ</b><span>Trong ứng dụng này tiến độ có thể bị xoá khi đóng.</span>'
+   :kind==='and-inapp'?'<b>Mở bằng Chrome để giữ tiến độ</b><span>Trong ứng dụng này tiến độ có thể bị xoá khi đóng.</span>'
+   :'<b>Thêm HanyuPro vào màn hình chính</b><span>Mở nhanh như app, toàn màn hình.</span>';
+  box.innerHTML='<img src="apple-touch-icon.png?v=4c6208c8" alt=""><div class="hpi-t">'+h+'</div><button class="hpi-go" type="button" data-hpgo>'+(why==='bip'?'📲 Cài':'Xem cách')+'</button><button class="hpi-x" type="button" aria-label="Để sau">✕</button>';
+  box.hidden=false;box.querySelector('.hpi-x').onclick=()=>{LS('x',Date.now());box.hidden=true}}
+ // ---- ô "Cài app" ở đầu trang Cài app lên máy ----
+ function heroIn(){
+  if(SA())return'<img src="apple-touch-icon.png?v=4c6208c8" alt=""><div><b>✓ Bạn đang mở HanyuPro dạng app</b><p class="small">HanyuPro đã được cài trên máy này. Muốn cài thêm lên máy khác, xem hướng dẫn bên dưới.</p></div>';
+  const known=['desk-firefox','desk-inapp','desk-other','mac-old'].indexOf(kind)<0;
+  const line=!known?'Trình duyệt này chưa cài app được. Bấm nút để xem cách mở bằng trình duyệt khác.'
+   :LG('ok')?'HanyuPro đã được cài trên máy này: mở bằng icon 汉 PRO. Bấm nút nếu muốn cài lại.'
+   :ev?'Bấm một lần là hiện hộp cài đặt.'
+   :kind==='ios-inapp'||kind==='and-inapp'?'Bấm để xem cách mở bằng trình duyệt rồi cài.'
+   :IOS?'Bấm để xem các bước thêm vào màn hình chính, có mũi tên chỉ đúng chỗ bấm.'
+   :'Bấm để cài, hoặc xem cách cài trên trình duyệt này.';
+  return'<img src="apple-touch-icon.png?v=4c6208c8" alt=""><div><b>Cài HanyuPro lên '+DEV+'</b><p class="small">'+line+'</p><div class="hpibt"><button class="btn pri hpibig" type="button" data-hpgo>'+I.app+' Cài HanyuPro ngay</button>'
+   +(LG('hide')||LG('ok')?'<button class="hpilk" type="button" data-hpishow>Hiện lại nút “Cài app” ở thanh đầu</button>':'')+'</div></div>'}
+ function heroUp(){const h=$i('hpiHero');if(h)h.innerHTML=heroIn()}
+ window.hpiHero=()=>'<section class="pbox hpihero" id="hpiHero">'+heroIn()+'</section>';
+ // ---- sự kiện ----
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(LG('ok'))LS('ok',null);sync();heroUp();if(on){paint();try{BX.focus({preventScroll:true})}catch(er){}}else banner('bip')});
+ addEventListener('appinstalled',()=>{ev=null;LS('ok',1);close();if(box)box.hidden=true;sync();heroUp();note('✓ Đã cài HanyuPro. Từ giờ mở bằng icon 汉 PRO như một app.')});
+ try{matchMedia('(display-mode: standalone)').addEventListener('change',()=>{sync();heroUp()})}catch(e){}
+ d.addEventListener('click',e=>{const t=e.target.closest('[data-hpgo],[data-hpsx],[data-hpsok],[data-hpihide],[data-hpishow],[data-hpcopy],#hpS [data-auopen]');if(!t)return;const q=t.dataset;
+  if('hpgo' in q){e.preventDefault();if(t.closest('#hpI'))LS('x',Date.now());go();return}
+  if('hpsx' in q){close();return}
+  if('hpsok' in q){close(1);return}
+  if('hpihide' in q){LS('hide',1);sync();close();heroUp();note('Đã ẩn nút “Cài app”. Muốn hiện lại: bấm '+(typeof meHint==='function'?meHint():'ảnh đại diện góc trên')+' › Cài app lên máy.');return}
+  if('hpishow' in q){LS('hide',null);LS('ok',null);sync();heroUp();note('✓ Nút “Cài app” đã hiện lại ở thanh đầu.');return}
+  if('hpcopy' in q){const u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>note('✓ Đã sao chép đường dẫn. Dán vào '+(IOS?'Safari':'Chrome')+' để mở.'),()=>note('Không sao chép tự động được. Đường dẫn: '+u));return}
+  close()});
+ d.addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key==='Tab'){const f=[...BX.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1],c=d.activeElement;
+   if(e.shiftKey&&(c===a||c===BX||!BX.contains(c))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(c===z||!BX.contains(c))){e.preventDefault();a.focus()}}});
+ d.addEventListener('pointerdown',()=>{if(!on&&!A.hidden){A.hidden=true;clearTimeout(close.t)}},true);
+ addEventListener('hashchange',()=>close());
+ sync();
+ setTimeout(()=>{if(!ev&&(IOS||kind==='and-inapp'))banner('tip')},4000);
+ window.HPI={go,open,close,kind,bip:()=>!!ev}}
 </script>
-<script>{const V='2.0.1-beta.1+e167f9d1';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.1.0-beta.1+68193156';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
-<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.1-beta.1 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
+<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.1.0-beta.1 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
 </body>
 </html>
