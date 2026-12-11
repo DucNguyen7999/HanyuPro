@@ -605,8 +605,8 @@ const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:'
 const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai','cai-dat'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='2.1.0-beta.2',BUILD='beta.2';
-const CHANGES=[['2.1.0-beta.2','11/12/2026','beta.2',['👇 Điện thoại: đang mở bảng “Tôi”, vuốt xuống là bảng đóng lại và về Trang chủ (Tổng quan). Cuộn danh sách trong bảng vẫn như bình thường.','📲 Website: nút “Cài app” ở thanh đầu. Android và máy tính (Chrome, Edge): bấm một lần là hiện hộp cài đặt. iPhone, iPad: bấm để xem từng bước thêm vào màn hình chính, có mũi tên chỉ đúng chỗ bấm. Nút tự ẩn khi bạn đang mở HanyuPro dạng app.','📱 Trên điện thoại bỏ ảnh đại diện bị trùng ở góc trên: Hồ sơ, Cài đặt, Tiến độ, Thành tựu… mở bằng nút “Tôi” ở thanh dưới. Máy tính vẫn bấm ảnh đại diện góc trên như cũ.']],['2.0.0','11/12/2026','261211.44',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Cài đặt, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 11 bậc, thêm 翰林 Hàn lâm, 大学士 Đại học sĩ và bậc tối thượng 太傅 Thái phó.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (mỗi ngày 40 lượt miễn phí, cần đăng nhập).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.','🛡 Website bảo vệ lượt AI miễn phí bằng Google App Check (reCAPTCHA), chỉ nhận yêu cầu từ chính HanyuPro.','💾 Nạp tiến độ bằng mã hoặc file: mục Lưu & khôi phục giữ nguyên trên màn hình và báo rõ đã gộp bao nhiêu mục.','📅 Lịch học mới ở Tổng quan và Thành tựu: xem theo Tuần hoặc Tháng, có ngày lễ, ngày hoàn hảo ⭐ và lượt đóng băng 🧊. Bấm vào một ngày để xem hôm đó thuộc thêm bao nhiêu từ, đúng bao nhiêu câu, học mấy phút và xong nhiệm vụ nào. Mục tiêu tuần nằm ngay trong lịch tuần.','🖼 Khung ảnh đại diện làm mới hoàn toàn: 23 khung chia 5 độ hiếm (Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại). Khung càng hiếm càng nhiều hiệu ứng: vòng xoay, hào quang, lấp lánh, hạt sáng bay vòng, vương miện.','⭐ Khung mở theo cấp độ: Trúc xanh (cấp 5), Phượng lửa (cấp 10), Lôi điện (cấp 15), Thiên hà (cấp 20), Nhật nguyệt (cấp 30).','🎟 Khung sự kiện giới hạn: Băng tuyết (mùa đông), Pháo xuân (Tết), Trái tim (Lễ tình nhân), Thuyền rồng (Đoan ngọ), Trăng rằm (Trung thu), nhận khi hoàn thành sự kiện.','👑 Cấp bậc kiểu VIP: mỗi bậc một chất liệu (giấy, đồng, bạc, vàng, ngọc bích, lam ngọc, tử ngọc, hồng ngọc, kim cương, hoàng kim, thần thoại). Bậc cao có ánh kim, phát sáng, vương miện; lên bậc có màn chúc mừng và tặng khung mới.','🌟 Mỗi bậc chia 3 sao ★ để lên dần (cứ vài huy hiệu lại lên một sao), thêm bậc tối thượng 太傅 Thái phó.','🖼 Icon mới cho HanyuPro 2.0: chữ 汉 to và rõ hơn trên nền đỏ, nhìn đẹp cả khi icon nhỏ trên màn hình chính.','⚙️ Trang Cài đặt mới (bấm ảnh đại diện › Cài đặt): bấm vào giọng nào là nghe thử giọng đó, chỉnh tốc độ 0,5x–2x bằng nút nhanh hoặc thanh kéo; nghĩa, pinyin, giao diện cũng gom về đây.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='2.1.0-beta.3',BUILD='beta.3';
+const CHANGES=[['2.1.0-beta.3','11/12/2026','beta.3',['🏅 Cấp bậc mới 12 bậc: thêm 尚书 Thượng thư (chất liệu Tinh vân, tặng khung Tinh vân) trước bậc tối thượng 太傅 Thái phó. Mỗi bậc 3 sao, đủ 3 sao là lên bậc kế tiếp. Huy hiệu bạn đã có giữ nguyên, ngưỡng các bậc cũ chỉ thấp đi nên không ai bị tụt bậc.','💎 Huy hiệu có độ hiếm: Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại. Huy hiệu càng hiếm, hiệu ứng càng nổi bật (ánh kim lướt, phát sáng, viền cầu vồng xoay, lấp lánh).','🔎 Bấm vào số huy hiệu (ở thẻ hồ sơ hoặc trang Thành tựu) để xem ngay các huy hiệu đã mở. Lọc theo Đã mở / Chưa mở và theo độ hiếm; sắp xếp theo nhóm, độ hiếm, mới mở, sắp đạt hoặc mốc yêu cầu.','🎟 Thêm 9 huy hiệu sự kiện hiếm có thời hạn: Sinh nhật HanyuPro, Đêm Giáng sinh, Chào năm mới, Tết Nguyên tiêu (Thần thoại), Quốc tế Phụ nữ 8/3, Tết Thiếu nhi 1/6, Quốc khánh 2/9, Phụ nữ Việt Nam 20/10, Nhà giáo Việt Nam 20/11 (Huyền thoại).','👇 Điện thoại: đang mở bảng “Tôi”, vuốt xuống là bảng đóng lại và về Trang chủ (Tổng quan). Cuộn danh sách trong bảng vẫn như bình thường.','📲 Website: nút “Cài app” ở thanh đầu. Android và máy tính (Chrome, Edge): bấm một lần là hiện hộp cài đặt. iPhone, iPad: bấm để xem từng bước thêm vào màn hình chính, có mũi tên chỉ đúng chỗ bấm. Nút tự ẩn khi bạn đang mở HanyuPro dạng app.','📱 Trên điện thoại bỏ ảnh đại diện bị trùng ở góc trên: Hồ sơ, Cài đặt, Tiến độ, Thành tựu… mở bằng nút “Tôi” ở thanh dưới. Máy tính vẫn bấm ảnh đại diện góc trên như cũ.']],['2.0.0','11/12/2026','261211.44',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Cài đặt, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 11 bậc, thêm 翰林 Hàn lâm, 大学士 Đại học sĩ và bậc tối thượng 太傅 Thái phó.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (mỗi ngày 40 lượt miễn phí, cần đăng nhập).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.','🛡 Website bảo vệ lượt AI miễn phí bằng Google App Check (reCAPTCHA), chỉ nhận yêu cầu từ chính HanyuPro.','💾 Nạp tiến độ bằng mã hoặc file: mục Lưu & khôi phục giữ nguyên trên màn hình và báo rõ đã gộp bao nhiêu mục.','📅 Lịch học mới ở Tổng quan và Thành tựu: xem theo Tuần hoặc Tháng, có ngày lễ, ngày hoàn hảo ⭐ và lượt đóng băng 🧊. Bấm vào một ngày để xem hôm đó thuộc thêm bao nhiêu từ, đúng bao nhiêu câu, học mấy phút và xong nhiệm vụ nào. Mục tiêu tuần nằm ngay trong lịch tuần.','🖼 Khung ảnh đại diện làm mới hoàn toàn: 23 khung chia 5 độ hiếm (Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại). Khung càng hiếm càng nhiều hiệu ứng: vòng xoay, hào quang, lấp lánh, hạt sáng bay vòng, vương miện.','⭐ Khung mở theo cấp độ: Trúc xanh (cấp 5), Phượng lửa (cấp 10), Lôi điện (cấp 15), Thiên hà (cấp 20), Nhật nguyệt (cấp 30).','🎟 Khung sự kiện giới hạn: Băng tuyết (mùa đông), Pháo xuân (Tết), Trái tim (Lễ tình nhân), Thuyền rồng (Đoan ngọ), Trăng rằm (Trung thu), nhận khi hoàn thành sự kiện.','👑 Cấp bậc kiểu VIP: mỗi bậc một chất liệu (giấy, đồng, bạc, vàng, ngọc bích, lam ngọc, tử ngọc, hồng ngọc, kim cương, hoàng kim, thần thoại). Bậc cao có ánh kim, phát sáng, vương miện; lên bậc có màn chúc mừng và tặng khung mới.','🌟 Mỗi bậc chia 3 sao ★ để lên dần (cứ vài huy hiệu lại lên một sao), thêm bậc tối thượng 太傅 Thái phó.','🖼 Icon mới cho HanyuPro 2.0: chữ 汉 to và rõ hơn trên nền đỏ, nhìn đẹp cả khi icon nhỏ trên màn hình chính.','⚙️ Trang Cài đặt mới (bấm ảnh đại diện › Cài đặt): bấm vào giọng nào là nghe thử giọng đó, chỉnh tốc độ 0,5x–2x bằng nút nhanh hoặc thanh kéo; nghĩa, pinyin, giao diện cũng gom về đây.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -854,28 +854,30 @@ function stats(){const N=D.w.length;let wv=0,we=0,both=0;for(let i=0;i<N;i++){co
 const QUESTS=[['d','⏱','Hoàn thành Học mỗi ngày',1,'#moi-ngay'],['w','📗','Thuộc thêm 5 từ',5,'#tu-vung'],['q','❓','Trả lời đúng 15 câu đố, game hoặc nghe & gõ',15,'#do-vui']];
 const questsDone=o=>QUESTS.filter(([k,,,n])=>((o||{})[k]||0)>=n).length;
 // cấp bậc khoa cử theo số huy hiệu
-const RANKS=[[0,'童生','Đồng sinh'],[5,'秀才','Tú tài'],[12,'举人','Cử nhân'],[22,'贡士','Cống sĩ'],[34,'进士','Tiến sĩ'],[47,'探花','Thám hoa'],[62,'榜眼','Bảng nhãn'],[78,'状元','Trạng nguyên'],[95,'翰林','Hàn lâm'],[112,'大学士','Đại học sĩ'],[120,'太傅','Thái phó']];
+// (2.1) 12 bậc: thêm 尚书 Thượng thư; mọi ngưỡng cũ chỉ hạ xuống nên không ai bị tụt bậc
+const RANKS=[[0,'童生','Đồng sinh'],[4,'秀才','Tú tài'],[9,'举人','Cử nhân'],[16,'贡士','Cống sĩ'],[25,'进士','Tiến sĩ'],[35,'探花','Thám hoa'],[46,'榜眼','Bảng nhãn'],[58,'状元','Trạng nguyên'],[71,'翰林','Hàn lâm'],[85,'大学士','Đại học sĩ'],[100,'尚书','Thượng thư'],[120,'太傅','Thái phó']];
 const rankOf=n=>{let k=0;RANKS.forEach((r,i)=>{if(n>=r[0])k=i});return k};
 // (2.0) mỗi bậc một chất liệu, hiệu ứng tăng dần; mỗi bậc chia 3 sao để lên dần
-const RKM=['Giấy','Đồng','Bạc','Vàng','Ngọc bích','Lam ngọc','Tử ngọc','Hồng ngọc','Kim cương','Hoàng kim','Thần thoại'];
-const RKC=[['#f1e7d0','#bfa77a'],['#f0b27a','#a0522d'],['#f8f9fa','#9aa5b1'],['#ffe58a','#d4a017'],['#8ce99a','#0b7a55'],['#74c0fc','#1849a9'],['#d0bfff','#5f3dc4'],['#ff8787','#a50e1e'],['#ffffff','#9ad7ef'],['#fff3bf','#c99000'],['#f3d9fa','#7b2cbf']];
+const RKM=['Giấy','Đồng','Bạc','Vàng','Ngọc bích','Lam ngọc','Tử ngọc','Hồng ngọc','Kim cương','Hoàng kim','Tinh vân','Thần thoại'];
+const RKC=[['#f1e7d0','#bfa77a'],['#f0b27a','#a0522d'],['#f8f9fa','#9aa5b1'],['#ffe58a','#d4a017'],['#8ce99a','#0b7a55'],['#74c0fc','#1849a9'],['#d0bfff','#5f3dc4'],['#ff8787','#a50e1e'],['#ffffff','#9ad7ef'],['#fff3bf','#c99000'],['#99e9f2','#364fc7'],['#f3d9fa','#7b2cbf']];
 const nBadge=()=>ACHL.filter(a=>ST.ach[a[0]]).length;
-const rkFx=k=>k>=10?' rx5':k>=8?' rx4':k>=7?' rx3':k>=5?' rx2':k>=3?' rx1':'';
+const rkFx=k=>k>=11?' rx5 rx6':k>=10?' rx5':k>=8?' rx4':k>=7?' rx3':k>=5?' rx2':k>=3?' rx1':'';
 function rankPos(n){const k=rankOf(n),lo=RANKS[k][0],nx=RANKS[k+1];if(!nx)return{k,st:3,top:1,need:0};
-  const t=[0,1,2].map(i=>lo+Math.ceil(i*(nx[0]-lo)/3)),st=t.filter(x=>n>=x).length;return{k,st,t,hi:nx[0],need:st<3?t[st]-n:nx[0]-n}}
+  const t=[1,2].map(i=>lo+Math.ceil(i*(nx[0]-lo)/3)),st=t.filter(x=>n>=x).length;return{k,st,t,hi:nx[0],need:st<2?t[st]-n:nx[0]-n}}
 const rkStars=P=>P.top?'<span class="rkst apex" aria-label="bậc tối thượng">✦✦✦</span>':`<span class="rkst" aria-label="${P.st} trên 3 sao">${'★'.repeat(P.st)}<i>${'★'.repeat(3-P.st)}</i></span>`;
 function rkChip(n,cls){const P=rankPos(n),R=RANKS[P.k];return`<span class="rchip rkt${P.k}${rkFx(P.k)}${cls?' '+cls:''}" title="Bậc ${esc(R[2])} · chất liệu ${RKM[P.k]}"><b class="zs">${R[1]}</b>${esc(R[2])}${rkStars(P)}</span>`}
 function rkNext(n){const P=rankPos(n),nx=RANKS[P.k+1];if(P.top)return'đã đạt bậc tối thượng 🎉';
-  return P.st<3?`còn ${P.need} huy hiệu nữa lên <b>${'★'.repeat(P.st+1)}</b> · ${nx[0]-n} nữa lên <b>${nx[1]} ${nx[2]}</b>`:`còn ${P.need} huy hiệu nữa lên <b>${nx[1]} ${nx[2]}</b>`}
+  return P.st<2?`còn ${P.need} huy hiệu nữa lên <b>${'★'.repeat(P.st+1)}</b> · ${nx[0]-n} nữa đủ ★★★ lên <b>${nx[1]} ${nx[2]}</b>`:`còn ${P.need} huy hiệu nữa đủ ★★★ lên <b>${nx[1]} ${nx[2]}</b>`}
 function rankLadder(n){const P=rankPos(n);
   return`<div class="ranks">${RANKS.map((r,k)=>{const st=k<P.k?'ok':k===P.k?'cur':'lk',fr=FRS.filter(f=>f[3]==='r'+k);
     return`<div class="rk rkt${k}${rkFx(k)} ${st}"><span class="rks zs">${r[1]}</span><span class="rkn">${esc(r[2])}</span>${k===P.k?rkStars(P):k<P.k?'<span class="rkst">★★★</span>':'<span class="rkst"><i>★★★</i></span>'}<small>${r[0]} huy hiệu · ${RKM[k]}</small>${fr.length?`<small class="rkf">🎁 Tặng khung ${fr.map(f=>esc(f[1])).join(', ')}</small>`:''}${k===P.k?'<em class="rkme">Bạn ở đây</em>':''}</div>`}).join('')}</div>`}
 const CONF=()=>`<div class="rkcf" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${((i*0.29)%2.6).toFixed(2)}s;--r:${(i*47)%360}deg;--c:${['#ffd43b','#ff6b6b','#51cf66','#339af0','#cc5de8','#fff'][i%6]}"></i>`).join('')}</div>`;
-function rankUp(k,got){const R=RANKS[k],P=rankPos(nBadge()),fr=FRS.filter(f=>f[3]==='r'+k);let m=$('#rkUp');
+function rankUp(k,got,mig){const R=RANKS[k],P=rankPos(nBadge()),fr=FRS.filter(f=>f[3]==='r'+k);let m=$('#rkUp');
   if(!m){m=document.createElement('div');m.id='rkUp';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Thăng cấp bậc');document.body.appendChild(m)}
   m.className='rkup rkt'+k+rkFx(k);
-  m.innerHTML=`<div class="rkuc"><div class="rkray" aria-hidden="true"></div>${CONF()}${k>=7?'<i class="rkcrn" aria-hidden="true"></i>':''}<div class="rkbig zs">${R[1]}</div>${rkStars(P)}<h2>Thăng cấp bậc!</h2><p class="rkun">${R[1]} · ${esc(R[2])}</p>
+  m.innerHTML=`<div class="rkuc"><div class="rkray" aria-hidden="true"></div>${CONF()}${k>=7?'<i class="rkcrn" aria-hidden="true"></i>':''}<div class="rkbig zs">${R[1]}</div>${P.top?rkStars(P):'<span class="rkst rkfull" aria-label="đủ 3 sao">★★★</span>'}<h2>Thăng cấp bậc!</h2><p class="rkun">${R[1]} · ${esc(R[2])}</p>
    <p class="small">${P.top?'Bậc tối thượng của HanyuPro. Bạn đã đi gần hết chặng đường 🎉':`Chất liệu <b>${RKM[k]}</b>${got&&got.length?' · vừa mở '+got.map(a=>esc(a[1]+' '+a[2])).join(', '):''}`}</p>
+   ${mig?'<p class="small rkmig">✨ HanyuPro có hệ thống 12 bậc mới. Huy hiệu của bạn giữ nguyên và được xếp lại lên bậc này.</p>':P.top?'':'<p class="small rkmig">Đủ ★★★ ở bậc trước nên bạn lên bậc mới.</p>'}
    ${fr.length?`<div class="rkfr">${fr.map(f=>`<div>${avHtml(64,null,null,f[0])}<small>🎁 Khung mới: <b>${esc(f[1])}</b></small><button type="button" class="btn" data-fr="${f[0]}" data-rkx="1">Đeo khung này</button></div>`).join('')}</div>`:''}
    <button type="button" class="btn pri" data-rkx="1">Tuyệt vời!</button></div>`;
   m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));const b=m.querySelector('.btn.pri');if(b)setTimeout(()=>b.focus({preventScroll:true}),60)}
@@ -971,33 +973,65 @@ const ACH=[
 // huy hiệu cho từng cấp từ vựng (tạo khi đã tải dữ liệu)
 function addLevelAch(){if(ACH.some(g=>g[0]==='Từng cấp từ vựng'))return;ACH.push(['Từng cấp từ vựng',D.lv.map((L,li)=>['lvc'+li,'🏯','Xong '+String(L.n).replace(/^[^\wÀ-ỹ]+/,'').split('·').slice(0,2).join('·').trim().toLowerCase().replace(/^./,c=>c.toUpperCase()),'Thuộc hết '+L.n.toLowerCase(),s=>s.lvSet[li]?1:0,1])]);ACHL=ACH.flatMap(g=>g[1])}
 let ACHL=ACH.flatMap(g=>g[1]);
+// (2.1) độ hiếm huy hiệu: cùng 5 bậc với khung ảnh; càng hiếm hiệu ứng càng mạnh
+const BRT=['','Thường','Hiếm','Sử thi','Huyền thoại','Thần thoại'];
+const BR0={2:'w100 w300 bi100 t10 lv1 d10 p100 g50 n10 s7 s14 dl7 qz10 t60 x1000 pd7 qk100 mg10 mt20 dk50 sr50 wn50 hw100 rp10 pa100 tn50 wk4 ai10 ait100 q50',
+ 3:'w600 w1200 d30 s30 dl30 lv10 td50 x5000 pd30 qk500 g25 dk200 sr500 hw500 sh200 ailv wk12 tn200 rp50 rv1000 bi500 t25 by1 q100 g100 p250 n30 td100 dl100 mg50 sh500 dk500',
+ 4:'w2000 d79 p482 g255 q192 s60 s100 x10000 lv20 td200 hw1000 qk1000 w3000 bi1000 t50 by2 n55',
+ 5:'wall s365 td365 lv30 x20000 t100'};
+const BRM={};for(const t in BR0)for(const id of BR0[t].split(' '))BRM[id]=+t;
+function brOf(id){if(BRM[id])return BRM[id];let m=/^lvc(\d+)$/.exec(id);if(m){const i=+m[1],n=(D&&D.lv.length)||8;return i>=n-1?5:i>=n-3?4:i>=2?3:2}
+  m=/^ev_([a-z]+)\d{4}$/.exec(id);if(m){const e=EVENTS.find(x=>x[0]===m[1]);return(e&&e[5])||4}return 1}
+const brTag=t=>`<em class="frt t${t} brt">${BRT[t]}</em>`;
+function brSum(){const c=[0,0,0,0,0,0],h=[0,0,0,0,0,0];for(const a of ACHL){const t=brOf(a[0]);c[t]++;if(ST.ach[a[0]])h[t]++}
+  return`<div class="brsum" role="group" aria-label="Lọc theo độ hiếm">${[1,2,3,4,5].map(t=>`<button type="button" data-bf="r" data-v="${t}" class="brs${h[t]?' on':''}${BF.r===t?' sel':''}" aria-pressed="${BF.r===t}" title="Chỉ xem huy hiệu ${BRT[t]}">${brTag(t)}<b>${h[t]}/${c[t]}</b></button>`).join('')}</div>`}
 function checkAch(silent){if(!D)return;const s=stats(),now=Date.now(),got=[];
   for(const a of ACHL)if(!ST.ach[a[0]]&&a[4](s)>=a[5]){ST.ach[a[0]]=now;mark('ach:'+a[0]);got.push(a)}
   for(const ev of activeEvents())if(!ST.ach[ev.id]&&ev.ids.length&&evDone(ev)===ev.ids.length){ST.ach[ev.id]=now;mark('ach:'+ev.id);const f=FRS.find(x=>x[3]==='e'+ev.k);got.push([ev.id,ev.ic,'Sự kiện '+ev.n+(f?' · mở khung '+f[1]:'')])}
+  let mig=false;if(!ST.ga.r12){ST.ga.r12=1;mark('ga:r12');if(ST.ga.rank!=null){mig=true;if(ST.ga.rank>=10){ST.ga.rank=11;mark('ga:rank')}}if(ST.ga.rs!=null){ST.ga.rs=null;mark('ga:rs')}}
   const P=rankPos(ACHL.filter(a=>ST.ach[a[0]]).length),rk=P.k,rs=rk*3+P.st;
-  if(rk!==(ST.ga.rank||0)){const up=rk>(ST.ga.rank||0);ST.ga.rank=rk;mark('ga:rank');ST.ga.rs=rs;mark('ga:rs');if(up&&!silent){rankUp(rk,got);return}}
+  if(rk!==(ST.ga.rank||0)){const up=rk>(ST.ga.rank||0);ST.ga.rank=rk;mark('ga:rank');ST.ga.rs=rs;mark('ga:rs');if(up&&!silent){rankUp(rk,got,mig);return}}
   if(ST.ga.rs==null||rs<ST.ga.rs){ST.ga.rs=rs;mark('ga:rs')}else if(rs>ST.ga.rs){ST.ga.rs=rs;mark('ga:rs');if(!silent){achToast(got,null,P);return}}
   const L=lvlOf(s.xp).L,lf=FRS.filter(f=>/^L/.test(f[3])&&L>=+f[3].slice(1));if(ST.ga.lf==null||lf.length<ST.ga.lf){ST.ga.lf=lf.length;mark('ga:lf')}
   else if(lf.length>ST.ga.lf){const nf=lf.slice(ST.ga.lf);ST.ga.lf=lf.length;mark('ga:lf');if(!silent&&!got.length){noteT('🎁 Khung ảnh mới: '+nf.map(f=>f[1]).join(', '),'Bạn đã đạt cấp '+L+'. Vào Hồ sơ › Khung ảnh để đeo thử nhé!');return}}
   if(got.length&&!silent)achToast(got)}
 function achToast(got,rk,P){let el=$('#achT');if(!el){el=document.createElement('a');el.id='achT';el.href='#thanh-tuu';el.setAttribute('role','status');document.body.appendChild(el)}
-  const nx=P&&!P.top?(P.st<3?'<span class="rkst">'+'★'.repeat(P.st+1)+'</span>':RANKS[P.k+1][1]+' '+RANKS[P.k+1][2]):'';
-  el.innerHTML=(rk?`<b>🎊 Thăng cấp bậc: ${rk[1]} ${rk[2]}</b>`:P?`<b>⭐ Lên ${RANKS[P.k][1]} ${esc(RANKS[P.k][2])} <span class="rkst">${'★'.repeat(P.st)}</span></b>`:'<b>🏆 Mở khoá thành tựu</b>')+`<span>${got.map(a=>esc(a[1]+' '+a[2])).join(' · ')}${nx?`${got.length?' · ':''}còn ${P.need} huy hiệu nữa lên ${nx}`:''}</span>`;el.className='show';clearTimeout(achToast.t);achToast.t=setTimeout(()=>{el.className=''},6000)}
+  const nx=P&&!P.top?(P.st<2?'<span class="rkst">'+'★'.repeat(P.st+1)+'</span>':'★★★ · lên '+RANKS[P.k+1][1]+' '+RANKS[P.k+1][2]):'';
+  const mt=Math.max(1,...got.map(a=>brOf(a[0])));
+  el.innerHTML=(rk?`<b>🎊 Thăng cấp bậc: ${rk[1]} ${rk[2]}</b>`:P?`<b>⭐ Lên ${RANKS[P.k][1]} ${esc(RANKS[P.k][2])} <span class="rkst">${'★'.repeat(P.st)}</span></b>`:mt>=3?`<b>${mt>=5?'🌟':'🏆'} Huy hiệu ${BRT[mt]}!</b>`:'<b>🏆 Mở khoá thành tựu</b>')+`<span>${got.map(a=>esc(a[1]+' '+a[2])).join(' · ')}${nx?`${got.length?' · ':''}còn ${P.need} huy hiệu nữa lên ${nx}`:''}</span>`;el.className='show'+(mt>=3?' br'+mt:'');clearTimeout(achToast.t);achToast.t=setTimeout(()=>{el.className=''},6000)}
 const fmtD=ts=>{const d=new Date(ts);return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()}`};
 function nameForm(){return`<form class="nmf" id="nmForm"><input type="text" id="nmIn" maxlength="40" placeholder="Tên của bạn" value="${esc(NM())}" aria-label="Tên người học" autocomplete="nickname"><button class="btn pri">Lưu tên</button></form>`}
 function vAch(){const s=stats(),lv=lvlOf(s.xp),n=ACHL.filter(a=>ST.ach[a[0]]).length;
   app.innerHTML=`<h1 class="h2">🏆 Thành tựu</h1>
   ${profHero(false)}
-  <div class="kpis"><div class="kpi"><b>${n} / ${ACHL.length}</b><span>huy hiệu đã mở</span></div><div class="kpi"><b>🔥 ${s.sk.cur}</b><span>ngày học liên tiếp</span></div>
+  <div class="kpis"><a class="kpi kpia" href="#thanh-tuu" data-bdon="1" title="Xem các huy hiệu đã mở"><b>${n} / ${ACHL.length}</b><span>huy hiệu đã mở · bấm để xem ›</span></a><div class="kpi"><b>🔥 ${s.sk.cur}</b><span>ngày học liên tiếp</span></div>
    <div class="kpi"><b>${s.sk.best}</b><span>chuỗi dài nhất (ngày)</span></div><div class="kpi"><b>${s.sk.days}</b><span>tổng số ngày đã học</span></div></div>
   <p class="small">🧊 Lượt đóng băng chuỗi: <b>${fzInfo().held}</b> / 2 · cứ 7 ngày có học được thêm 1 lượt, tự dùng khi bạn lỡ một ngày (đã dùng ${fzInfo().used}).</p>
   ${evBadges()}
-  <h2 class="ph2">Cấp bậc</h2><p class="small muted">Như các bậc thi cử ngày xưa: mở càng nhiều huy hiệu, bậc càng cao. Mỗi bậc có 3 sao ★ để lên dần; bậc càng cao, chất liệu càng quý và hiệu ứng càng nhiều. Mỗi bậc còn tặng khung ảnh riêng.</p>
+  <h2 class="ph2">Cấp bậc</h2><p class="small muted">12 bậc như các bậc thi cử và quan chức ngày xưa: mở càng nhiều huy hiệu, bậc càng cao. Mỗi bậc có 3 sao ★, <b>đủ 3 sao là lên bậc kế tiếp</b>; cao nhất là 太傅 Thái phó. Bậc càng cao, chất liệu càng quý và hiệu ứng càng nhiều. Mỗi bậc còn tặng khung ảnh riêng.</p>
   ${rankLadder(n)}
   <h2 class="ph2">Lịch học</h2>${calHtml(s)}
   <p class="small muted">Điểm kinh nghiệm: mỗi từ đã thuộc (mỗi chiều) 1 điểm · bài hội thoại đã thuộc 15 · điểm ngữ pháp đã nắm 3 · câu hay dùng đã thuộc 2 · câu luyện tập làm đúng 1 · bài khóa đã gõ 5 · mỗi buổi Học mỗi ngày 10 · mỗi ngày hoàn hảo 20.</p>
-  ${ACH.map(([g,L])=>`<h2 class="ph2">${esc(g)}</h2><div class="bdg">${L.map(a=>{const v=Math.min(a[4](s),a[5]),on=ST.ach[a[0]];
-    return`<div class="bd ${on?'on':''}"><div class="bi">${a[1]}</div><div><b>${esc(a[2])}</b><div class="small muted">${esc(a[3])}</div>${on?`<div class="small bdok">Mở khoá ${fmtD(on)}</div>`:`<div class="pc"><span class="bar"><i style="width:${pct(v,a[5])}%"></i></span><b>${v.toLocaleString('vi-VN')}/${a[5].toLocaleString('vi-VN')}</b></div>`}</div></div>`}).join('')}</div>`).join('')}`;vAch.edit=false}
+  <h2 class="ph2">Huy hiệu</h2><p class="small muted">5 độ hiếm như khung ảnh: Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại. Huy hiệu càng hiếm, hiệu ứng càng nổi bật. Chạm vào độ hiếm để lọc.</p>
+  ${bdList(s)}`;vAch.edit=false}
+const BF={f:'all',r:0,s:'grp'};
+const BFS=[['grp','Theo nhóm'],['rare','Độ hiếm cao trước'],['new','Mới mở gần đây'],['near','Sắp đạt (gần xong nhất)'],['req','Mốc yêu cầu từ ít đến nhiều']];
+function bdCard(a,s){const v=Math.min(a[4](s),a[5]),on=ST.ach[a[0]],t=brOf(a[0]);
+  return`<div class="bd br${t} ${on?'on':''}"><div class="bi">${a[1]}</div><div><b>${esc(a[2])}</b>${brTag(t)}<div class="small muted">${esc(a[3])}</div>${on?`<div class="small bdok">Mở khoá ${fmtD(on)}</div>`:`<div class="pc"><span class="bar"><i style="width:${pct(v,a[5])}%"></i></span><b>${v.toLocaleString('vi-VN')}/${a[5].toLocaleString('vi-VN')}</b></div>`}</div></div>`}
+function bdList(s){s=s||stats();const has=a=>!!ST.ach[a[0]],ok=a=>(BF.f==='all'||(BF.f==='on'?has(a):!has(a)))&&(!BF.r||brOf(a[0])===BF.r);
+  const L=ACHL.filter(ok),nOn=ACHL.filter(has).length,prog=a=>has(a)?-1:Math.min(a[4](s),a[5])/a[5];let body;
+  if(BF.s==='grp')body=ACH.map(([g,G])=>{const X=G.filter(ok);return X.length?`<h3 class="bdgh">${esc(g)} <small>${X.filter(has).length}/${X.length}</small></h3><div class="bdg">${X.map(a=>bdCard(a,s)).join('')}</div>`:''}).join('');
+  else{const X=L.slice(),cmp={rare:(a,b)=>brOf(b[0])-brOf(a[0])||has(b)-has(a),new:(a,b)=>(ST.ach[b[0]]||0)-(ST.ach[a[0]]||0),near:(a,b)=>prog(b)-prog(a),req:(a,b)=>a[5]-b[5]}[BF.s];X.sort(cmp);body=`<div class="bdg">${X.map(a=>bdCard(a,s)).join('')}</div>`}
+  const sg=(v,lab)=>`<button type="button" data-bf="f" data-v="${v}" class="${BF.f===v?'on':''}" aria-pressed="${BF.f===v}">${lab}</button>`;
+  return`<section id="bdList" class="bdl"><div class="bdtool"><div class="seg bfseg" role="group" aria-label="Lọc theo trạng thái">${sg('all','Tất cả <b>'+ACHL.length+'</b>')}${sg('on','Đã mở <b>'+nOn+'</b>')}${sg('off','Chưa mở <b>'+(ACHL.length-nOn)+'</b>')}</div>
+   <label class="small bfsort">Sắp xếp <select id="bfSort" aria-label="Sắp xếp huy hiệu">${BFS.map(([k,l])=>`<option value="${k}"${BF.s===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
+   ${brSum()}<p class="small muted bfinfo">Đang xem <b>${L.length}</b> huy hiệu${BF.f==='on'?' đã mở':BF.f==='off'?' chưa mở':''}${BF.r?' · độ hiếm '+BRT[BF.r]:''} · ${BFS.find(x=>x[0]===BF.s)[1].toLowerCase()}${BF.f!=='all'||BF.r?' · <button type="button" class="bflink" data-bf="reset" data-v="0">Bỏ lọc</button>':''}</p>
+   ${L.length?body:'<p class="empty">Không có huy hiệu nào khớp bộ lọc.</p>'}</section>`}
+function bdRe(scr,foc){const b=$('#bdList');if(!b)return;b.outerHTML=bdList();const nb=$('#bdList');if(scr)nb.scrollIntoView({block:'start'});if(foc){const f=nb.querySelector(foc);if(f)f.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bf],[data-bdon]');if(!t)return;
+  if(t.dataset.bdon!=null){e.preventDefault();BF.f='on';BF.r=0;BF.s='new';if(location.hash!=='#thanh-tuu'){location.hash='#thanh-tuu';let n=0;const w=()=>{const b=$('#bdList');if(b)b.scrollIntoView({block:'start'});else if(n++<30)setTimeout(w,100)};setTimeout(w,120)}else bdRe(true);return}
+  const k=t.dataset.bf,v=t.dataset.v;if(k==='f')BF.f=v;else if(k==='r')BF.r=+v===BF.r?0:+v;else if(k==='reset'){BF.f='all';BF.r=0}bdRe(false,k==='reset'?'[data-bf="f"]':`[data-bf="${k}"][data-v="${v}"]`)});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='bfSort'){BF.s=e.target.value;bdRe(false,'#bfSort')}});
 // ---------- Tiến độ (như sheet 📊 Tiến độ của Excel) ----------
 const pbar=(a,n,g)=>`<span class="pc"><span class="bar"><i class="${g?'g':''}" style="width:${pct(a,n)}%"></i></span><b>${pct(a,n)}%</b></span>`;
 function vProg(){const N=D.w.length,all=[...Array(N).keys()];
@@ -1527,6 +1561,20 @@ const EVENTS=[['dong','❄️','Mùa đông & Giáng sinh','冬天 冷 雪 下�
   ['tinh','💝','Lễ tình nhân','情人节 玫瑰 花 巧克力 爱 喜欢 礼物',y=>[[y+'-02-07',y+'-02-15']]],
   ['duan','🐉','Tết Đoan ngọ','端午节 粽子 龙舟 节日 放假',y=>{const t={2027:'06-09',2028:'05-28',2029:'06-16',2030:'06-05'}[y];return t?[evSpan(y+'-'+t,-7,2)]:[]}],
   ['thu','🥮','Tết Trung thu','中秋节 月饼 月亮 灯笼 团圆 家人',y=>{const t={2027:'09-15',2028:'10-03',2029:'09-22',2030:'09-12'}[y];return t?[evSpan(y+'-'+t,-10,3)]:[]}]];
+// (2.1) sự kiện hiếm, ngắn ngày theo lịch dịp lễ; phần tử [5] = độ hiếm huy hiệu (4 Huyền thoại, 5 Thần thoại)
+EVENTS.push(
+ ['snhat','🎂','Sinh nhật HanyuPro','生日 快乐 蛋糕 祝 礼物 朋友 学习 汉语 中文 进步 努力',y=>[[y+'-12-06',y+'-12-12']],5],
+ ['xmas','🎄','Đêm Giáng sinh','圣诞节 礼物 快乐 雪 祝 晚上 唱歌 蛋糕 晚会 朋友',y=>[[y+'-12-22',y+'-12-26']],5],
+ ['nammoi','🎆','Chào năm mới','新年 快乐 祝 烟花 明年 去年 计划 希望 开始 健康',y=>[[y+'-01-01',y+'-01-04']],5],
+ ['ntieu','🏮','Tết Nguyên tiêu','元宵节 灯笼 汤圆 月亮 猜 团圆 晚上 热闹 家人',y=>{const t={2027:'02-20',2028:'02-09',2029:'02-27',2030:'02-17',2031:'02-06'}[y];return t?[evSpan(y+'-'+t,-2,1)]:[]},5],
+ ['phunu','💐','Quốc tế Phụ nữ 8/3','妈妈 女 花 礼物 祝 漂亮 爱 姐姐 妹妹 女儿',y=>[[y+'-03-05',y+'-03-08']],4],
+ ['thieunhi','🎈','Tết Thiếu nhi 1/6','孩子 玩 游戏 糖 快乐 节日 礼物',y=>[[y+'-05-29',y+'-06-01']],4],
+ ['qkhanh','🎖️','Quốc khánh 2/9','国家 越南 节日 放假 人民 独立 首都 河内 自由',y=>[[y+'-08-30',y+'-09-02']],4],
+ ['pnvn','🌹','Phụ nữ Việt Nam 20/10','妈妈 奶奶 妻子 女儿 花 礼物 祝 漂亮 爱 节日',y=>[[y+'-10-17',y+'-10-20']],4],
+ ['nhagiao','🍎','Nhà giáo Việt Nam 20/11','老师 学生 谢谢 教 学习 礼物 花 祝 教室 感谢 校长 健康',y=>[[y+'-11-15',y+'-11-20']],4]);
+EVENTS.forEach(e=>{if(e[5]==null)e[5]=4});
+const evE=id=>{const m=/^ev_([a-z]+)\d{4}$/.exec(id);return m?EVENTS.find(x=>x[0]===m[1]):null};
+function evUpcoming(n){const td=today(),y=+td.slice(0,4),out=[];for(const E of EVENTS)for(const yy of[y,y+1])for(const[a,b]of E[4](yy))if(a>td)out.push({E,a,b});return out.sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0).slice(0,n)}
 let ZIX=null;
 function activeEvents(){if(!D)return[];if(!ZIX){ZIX={};D.w.forEach((w,i)=>{if(ZIX[w[0]]==null)ZIX[w[0]]=i})}const td=today(),y=new Date().getFullYear(),out=[];
   for(const[k,ic,n,ws,fn]of EVENTS)for(const[a,b]of fn(y))if(td>=a&&td<=b)out.push({k,ic,n,a,b,id:'ev_'+k+y,ids:ws.split(' ').map(z=>ZIX[z]).filter(i=>i!=null)});return out}
@@ -1534,12 +1582,16 @@ const evDone=ev=>ev.ids.filter(i=>rt(i,'r')===3||rt(i,'e')===3).length;
 const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
 function eventBanner(){return activeEvents().map(ev=>{const n=evDone(ev),got=ST.ach[ev.id];return`<a class="evb" href="#su-kien" data-evk="${ev.k}"><span class="evi">${ev.ic}</span><span><b>Sự kiện: ${esc(ev.n)}</b><small>${dm(ev.a)} – ${dm(ev.b)} · ${got?'🏅 Đã nhận huy hiệu sự kiện':`thuộc đủ ${ev.ids.length} từ của sự kiện để nhận huy hiệu giới hạn`}</small></span><span class="pc"><span class="bar"><i class="g" style="width:${pct(n,ev.ids.length)}%"></i></span><b>${n}/${ev.ids.length}</b></span></a>`}).join('')}
 function evName(id){const m=/^ev_([a-z]+)(\d{4})$/.exec(id);if(!m)return id;const e=EVENTS.find(x=>x[0]===m[1]);return e?`${e[1]} ${e[2]} ${m[2]}`:id}
-function evBadges(){const ks=Object.keys(ST.ach).filter(k=>k.startsWith('ev_')).sort((a,b)=>ST.ach[a]-ST.ach[b]),act=activeEvents().filter(ev=>!ST.ach[ev.id]);if(!ks.length&&!act.length)return'';
-  return`<h2 class="ph2">Huy hiệu sự kiện</h2><div class="evbd">${ks.map(k=>`<span>${esc(evName(k))} · ${fmtD(ST.ach[k])}</span>`).join('')}${act.map(ev=>`<a class="chip" href="#su-kien">${ev.ic} ${esc(ev.n)}: ${evDone(ev)}/${ev.ids.length} từ</a>`).join('')}</div><p class="small muted">Huy hiệu sự kiện chỉ nhận được trong thời gian diễn ra sự kiện và không tính vào cấp bậc.</p>`}
+function evBadges(){const ks=Object.keys(ST.ach).filter(k=>k.startsWith('ev_')).sort((a,b)=>ST.ach[a]-ST.ach[b]),act=activeEvents().filter(ev=>!ST.ach[ev.id]),up=evUpcoming(4);
+  const own=ks.map(k=>{const E=evE(k),t=brOf(k);return`<div class="bd on br${t} evc"><div class="bi">${E?E[1]:'🎟'}</div><div><b>${esc(E?E[2]+' '+k.slice(-4):k)}</b>${brTag(t)}<em class="frt tev brt">Giới hạn</em><div class="small bdok">Nhận ngày ${fmtD(ST.ach[k])}</div></div></div>`}).join('');
+  const now=act.map(ev=>{const t=brOf(ev.id),n=evDone(ev);return`<a class="bd br${t} evc" href="#su-kien" data-evk="${ev.k}"><div class="bi">${ev.ic}</div><div><b>${esc(ev.n)} ${ev.a.slice(0,4)}</b>${brTag(t)}<em class="frt tev brt">Đang diễn ra</em><div class="small muted">Tới hết ${dm(ev.b)} · thuộc đủ ${ev.ids.length} từ của sự kiện</div><div class="pc"><span class="bar"><i class="g" style="width:${pct(n,ev.ids.length)}%"></i></span><b>${n}/${ev.ids.length}</b></div></div></a>`}).join('');
+  return`<h2 class="ph2">Huy hiệu sự kiện</h2>${own||now?`<div class="bdg">${own}${now}</div>`:''}
+   ${up.length?`<p class="small evup"><b>Sắp diễn ra:</b> ${up.map(u=>`<span class="cchip">${u.E[1]} ${esc(u.E[2])} · ${dm(u.a)}–${dm(u.b)}${u.E[5]>=5?' · <b>Thần thoại</b>':''}</span>`).join(' ')}</p>`:''}
+   <p class="small muted">Huy hiệu sự kiện chỉ nhận được trong vài ngày diễn ra sự kiện, mỗi năm một lần, và không tính vào cấp bậc. Lỡ dịp là phải chờ sang năm.</p>`}
 function vEvent(){const evs=activeEvents();
-  if(!evs.length){app.innerHTML=`<h1 class="h2">Sự kiện theo mùa</h1><p class="lead">Hiện chưa có sự kiện nào. Các sự kiện trong năm: Tết Nguyên đán, Lễ tình nhân, Tết Đoan ngọ, Tết Trung thu, Mùa đông & Giáng sinh.</p>${evBadges()}`;return}
+  if(!evs.length){app.innerHTML=`<h1 class="h2">Sự kiện theo mùa</h1><p class="lead">Hiện chưa có sự kiện nào. Các sự kiện trong năm: ${EVENTS.map(e=>esc(e[2])).join(', ')}.</p>${evBadges()}`;return}
   const ev=evs.find(e=>e.k===SET.evk)||evs[0],n=evDone(ev);
-  app.innerHTML=`<h1 class="h2">${ev.ic} ${esc(ev.n)}</h1><p class="lead">Từ ${dm(ev.a)} đến ${dm(ev.b)}. Học và đánh dấu "Đã thuộc" đủ ${ev.ids.length} từ dưới đây để nhận huy hiệu giới hạn của sự kiện. Đã thuộc ${n}/${ev.ids.length}${ST.ach[ev.id]?' · 🏅 đã nhận huy hiệu':''}.</p>
+  app.innerHTML=`<h1 class="h2">${ev.ic} ${esc(ev.n)}</h1><p class="lead">Từ ${dm(ev.a)} đến ${dm(ev.b)}. Học và đánh dấu "Đã thuộc" đủ ${ev.ids.length} từ dưới đây để nhận huy hiệu giới hạn <b>${BRT[brOf(ev.id)]}</b> của sự kiện. Đã thuộc ${n}/${ev.ids.length}${ST.ach[ev.id]?' · 🏅 đã nhận huy hiệu':''}.</p>
    ${evs.length>1?`<div class="seg" style="margin-bottom:12px">${evs.map(e=>`<button data-evk="${e.k}" class="${e.k===ev.k?'on':''}">${e.ic} ${esc(e.n)}</button>`).join('')}</div>`:''}
    ${ev.ids.map(card).join('')}`}
 // ---------- (1.8) Thứ tự nét & tập viết (Hanzi Writer + dữ liệu nét đóng gói theo app) ----------
@@ -1786,12 +1838,12 @@ const AVS=['学','汉','龙','福','乐','梦','勤','善','爱','和','智','�
 const ACS=[['red','#a3261b','#e0563a'],['jade','#11604b','#2f9d7e'],['gold','#9a6a0f','#d9a43a'],['ink','#24232c','#5a5870'],['plum','#6b2560','#a34a90'],['sky','#1b5288','#3b84c8'],['rose','#a61e4d','#f06595'],['teal','#0b7285','#22b8cf'],['orange','#c2410c','#fb923c'],['violet','#5f3dc4','#9775fa'],['forest','#2b8a3e','#69db7c'],['coffee','#5c3d2e','#a47148'],['slate','#334155','#94a3b8'],['sunset','#e8590c','#d6336c'],['ocean','#1864ab','#15aabf'],['night','#0b1736','#364fc7']];
 // khung ảnh (2.0): [mã, tên, độ hiếm 1–5, điều kiện mở: '' | 'r'+bậc | 'L'+cấp | 'e'+sự kiện]. Mã cũ giữ nguyên, điều kiện bằng hoặc dễ hơn trước.
 const FRS=[['','Không khung',0,''],['white','Viền trắng',1,''],['gold','Viền vàng',1,''],['jade','Viền ngọc',1,''],
- ['double','Viền kép',2,'r1'],['dash','Vòng xoay',2,'r2'],['seal','Ấn son',3,'r3'],['cloud','Mây lành',3,'r4'],['rainbow','Cầu vồng',4,'r5'],['amethyst','Tử ngọc',4,'r6'],['dragon','Rồng vàng',5,'r7'],['diamond','Kim cương',5,'r8'],['imperial','Hoàng bào',5,'r9'],['taifu','Tử khí đông lai',5,'r10'],
+ ['double','Viền kép',2,'r1'],['dash','Vòng xoay',2,'r2'],['seal','Ấn son',3,'r3'],['cloud','Mây lành',3,'r4'],['rainbow','Cầu vồng',4,'r5'],['amethyst','Tử ngọc',4,'r6'],['dragon','Rồng vàng',5,'r7'],['diamond','Kim cương',5,'r8'],['imperial','Hoàng bào',5,'r9'],['nebula','Tinh vân',5,'r10'],['taifu','Tử khí đông lai',5,'r11'],
  ['bamboo','Trúc xanh',2,'L5'],['flame','Phượng lửa',3,'L10'],['thunder','Lôi điện',4,'L15'],['galaxy','Thiên hà',5,'L20'],['sunmoon','Nhật nguyệt',5,'L30'],
  ['ev-dong','Băng tuyết',4,'edong'],['ev-tet','Pháo xuân',4,'etet'],['ev-tinh','Trái tim',4,'etinh'],['ev-duan','Thuyền rồng',4,'eduan'],['ev-thu','Trăng rằm',4,'ethu']];
 const FRT=['','Thường','Hiếm','Sử thi','Huyền thoại','Thần thoại'];
 // lớp hiệu ứng thêm: sp lấp lánh, or hạt bay vòng, sh ánh sáng lướt, fo/fo2 vật trang trí, rg vòng phụ xoay ngược
-const FRX={double:'rg',cloud:'fo fo2',flame:'sp',rainbow:'sp sp2',amethyst:'sp sp2',thunder:'sp sp2',dragon:'sp sp2 or sh',diamond:'sp sp2 sp3 or sh',imperial:'sp sp2 or sh fo',taifu:'rg sp sp2 sp3 or sh fo',galaxy:'sp sp2 sp3 or sh',sunmoon:'sp sp2 or sh','ev-dong':'or sp sp2','ev-tet':'sp sp2 fo','ev-tinh':'fo fo2 sp','ev-duan':'sp sp2','ev-thu':'fo sp sp2'};
+const FRX={double:'rg',cloud:'fo fo2',flame:'sp',rainbow:'sp sp2',amethyst:'sp sp2',thunder:'sp sp2',dragon:'sp sp2 or sh',diamond:'sp sp2 sp3 or sh',imperial:'sp sp2 or sh fo',taifu:'rg sp sp2 sp3 or sh fo',nebula:'sp sp2 sp3 or sh',galaxy:'sp sp2 sp3 or sh',sunmoon:'sp sp2 or sh','ev-dong':'or sp sp2','ev-tet':'sp sp2 fo','ev-tinh':'fo fo2 sp','ev-duan':'sp sp2','ev-thu':'fo sp sp2'};
 const FXC={sp:'sp',sp2:'sp sp2',sp3:'sp sp3',or:'or',sh:'sh',fo:'fo',fo2:'fo fo2',rg:'rg'};
 const EVWHEN={dong:'tháng 12 hằng năm',tet:'dịp Tết Nguyên đán',tinh:'7–15/2 hằng năm',duan:'dịp Tết Đoan ngọ',thu:'dịp Tết Trung thu'};
 const frCx=()=>({rk:rankOf(nBadge()),L:lvlOf(stats().xp).L});
@@ -1873,8 +1925,8 @@ function profHero(full){const s=stats(),lv=lvlOf(s.xp),n=ACHL.filter(a=>ST.ach[a
     ${p.motto?`<div class="phq">“${esc(p.motto)}”</div>`:''}
     <div class="phr">${rkChip(n)}<span class="phlv">Cấp ${lv.L} · ${esc(rank(lv.L))}</span></div>
     <div class="phx"><span class="bar"><i style="width:${pct(s.xp-lv.lo,lv.hi-lv.lo)}%"></i></span><small>${s.xp.toLocaleString('vi-VN')} / ${lv.hi.toLocaleString('vi-VN')} điểm kinh nghiệm · ${rkNext(n)}</small></div>
-    <div class="phs"><span>🧭 <b>HSK ${LV()}</b></span><span>🔥 <b>${s.sk.cur}</b> ngày liên tiếp</span><span>🏅 <b>${n}</b>/${ACHL.length} huy hiệu</span><span>📚 <b>${s.wm.toLocaleString('vi-VN')}</b> từ đã thuộc</span><span>🧊 <b>${fzInfo().held}</b> lượt nghỉ</span>${p.hsk?`<span>🎯 HSK ${esc(String(p.hsk))}${ex!=null&&ex>=0?`: còn <b>${ex}</b> ngày`:''}</span>`:''}</div></div>
-   ${show.length?`<div class="phb">${show.map(a=>`<a href="#thanh-tuu" class="phbd" title="${esc(a[3])}"><span>${a[1]}</span><small>${esc(a[2])}</small></a>`).join('')}</div>`:`<a class="phbd empty" href="#thanh-tuu"><span>🏆</span><small>Mở huy hiệu đầu tiên</small></a>`}</section>`}
+    <div class="phs"><span>🧭 <b>HSK ${LV()}</b></span><span>🔥 <b>${s.sk.cur}</b> ngày liên tiếp</span><a class="phsa" href="#thanh-tuu" data-bdon="1" title="Xem các huy hiệu đã mở">🏅 <b>${n}</b>/${ACHL.length} huy hiệu ›</a><span>📚 <b>${s.wm.toLocaleString('vi-VN')}</b> từ đã thuộc</span><span>🧊 <b>${fzInfo().held}</b> lượt nghỉ</span>${p.hsk?`<span>🎯 HSK ${esc(String(p.hsk))}${ex!=null&&ex>=0?`: còn <b>${ex}</b> ngày`:''}</span>`:''}</div></div>
+   ${show.length?`<div class="phb">${show.map(a=>`<a href="#thanh-tuu" class="phbd br${brOf(a[0])}" title="${esc(a[3])} · ${BRT[brOf(a[0])]}"><span>${a[1]}</span><small>${esc(a[2])}</small></a>`).join('')}</div>`:`<a class="phbd empty" href="#thanh-tuu"><span>🏆</span><small>Mở huy hiệu đầu tiên</small></a>`}</section>`}
 function vProfile(){const p=PF(),got=ACHL.filter(a=>ST.ach[a[0]]),sh=showList().map(a=>a[0]);
   app.innerHTML=`<h1 class="h2">Hồ sơ của bạn</h1>${profHero(true)}<div class="tool" style="justify-content:center;margin:-4px 0 14px"><button class="btn pri" data-brag="1">📤 Khoe tiến độ</button></div>
   <div class="pgrid">
@@ -1893,7 +1945,7 @@ function vProfile(){const p=PF(),got=ACHL.filter(a=>ST.ach[a[0]]),sh=showList().
    <section class="pbox"><h3>⚙️ Cài đặt</h3><p class="small muted" style="margin:-4px 0 10px">Giọng đọc, tốc độ, nghĩa, pinyin và giao diện nay gom ở trang Cài đặt.</p>${stSum()}<p style="margin:12px 0 0"><a class="btn pri" href="#cai-dat">⚙️ Mở Cài đặt</a></p></section>
   </div>
   <h2 class="ph2">🏅 Huy hiệu trưng bày</h2><p class="small muted">Chạm để chọn tối đa 3 huy hiệu đã mở, hiện trên hồ sơ và Tổng quan${p.lb?' và bảng xếp hạng':''}.</p>
-  ${got.length?`<div class="bdg">${got.map(a=>`<button type="button" class="bd on pick ${sh.includes(a[0])&&Array.isArray(p.show)&&p.show.length?'sel':''}" data-show="${a[0]}" aria-pressed="${sh.includes(a[0])}"><div class="bi">${a[1]}</div><div><b>${esc(a[2])}</b><div class="small muted">${esc(a[3])}</div></div></button>`).join('')}</div>`:'<p class="empty">Chưa có huy hiệu nào. Học thêm để mở huy hiệu đầu tiên nhé!</p>'}
+  ${got.length?`<div class="bdg">${got.map(a=>`<button type="button" class="bd on pick br${brOf(a[0])} ${sh.includes(a[0])&&Array.isArray(p.show)&&p.show.length?'sel':''}" data-show="${a[0]}" aria-pressed="${sh.includes(a[0])}"><div class="bi">${a[1]}</div><div><b>${esc(a[2])}</b><div class="small muted">${esc(a[3])}</div></div></button>`).join('')}</div>`:'<p class="empty">Chưa có huy hiệu nào. Học thêm để mở huy hiệu đầu tiên nhé!</p>'}
   <p style="margin-top:16px"><a class="btn" href="#thanh-tuu">🏆 Xem tất cả thành tựu</a> <a class="btn" href="#xep-hang">🏅 Bảng xếp hạng</a></p>`;
   const sv=(id,v)=>{const e=$('#'+id);if(e)e.value=String(v)};sv('pfLang',SET.lang);sv('pfPy',SET.py);sv('pfVoice',SET.voice);sv('pfDg',SET.dgoal||10);sv('pfTheme',SET.theme||'');sv('pfAispk',SET.aispk===0?0:1)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-av],[data-ac],[data-show],[data-fr],[data-pbg]');if(!t)return;const ds=t.dataset,p=PF();
@@ -2543,7 +2595,8 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
 .rkt7{--k1:#ff8787;--k2:#a50e1e;--kt:#fff;--kg:rgba(250,82,82,.85)}
 .rkt8{--k1:#ffffff;--k2:#8fd3f4;--kt:#0b3a53;--kg:rgba(165,231,250,.95)}
 .rkt9{--k1:#fff3bf;--k2:#c99000;--kt:#5a1a00;--kg:rgba(255,200,60,.95)}
-.rkt10{--k1:#f3d9fa;--k2:#7b2cbf;--kt:#fff;--kg:rgba(204,93,232,.95)}
+.rkt10{--k1:#99e9f2;--k2:#364fc7;--kt:#fff;--kg:rgba(116,192,252,.95)}
+.rkt11{--k1:#f3d9fa;--k2:#7b2cbf;--kt:#fff;--kg:rgba(204,93,232,.95)}
 .rchip{display:inline-flex;align-items:center;gap:6px;padding:2px 11px 2px 9px;border-radius:999px;background:linear-gradient(135deg,var(--k1),var(--k2));color:var(--kt);font-weight:700;font-size:13.5px;line-height:1.55;position:relative;overflow:hidden;vertical-align:middle;white-space:nowrap;box-shadow:0 3px 10px -4px var(--kg),inset 0 0 0 1px rgba(255,255,255,.4);text-shadow:none}
 .rchip b{font-size:1.12em;font-weight:900}
 .rkst{letter-spacing:-.5px;color:#ffc61a;text-shadow:0 1px 2px rgba(0,0,0,.35);font-size:.95em;white-space:nowrap}
@@ -2563,7 +2616,7 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
 @keyframes rkGlow{0%,100%{box-shadow:0 3px 10px -4px var(--kg),inset 0 0 0 1px rgba(255,255,255,.4)}50%{box-shadow:0 0 16px 2px var(--kg),inset 0 0 0 1px rgba(255,255,255,.6)}}
 @keyframes rkFlow{from{background-position:0 0}to{background-position:-200% 0}}
 .pcrn{position:absolute;right:-1px;bottom:20px;width:22px;height:15px;background:var(--crown) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));z-index:4;transform:rotate(-7deg);animation:pcBob 3s ease-in-out infinite;pointer-events:none}
-.pseal.rkt10~.pcrn{background-image:var(--crownp)}
+.pseal:is(.rkt10,.rkt11)~.pcrn{background-image:var(--crownp)}
 @keyframes pcBob{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-2px)}}
 /* thang cấp bậc */
 .ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
@@ -2596,7 +2649,7 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
 .rkuc .small{position:relative;opacity:.92;margin:0}
 .rkfr{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:12px 0 0}.rkfr>div{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:20px}
 .rkfr small{font-size:13px}.rkfr .btn{font-size:13px;padding:6px 14px;min-height:0;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55)}.rkfr .btn:hover{background:rgba(255,255,255,.28)}
-.rkcrn{position:relative;display:block;width:66px;height:46px;margin:-14px auto -16px;background:var(--crown) center/contain no-repeat;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:frBob 3s ease-in-out infinite}.rkup.rkt10 .rkcrn{background-image:var(--crownp)}
+.rkcrn{position:relative;display:block;width:66px;height:46px;margin:-14px auto -16px;background:var(--crown) center/contain no-repeat;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:frBob 3s ease-in-out infinite}.rkup:is(.rkt10,.rkt11) .rkcrn{background-image:var(--crownp)}
 .rkuc .btn.pri{position:relative;margin-top:16px;min-width:170px}
 .rkcf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .rkcf i{position:absolute;top:-14px;left:var(--x);width:8px;height:14px;background:var(--c);border-radius:2px;transform:rotate(var(--r));animation:rkFall 3s linear var(--d) infinite;opacity:.9}
@@ -2692,6 +2745,68 @@ details.sthelp ul{margin:8px 0 2px;padding-left:20px;font-size:14px;line-height:
 }
 @keyframes pmUp{from{transform:translateY(40%);opacity:.3}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pmenu{animation:none!important}}
+/* ===== (2.1) Độ hiếm huy hiệu: hiệu ứng mạnh dần ===== */
+@property --bra{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes brSpin{to{--bra:360deg}}
+@keyframes brTw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes brGlow4{0%,100%{box-shadow:var(--sh1)}50%{box-shadow:0 0 0 1px rgba(112,72,232,.25),0 6px 22px -6px rgba(112,72,232,.6)}}
+@keyframes brGlow5{0%,100%{box-shadow:0 6px 18px -8px rgba(245,159,0,.55)}50%{box-shadow:0 0 0 1px rgba(245,159,0,.25),0 8px 30px -6px rgba(190,75,219,.65)}}
+.bd{position:relative}.bd .bi{position:relative;overflow:hidden}
+.brt{margin-left:6px;vertical-align:2px;white-space:nowrap}.frt.t1.brt{background:#868e96}
+.bd:not(.on) .brt{opacity:.6}
+.bd.evc{text-decoration:none;color:inherit}.bd>div:last-child{min-width:0}
+.bd.on.br2{border-color:#2f9e44}.bd.on.br2 .bi{background:color-mix(in srgb,#2f9e44 14%,var(--card));box-shadow:0 0 0 2px #2f9e44}
+.bd.on.br3{border-color:#1c7ed6;background:linear-gradient(color-mix(in srgb,#1c7ed6 10%,var(--card)),var(--card) 70%)}
+.bd.on.br3 .bi{background:color-mix(in srgb,#1c7ed6 16%,var(--card));box-shadow:0 0 0 2px #1c7ed6,0 0 12px -2px rgba(28,126,214,.6)}
+.bd.on:is(.br3,.br4,.br5) .bi::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 48%,transparent 66%);transform:translateX(-130%);animation:rkSheen 3.6s ease-in-out infinite;pointer-events:none}
+.bd.on.br4{border-color:#7048e8;background:linear-gradient(160deg,color-mix(in srgb,#7048e8 13%,var(--card)),var(--card) 65%);animation:brGlow4 2.8s ease-in-out infinite}
+.bd.on.br4 .bi{background:radial-gradient(circle at 35% 30%,#fff,#d0bfff 72%);box-shadow:0 0 0 2px #7048e8,0 0 16px 0 rgba(112,72,232,.65)}
+.bd.on.br5{border:2px solid transparent;padding:11px 13px;background:linear-gradient(160deg,color-mix(in srgb,#f59f00 10%,var(--card)),var(--card) 60%) padding-box,conic-gradient(from var(--bra),#f08c00,#ffd43b,#e599f7,#4dabf7,#69db7c,#f08c00) border-box;animation:brSpin 4s linear infinite,brGlow5 2.4s ease-in-out infinite}
+.bd.on.br5 .bi{background:conic-gradient(from var(--bra),#fff3bf,#ffd43b,#f783ac,#b197fc,#74c0fc,#fff3bf);box-shadow:0 0 0 2px #fff,0 0 18px 2px rgba(245,159,0,.75);animation:brSpin 6s linear infinite}
+.bd.on.br5::before,.bd.on.br5::after{content:"✦";position:absolute;color:#f59f00;font-size:13px;line-height:1;pointer-events:none;animation:brTw 2.2s ease-in-out infinite}
+.bd.on.br5::before{top:6px;right:10px}.bd.on.br5::after{top:44px;left:48px;font-size:10px;color:#be4bdb;animation-delay:-1.1s}
+.bd.br5:not(.on){border-style:dashed;border-color:color-mix(in srgb,#f08c00 45%,var(--line))}
+.bd.br4:not(.on){border-style:dashed;border-color:color-mix(in srgb,#7048e8 40%,var(--line))}
+.brsum{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.brs{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px}.brs .brt{margin:0}.brs:not(.on){opacity:.7}
+.evup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px}
+/* huy hiệu trưng bày trên thẻ hồ sơ */
+.phbd{position:relative}
+.phbd.br3{box-shadow:0 0 0 1px rgba(116,192,252,.85)}
+.phbd.br4{box-shadow:0 0 0 1.5px #b197fc,0 0 16px -2px rgba(177,151,252,.95)}
+.phbd.br5{border:1.5px solid transparent;background:linear-gradient(rgba(30,16,50,.38),rgba(30,16,50,.38)) padding-box,conic-gradient(from var(--bra),#f08c00,#ffd43b,#e599f7,#4dabf7,#69db7c,#f08c00) border-box;animation:brSpin 4s linear infinite}
+.phbd.br5::after{content:"✦";position:absolute;top:3px;right:6px;font-size:11px;color:#ffe066;animation:brTw 2.2s ease-in-out infinite}
+/* thông báo mở huy hiệu hiếm */
+#achT.br3{border-color:#1c7ed6}#achT.br3 b{color:#1c7ed6}
+#achT.br4{border-color:#7048e8;box-shadow:0 0 28px -4px rgba(112,72,232,.75)}#achT.br4 b{color:#7048e8}
+#achT.br5{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--bra),#f08c00,#ffd43b,#e599f7,#4dabf7,#69db7c,#f08c00) border-box;box-shadow:0 0 34px -4px rgba(245,159,0,.7);animation:brSpin 3s linear infinite}
+/* bậc 尚书 Tinh vân + 太傅 thêm hào quang (rx6) */
+:is(.rchip,.pseal).rkt10.rx5,.rk.rkt10.rx5 .rks,.rkup.rkt10.rx5 .rkbig{background-image:linear-gradient(110deg,#364fc7,#99e9f2,#e599f7,#99e9f2,#364fc7)}
+@keyframes rkHalo{0%,100%{filter:hue-rotate(-18deg) saturate(1.05)}50%{filter:hue-rotate(18deg) saturate(1.3) brightness(1.08)}}
+:is(.rchip,.pseal).rx6,.rk.rx6 .rks,.rkup.rx6 .rkbig{animation:rkFlow 4s linear infinite,rkGlow 2.6s ease-in-out infinite,rkHalo 5s ease-in-out infinite}
+.rk.rx6:not(.lk) .rks{box-shadow:0 0 0 2px #ffe066,0 0 18px 2px rgba(204,93,232,.75)}
+.rkup.rx6 .rkbig{box-shadow:0 0 0 4px #ffe066,0 0 60px 16px var(--kg)}
+.rkup .rkst.rkfull{color:#ffd43b;text-shadow:0 0 10px rgba(255,212,59,.9)}
+.rkmig{position:relative;margin:8px 0 0!important;font-weight:600}
+/* khung Tinh vân (bậc 尚书) */
+.pav.fr-nebula{--fw:.19em;--fg:radial-gradient(circle at 12% 20%,#fff 0 .03em,transparent .05em),radial-gradient(circle at 88% 70%,#fff 0 .03em,transparent .05em),radial-gradient(circle at 60% 6%,#fff 0 .025em,transparent .045em),conic-gradient(#0b1736,#364fc7,#99e9f2,#e599f7,#0b1736,#4263eb,#c5f6fa,#7048e8,#0b1736);--fsp:6s;--fgl:rgba(116,192,252,.95);--fsc:#c5f6fa;--foc:#99e9f2;--foc2:#e599f7}
+@media (prefers-reduced-motion:reduce){
+ .bd.on,.bd.on .bi,.bd.on .bi::after,.bd.on::before,.bd.on::after,.phbd,.phbd::after,#achT,:is(.rchip,.pseal).rx6,.rk.rx6 .rks,.rkup.rx6 .rkbig{animation:none!important}
+ .bd.on .bi::after{display:none}}
+/* xem + lọc huy hiệu */
+#bdList{scroll-margin-top:150px}
+.bdtool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:4px 0 10px}
+.bfseg{margin:0}.bfseg button b{font-weight:800;margin-left:2px}
+.bfsort{display:inline-flex;align-items:center;gap:8px;font-weight:600}.bfsort select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.brs{font:inherit;color:inherit;cursor:pointer}button.brs.sel{outline:2px solid var(--red);outline-offset:1px;opacity:1}
+@media(hover:hover){button.brs:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}}
+.bfinfo{margin:8px 0 6px}.bflink{font:inherit;font-weight:700;color:var(--red);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.bdgh{font-size:17px;font-weight:800;margin:18px 0 8px}.bdgh small{font-size:13px;color:var(--mute);font-weight:600;margin-left:4px}
+a.kpia{text-decoration:none;color:inherit;cursor:pointer;transition:transform .12s,border-color .12s}a.kpia span{color:var(--red);font-weight:600}
+@media(hover:hover){a.kpia:hover{transform:translateY(-2px);border-color:var(--red)}}
+.phsa{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.6)}.phsa:hover{border-bottom-style:solid}
+@media(max-width:600px){.bdtool{flex-direction:column;align-items:stretch}.bfseg{display:flex}.bfseg button{flex:1}.bfsort select{flex:1}}
+
 </style>
 <script src="fb.js?v=60b93980"></script>
 <style>
@@ -2920,10 +3035,10 @@ body.hpsopen{overflow:hidden}
  setTimeout(()=>{if(!ev&&(IOS||kind==='and-inapp'))banner('tip')},4000);
  window.HPI={go,open,close,kind,bip:()=>!!ev}}
 </script>
-<script>{const V='2.1.0-beta.2+8b66ed31';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.1.0-beta.3+5e5fcde4';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
-<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.1.0-beta.2 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
+<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.1.0-beta.3 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
 </body>
 </html>
