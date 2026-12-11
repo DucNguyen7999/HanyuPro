@@ -85,9 +85,9 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 @media(max-width:600px){.gl{display:none}.gs{display:inline}.sync{display:none}.brand small{display:none}}
 </style>
 <header class="top"><div class="sdeco" id="sdeco" aria-hidden="true"></div>
-  <div class="topin"><a class="home" href="#tong-quan" title="Về trang chủ" aria-label="HanyuPro – về trang chủ"><img class="seal" src="logo.svg" alt="" width="40" height="40"><div class="brand">HanyuPro <span class="zs" style="font-weight:600">汉语</span><small>Tự học tiếng Trung · Boya I · Boya II · HSK 1–4</small></div></a><span class="sync" id="sync">Đang mở…</span><button class="hsbtn" id="hsbtn" type="button" aria-label="Tra cứu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><form class="hsearch" id="hform" role="search"><input type="search" id="hq" placeholder="Tra cứu: 你好 · nihao · xin chào · hello" autocomplete="off" lang="zh" aria-label="Tra cứu từ, ngữ pháp, câu"><button aria-label="Tìm">🔍</button></form><a class="hav" id="hav" href="#ho-so" aria-label="Menu hồ sơ của bạn" aria-haspopup="true" aria-expanded="false" title="Hồ sơ & tài khoản"></a><button class="gear" id="gear" aria-expanded="false"><span class="gl">Giọng & tốc độ</span><span class="gs">🔊 Giọng</span></button></div>
+  <div class="topin"><a class="home" href="#tong-quan" title="Về trang chủ" aria-label="HanyuPro – về trang chủ"><img class="seal" src="logo.svg" alt="" width="40" height="40"><div class="brand">HanyuPro <span class="zs" style="font-weight:600">汉语</span><small>Tự học tiếng Trung · Boya I · Boya II · HSK 1–4</small></div></a><span class="sync" id="sync">Đang mở…</span><button class="hsbtn" id="hsbtn" type="button" aria-label="Tra cứu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><form class="hsearch" id="hform" role="search"><input type="search" id="hq" placeholder="Tra cứu: 你好 · nihao · xin chào · hello" autocomplete="off" lang="zh" aria-label="Tra cứu từ, ngữ pháp, câu"><button aria-label="Tìm">🔍</button></form><a class="hadm" id="hadm" href="#quan-tri" hidden aria-label="Quản trị giao diện" title="Quản trị giao diện">🎨</a><a class="hav" id="hav" href="#ho-so" aria-label="Menu hồ sơ của bạn" aria-haspopup="true" aria-expanded="false" title="Hồ sơ & tài khoản"></a></div>
   <nav class="tabs" id="tabs" aria-label="Mục chính">
-    <a href="#tong-quan" data-g="home">Tổng quan</a><a href="#tu-vung" data-g="hoc">📖 Học</a><a href="#luyen-tap" data-g="luyen">✏️ Luyện tập</a><a href="#moi-ngay" data-g="on">🔁 Ôn tập</a>
+    <a href="#tong-quan" data-g="home">Tổng quan</a><a href="#tu-vung" data-g="hoc">📖 Học</a><a href="#luyen-tap" data-g="luyen">✏️ Luyện tập</a><a href="#moi-ngay" data-g="on">🔁 Ôn tập</a><a href="#quan-tri" data-g="quan-tri" class="tadm" id="tadm" hidden>🎨 Quản trị</a>
   </nav>
   <nav class="subtabs" id="subtabs" aria-label="Mục con" hidden></nav>
 </header>
@@ -125,18 +125,6 @@ select,input[type=text],input[type=search],textarea{background:var(--card);borde
 .empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 .flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
 </style>
-<div class="panel" id="setp" hidden>
-  <div class="sets">
-    <label class="fld">Giọng đọc từ & câu<select id="sVoice"><option value="F">Giọng nữ</option><option value="M">Giọng nam</option></select></label>
-    <label class="fld">Giọng cụ thể<select id="sVname"><option value="">Tự chọn giọng tự nhiên nhất</option></select></label>
-    <label class="fld">Tốc độ đọc<select id="sSpeed"></select></label>
-    <label class="fld">Nghĩa hiển thị<select id="sLang"><option value="vi">Trung – Việt</option><option value="en">Trung – Anh</option></select></label>
-    <label class="fld">Pinyin<select id="sPy"><option value="1">Hiện pinyin</option><option value="0">Ẩn pinyin</option></select></label>
-    <button class="btn pri" id="sTest">Nghe thử</button>
-    <span class="small muted" id="voiceInfo"></span>
-    <div class="small" id="voiceHelp" style="flex-basis:100%;display:none;background:var(--goldbg);border-radius:10px;padding:10px 12px"></div>
-  </div>
-</div>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" id="loading">Đang tải dữ liệu học…</p></main>
 <footer class="foot"><div><img src="logo.svg" alt="" width="28" height="28"><span><b>© 2026 Duc Nguyen.</b> All rights reserved. · HanyuPro <span id="ver2">v1.7.0</span></span></div><p>HanyuPro 汉语 · Nội dung biên soạn để tự học theo giáo trình Boya; không chép nguyên văn sách. Không sao chép hoặc phát hành lại khi chưa có sự đồng ý của tác giả.</p><p><a class="flink" href="#thong-tin">ℹ Thông tin & sao lưu tiến độ</a> <a class="flink" href="#cai-app">· 📲 Cài app</a> <a class="flink" href="privacy.html" target="_blank" rel="noopener">· 🔒 Quyền riêng tư</a> <a class="flink" id="admLink" href="#quan-tri" hidden>· 🎨 Quản trị giao diện</a></p></footer>
 
@@ -614,11 +602,11 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const spk=(t,g)=>`<button class="spk" data-say="${esc(t)}"${g?` data-g="${g}"`:''} aria-label="Nghe">${SPK}</button>`;
-const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai'];
+const VIEWS=['phat-am','tong-quan','tien-do','thanh-tuu','nghe-go','do-vui','mini-game','moi-ngay','tu-vung','on-tap','hoi-thoai','luyen-tap','cau-hay-dung','ngu-phap','bai-khoa','tra-cuu','thong-tin','tap-viet','nhai-theo','xep-cap','xep-hang','su-kien','noi-ai','ho-so','quan-tri','cai-app','nhap-vai','cai-dat'];
 // Quy ước phiên bản (giống Lingo Engo): MAJOR.MINOR.PATCH + bản dựng YYMMDD.N (N = lần phát hành thứ N trong ngày).
 // MAJOR: đổi tên app hoặc sắp xếp lại lớn · MINOR: thêm tính năng · PATCH: sửa lỗi, chỉnh chữ, logo, giao diện nhỏ.
-const WEBVER='2.0.0-beta.11',BUILD='beta.11';
-const CHANGES=[['2.0.0-beta.11','10/12/2026','beta.11',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 11 bậc, thêm 翰林 Hàn lâm, 大学士 Đại học sĩ và bậc tối thượng 太傅 Thái phó.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (mỗi ngày 40 lượt miễn phí, cần đăng nhập).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.','🛡 Website bảo vệ lượt AI miễn phí bằng Google App Check (reCAPTCHA), chỉ nhận yêu cầu từ chính HanyuPro.','💾 Nạp tiến độ bằng mã hoặc file: mục Lưu & khôi phục giữ nguyên trên màn hình và báo rõ đã gộp bao nhiêu mục.','📅 Lịch học mới ở Tổng quan và Thành tựu: xem theo Tuần hoặc Tháng, có ngày lễ, ngày hoàn hảo ⭐ và lượt đóng băng 🧊. Bấm vào một ngày để xem hôm đó thuộc thêm bao nhiêu từ, đúng bao nhiêu câu, học mấy phút và xong nhiệm vụ nào. Mục tiêu tuần nằm ngay trong lịch tuần.','🖼 Khung ảnh đại diện làm mới hoàn toàn: 23 khung chia 5 độ hiếm (Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại). Khung càng hiếm càng nhiều hiệu ứng: vòng xoay, hào quang, lấp lánh, hạt sáng bay vòng, vương miện.','⭐ Khung mở theo cấp độ: Trúc xanh (cấp 5), Phượng lửa (cấp 10), Lôi điện (cấp 15), Thiên hà (cấp 20), Nhật nguyệt (cấp 30).','🎟 Khung sự kiện giới hạn: Băng tuyết (mùa đông), Pháo xuân (Tết), Trái tim (Lễ tình nhân), Thuyền rồng (Đoan ngọ), Trăng rằm (Trung thu), nhận khi hoàn thành sự kiện.','👑 Cấp bậc kiểu VIP: mỗi bậc một chất liệu (giấy, đồng, bạc, vàng, ngọc bích, lam ngọc, tử ngọc, hồng ngọc, kim cương, hoàng kim, thần thoại). Bậc cao có ánh kim, phát sáng, vương miện; lên bậc có màn chúc mừng và tặng khung mới.','🌟 Mỗi bậc chia 3 sao ★ để lên dần (cứ vài huy hiệu lại lên một sao), thêm bậc tối thượng 太傅 Thái phó.','🖼 Icon mới cho HanyuPro 2.0: chữ 汉 to và rõ hơn trên nền đỏ, nhìn đẹp cả khi icon nhỏ trên màn hình chính.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
+const WEBVER='2.0.0-beta.12',BUILD='beta.12';
+const CHANGES=[['2.0.0-beta.12','10/12/2026','beta.12',['✨ HanyuPro 2.0: đổi mới toàn diện và sắp xếp lại app.','👤 Bấm ảnh đại diện góc trên để mở menu: Hồ sơ, Tiến độ, Thành tựu, Cài app, Thông tin (và tài khoản trên website) gom một chỗ; thanh menu chính gọn còn 4 mục.','🔤 Bảng phát âm cho người mới (Học › Phát âm): 4 thanh điệu, 23 thanh mẫu, 36 vận mẫu, biến điệu, cặp âm dễ nhầm và trò đoán thanh điệu. Bấm âm nào cũng nghe được.','🀄 Từ vựng: mỗi chữ Hán một ô vuông 田字格 riêng; bấm vào ô để xem và tập viết từng nét.','✍️ Chữ ở Tập viết và khung thứ tự nét to hơn, dễ viết bằng ngón tay.','🎨 Hồ sơ: thêm ảnh đại diện, màu, khung ảnh (có khung mở theo cấp bậc) và màu nền thẻ hồ sơ.','🏯 Cấp bậc khoa cử nay có 11 bậc, thêm 翰林 Hàn lâm, 大学士 Đại học sĩ và bậc tối thượng 太傅 Thái phó.','🏅 Thêm 20 huy hiệu mới: phát âm, thanh điệu, nhập vai, hồ sơ, chuyên cần dài hạn.','🏮 Thêm giao diện dịp lễ: Rằm tháng Giêng, Thanh minh, Tết Đoan ngọ, Thất tịch, Vu Lan, Khai giảng, Halloween, Đông chí.','💾 Nạp mã/file tiến độ nay gộp với tiến độ đang có (giữ mục mới hơn) thay vì ghi đè.','⭐ Giao diện Quốc khánh 2/9 và 30/4: ghi đầy đủ “Việt Nam”, tiêu đề chữ lớn, quốc kỳ vẽ đúng quy cách (2:3, sao vàng năm cánh giữa cờ).','🔒 Thêm trang Chính sách quyền riêng tư (link ở chân trang).','🤖 Luyện nói với AI có trên website: nhập vai 24 tình huống theo cấp, AI sửa câu, gợi ý câu đáp, chấm điểm cuối buổi (mỗi ngày 40 lượt miễn phí, cần đăng nhập).','🎨 Quản trị giao diện: bấm “Thôi xem trước” sẽ quay lại trang quản trị và tự cuộn tới giao diện vừa xem.','🛡 Website bảo vệ lượt AI miễn phí bằng Google App Check (reCAPTCHA), chỉ nhận yêu cầu từ chính HanyuPro.','💾 Nạp tiến độ bằng mã hoặc file: mục Lưu & khôi phục giữ nguyên trên màn hình và báo rõ đã gộp bao nhiêu mục.','📅 Lịch học mới ở Tổng quan và Thành tựu: xem theo Tuần hoặc Tháng, có ngày lễ, ngày hoàn hảo ⭐ và lượt đóng băng 🧊. Bấm vào một ngày để xem hôm đó thuộc thêm bao nhiêu từ, đúng bao nhiêu câu, học mấy phút và xong nhiệm vụ nào. Mục tiêu tuần nằm ngay trong lịch tuần.','🖼 Khung ảnh đại diện làm mới hoàn toàn: 23 khung chia 5 độ hiếm (Thường, Hiếm, Sử thi, Huyền thoại, Thần thoại). Khung càng hiếm càng nhiều hiệu ứng: vòng xoay, hào quang, lấp lánh, hạt sáng bay vòng, vương miện.','⭐ Khung mở theo cấp độ: Trúc xanh (cấp 5), Phượng lửa (cấp 10), Lôi điện (cấp 15), Thiên hà (cấp 20), Nhật nguyệt (cấp 30).','🎟 Khung sự kiện giới hạn: Băng tuyết (mùa đông), Pháo xuân (Tết), Trái tim (Lễ tình nhân), Thuyền rồng (Đoan ngọ), Trăng rằm (Trung thu), nhận khi hoàn thành sự kiện.','👑 Cấp bậc kiểu VIP: mỗi bậc một chất liệu (giấy, đồng, bạc, vàng, ngọc bích, lam ngọc, tử ngọc, hồng ngọc, kim cương, hoàng kim, thần thoại). Bậc cao có ánh kim, phát sáng, vương miện; lên bậc có màn chúc mừng và tặng khung mới.','🌟 Mỗi bậc chia 3 sao ★ để lên dần (cứ vài huy hiệu lại lên một sao), thêm bậc tối thượng 太傅 Thái phó.','🖼 Icon mới cho HanyuPro 2.0: chữ 汉 to và rõ hơn trên nền đỏ, nhìn đẹp cả khi icon nhỏ trên màn hình chính.','⚙️ Trang Cài đặt mới (bấm ảnh đại diện › Cài đặt): bấm vào giọng nào là nghe thử giọng đó, chỉnh tốc độ 0,5×–2× bằng nút nhanh hoặc thanh kéo; nghĩa, pinyin, giao diện cũng gom về đây.']],['1.17.0','10/12/2026','261210.43',['☁️ Website HanyuPro: người học đăng nhập bằng Google hoặc email bất kỳ để tiến độ tự lưu vào tài khoản riêng, mở trên máy nào cũng học tiếp được.','Lần đầu đăng nhập, tiến độ đang có trên máy được gộp vào tài khoản, không mất gì. Đăng xuất sẽ xoá tiến độ khỏi máy đó (vẫn còn trong tài khoản).']],['1.16.0','10/12/2026','261210.40',['🎭 Nhập vai hội thoại (Luyện tập): chọn bài và vai, app đọc lời người kia, đến lượt bạn thì nói và được chấm độ khớp.','📤 Khoe tiến độ (Hồ sơ): tạo ảnh thẻ thành tích để lưu hoặc gửi bạn bè.','💾 Sao lưu tiến độ ra file và nạp lại từ file (Thông tin › Lưu & khôi phục).']],
 ['1.15.4','10/12/2026','261210.39',['📱 Ghi rõ: trong app Claude trên iPhone/iPad, tắt hẳn app sẽ xoá tiến độ lưu trên máy → nên học bằng Safari (Thêm vào MH chính).','🔎 Mục kiểm tra lưu cho biết thêm tiến độ tìm thấy lúc mở trang và lần lưu cuối.']],
 ['1.15.3','10/12/2026','261210.38',['💾 Tiến độ trên máy được cất thêm một bản thứ hai (IndexedDB) và tự nạp lại nếu bản chính bị trình duyệt xoá.','🔎 Thông tin › Lưu & khôi phục: thêm mục kiểm tra lưu trên máy này (số lần mở, lần mở trước).']],
 ['1.15.2','10/12/2026','261210.37',['💾 Nhắc lưu mã tiến độ hiện ngay từ thay đổi đầu tiên; khuyên mở bằng Safari/Chrome khi không lưu được lên tài khoản.']],
@@ -746,18 +734,20 @@ const LNAME=()=>SET.lang==='en'?'Trung – Anh':'Trung – Việt';
 // ---------- phát âm ----------
 const SP=window.speechSynthesis||null;let VO=[],gen=0,playing=0,unlocked=false,heard=false;const UT=[];
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-const MALE=/kangkang|yunxi|yunyang|yunjian|yunfeng|yunhao|yunze|yunye|zhiwei|li-?mu|\bmale|男/i,FEM=/huihui|xiaoxiao|xiaoyi|xiaochen|xiaohan|xiaomo|xiaoqiu|xiaorui|xiaoshuang|xiaoxuan|xiaoyan|xiaoyou|yaoyao|hanhan|tingting|meijia|sin-?ji|female|女|lili|yu-?shu/i;
+const MALE=/kangkang|yunxi|yunyang|yunjian|yunfeng|yunhao|yunze|yunye|yunjhe|zhiwei|li-?mu|\bmale|男/i,FEM=/huihui|xiaoxiao|xiaoyi|xiaochen|xiaohan|xiaomo|xiaoqiu|xiaorui|xiaoshuang|xiaoxuan|xiaoyan|xiaoyou|yaoyao|hanhan|tingting|meijia|sin-?ji|female|女|lili|yu-?shu|hsiao|xiaobei|xiaoni/i;
 function loadVoices(){if(!SP)return;try{VO=SP.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang))}catch(e){VO=[]}voiceStatus();
-  const s=document.getElementById('sVname');if(s){const L=VO.slice().sort((a,b)=>vScore(b)-vScore(a));s.innerHTML='<option value="">Tự chọn giọng tự nhiên nhất</option>'+L.map(v=>`<option value="${esc(v.name)}"${v.name===SET.vname?' selected':''}>${natural(v)?'★ ':''}${esc(v.name)}${MALE.test(v.name)?' · nam':''}</option>`).join('')}}
+  const L=document.getElementById('stVl');if(L)L.innerHTML=stVoices()}
 // iOS chỉ cho đọc sau lần chạm đầu tiên: mở khoá bằng một câu im lặng ngay trong lần chạm đó
-function unlock(ev){if(unlocked||!SP)return;if(ev&&ev.target&&ev.target.closest&&ev.target.closest('[data-say],[data-play],#sTest,[data-saynote]'))return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';UT.push(u);SP.speak(u)}catch(e){}}
+function unlock(ev){if(unlocked||!SP)return;if(ev&&ev.target&&ev.target.closest&&ev.target.closest('[data-say],[data-play],#sTest,[data-saynote],[data-st]'))return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';UT.push(u);SP.speak(u)}catch(e){}}
 ['touchend','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 // Ưu tiên giọng chất lượng cao (Natural / Neural / Online / Premium / Enhanced), tránh giọng "vui" kém tự nhiên của Apple
 const GOOD=/natural|neural|online|premium|enhanced|增强|高品质|优化/i,ODD=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|compact|espeak/i,KNOWN=/xiaoxiao|xiaoyi|yunxi|yunjian|yunyang|tingting|lilian|li-?mu|yu-?shu|meijia|google/i;
-const vScore=v=>(GOOD.test(v.name)?10:0)+(/google/i.test(v.name)?6:0)+(v.localService===false?3:0)+(KNOWN.test(v.name)?2:0)+(/zh[-_]CN/i.test(v.lang)?2:0)-(ODD.test(v.name)?12:0);
+// (2.0) giọng phương ngữ (Đông Bắc, Thiểm Tây…) không hợp để học tiếng phổ thông: xếp sau
+const vDia=v=>/zh[-_]CN[-_][a-z]/i.test(v.lang||'')||/northeastern|shaanxi|zhongyuan|liaoning|sichuan|方言/i.test(v.name);
+const vScore=v=>(GOOD.test(v.name)?10:0)+(/google/i.test(v.name)?6:0)+(v.localService===false?3:0)+(KNOWN.test(v.name)?2:0)+(/zh[-_]CN/i.test(v.lang)?2:0)-(ODD.test(v.name)?12:0)-(vDia(v)?9:0);
 const natural=v=>vScore(v)>=8;
-function pick(g,alt){const cn=VO.filter(v=>/zh[-_]CN|cmn/i.test(v.lang)),pool=(cn.length?cn:VO).slice().sort((a,b)=>vScore(b)-vScore(a));
-  if(SET.vname&&alt==null){const f=pool.find(v=>v.name===SET.vname);if(f)return{v:f,fake:false}}
+function pick(g,alt){const cn=VO.filter(v=>/zh[-_]CN|cmn/i.test(v.lang)),tw=VO.filter(v=>/zh[-_](TW|SG)/i.test(v.lang)),pool=(cn.length?cn:tw.length?tw:VO).slice().sort((a,b)=>vScore(b)-vScore(a));
+  if(SET.vname&&alt==null){const f=VO.find(v=>v.name===SET.vname);if(f)return{v:f,fake:false}}
   const m=pool.filter(v=>g==='M'?MALE.test(v.name):(FEM.test(v.name)||!MALE.test(v.name)));
   return m.length?{v:m[(alt||0)%m.length],fake:false}:{v:pool[0]||null,fake:g==='M'&&pool.length>0}}
 const rate=()=>Math.min(2,Math.max(.5,Math.pow(1.07,+SET.speed)));
@@ -778,9 +768,10 @@ function say(text,g,alt){return new Promise(res=>{if(!SP||!text){res();return}
   if(Date.now()-lastCancel<150)setTimeout(go,150-(Date.now()-lastCancel));else go()})}   // iOS bỏ qua câu đọc ngay sau lệnh huỷ
 if(SP){loadVoices();try{SP.addEventListener('voiceschanged',loadVoices)}catch(e){SP.onvoiceschanged=loadVoices}setTimeout(loadVoices,800);setTimeout(loadVoices,2500)}
 function stopAll(){gen++;if(SP&&(SP.speaking||SP.pending)){SP.cancel();lastCancel=Date.now()}playing=0;document.querySelectorAll('.line.cur').forEach(e=>e.classList.remove('cur'));const b=$('#playB');if(b)b.textContent='▶ Nghe cả bài'}
-function voiceStatus(){const el=$('#voiceInfo');if(!el)return;
-  if(!SP){el.innerHTML='<b>Trình duyệt này không có giọng đọc.</b> Hãy mở trang bằng Safari (iPhone/iPad) hoặc Chrome/Edge (máy tính).';return}
-  el.textContent=(VO.length?`Máy có ${VO.length} giọng tiếng Trung (${VO.filter(v=>MALE.test(v.name)).length} giọng nam, ${VO.filter(natural).length} giọng tự nhiên ★). Đang dùng: ${(pick(SET.voice).v||{}).name||'mặc định'}.`:IOS?'iPhone/iPad có thể không liệt kê giọng nhưng vẫn đọc được — bấm Nghe thử.':'Chưa thấy giọng tiếng Trung trên máy này.')+(heard?' Đã phát được tiếng.':'')}
+function voiceStatus(){const el=document.getElementById('voiceInfo');if(!el)return;
+  if(!SP){el.innerHTML='<b>Trình duyệt này không có giọng đọc.</b> Hãy mở trang bằng Safari (iPhone, iPad), Chrome (Android) hoặc Chrome, Edge (máy tính).';return}
+  const L=VO.filter(v=>!isHK(v)),p=pick(SET.voice).v;
+  el.innerHTML=(p?`Đang dùng <b>${esc(vNm(p))}</b> · tốc độ <b>${fx(rate())}</b>`:`Tốc độ <b>${fx(rate())}</b> · ${IOS?'iPhone, iPad có thể không liệt kê giọng nhưng vẫn đọc được: bấm ▶ để nghe thử.':'chưa thấy giọng tiếng Trung trên máy này.'}`)+(L.length?` · máy có ${L.length} giọng tiếng Trung phổ thông${L.some(natural)?` (${L.filter(natural).length} giọng tự nhiên ★)`:''}`:'')+(heard?' · <span class="ok">✓ Đã phát được tiếng</span>':'')}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function playDlg(no){stopAll();const my=++gen;playing=no;const b=$('#playB');if(b)b.textContent='Đang đọc…';const d=DL[no];
   for(let i=0;i<d.l.length;i++){if(my!==gen)return;const ln=d.l[i];
@@ -814,14 +805,14 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!busy()){e.preventDefaul
 const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'tong-quan'};
 const GROUPS={hoc:['📖 Học',[['phat-am','🔤 Phát âm'],['tu-vung','Từ vựng'],['hoi-thoai','Hội thoại'],['ngu-phap','Ngữ pháp'],['cau-hay-dung','Câu hay dùng'],['bai-khoa','Bài khóa']]],
   luyen:['✏️ Luyện tập',[['noi-ai','🤖 Luyện nói với AI'],['luyen-tap','Bài tập theo bài'],['nghe-go','Nghe & gõ'],['tap-viet','✍ Tập viết'],['nhai-theo','🗣 Nghe & lặp lại'],['nhap-vai','🎭 Nhập vai']]],
-  tt:['👤 Hồ sơ',[['ho-so','👤 Hồ sơ'],['tien-do','📊 Tiến độ'],['thanh-tuu','🏆 Thành tựu']]],
+  tt:['👤 Hồ sơ',[['ho-so','👤 Hồ sơ'],['tien-do','📊 Tiến độ'],['thanh-tuu','🏆 Thành tựu'],['cai-dat','⚙️ Cài đặt']]],
   on:['🔁 Ôn tập',[['moi-ngay','⏱ Học mỗi ngày'],['on-tap','Thẻ từ'],['do-vui','❓ Đố vui'],['mini-game','🎮 Mini game']]]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g][1].some(x=>x[0]===v))||v;
 function render(){const v=view(),g=groupOf(v);if(GROUPS[g])SET['lg_'+g]=v;
   document.querySelectorAll('#tabs a,#bnav a').forEach(a=>{const ag=a.dataset.g;a.classList.toggle('on',ag===g||(ag==='home'&&v==='tong-quan'));if(GROUPS[ag])a.setAttribute('href','#'+(SET['lg_'+ag]||GROUPS[ag][1][0][0]))});
-  const sn=$('#subtabs');if(GROUPS[g]){sn.hidden=false;sn.innerHTML='<div>'+GROUPS[g][1].map(([h,l])=>`<a href="#${h}" class="${h===v?'on':''}">${l}</a>`).join('')+'</div>'}else sn.hidden=true;
-  document.body.classList.toggle('nopy',SET.py==='0');
-  ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'nhap-vai':vRole,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'phat-am':vPron,'quan-tri':vAdmin,'cai-app':vInstall})[v]();paintAv();auMount();saveLocal()}
+  const sn=$('#subtabs');if(GROUPS[g]){sn.hidden=false;sn.innerHTML='<div>'+GROUPS[g][1].map(([h,l])=>`<a href="#${h}" class="${h===v?'on':''}">${l}</a>`).join('')+'</div>';const sd=sn.firstElementChild,sa=sd&&sd.querySelector('a.on');if(sa&&sd.scrollWidth>sd.clientWidth){const r=sa.getBoundingClientRect(),q=sd.getBoundingClientRect();sd.scrollLeft+=r.left-q.left-(q.width-r.width)/2}}else sn.hidden=true;
+  document.body.classList.toggle('nopy',SET.py==='0');{const ha=document.getElementById('hadm');if(ha)ha.classList.toggle('on',v==='quan-tri')}
+  ({'tong-quan':vHome,'tien-do':vProg,'thanh-tuu':vAch,'nghe-go':vDict,'do-vui':vQuiz,'mini-game':vGame,'moi-ngay':vDaily,'tu-vung':vVocab,'on-tap':vReview,'hoi-thoai':vDlg,'luyen-tap':vPrac,'cau-hay-dung':vPh,'ngu-phap':vGram,'bai-khoa':vBook,'tra-cuu':vSearch,'thong-tin':vInfo,'tap-viet':vWrite,'nhai-theo':vShadow,'nhap-vai':vRole,'xep-cap':vPlace,'xep-hang':vBoard,'su-kien':vEvent,'noi-ai':vAI,'ho-so':vProfile,'phat-am':vPron,'quan-tri':vAdmin,'cai-app':vInstall,'cai-dat':vSettings})[v]();paintAv();auMount();saveLocal()}
 const cnt=(ids,v,f)=>ids.reduce((a,i)=>a+(rt(i,f)===v?1:0),0);
 const pct=(a,b)=>b?Math.round(a*100/b):0;
 const tzs=(z,i,cv)=>{const a=[...z],n=a.filter(ch=>HAN.test(ch)).length;if(!n||n>6)return`<div class="tz${cv}">${tzb(z)}</div>`;
@@ -1336,7 +1327,7 @@ function vInfo(){app.innerHTML=`<h1 class="h2">Thông tin</h1>
  <p class="small" style="margin:-4px 0 12px"><a href="#cai-app">📲 Cài HanyuPro lên điện thoại hoặc máy tính ›</a></p><details class="ib" open><summary>Có gì mới</summary><div>${CHANGES.map(([v,d,b,L],k)=>`<p class="small" style="margin:${k?10:0}px 0 2px"><b>${v}</b> · ${d}${b?' · bản dựng '+b:''}</p><ul class="small" style="margin:0;padding-left:20px">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div></details>
  <details class="ib"><summary>Lưu & khôi phục tiến độ</summary><div>${lsDiag()}Tiến độ (đánh dấu từ Trung – Việt và Trung – Anh, ngữ pháp, câu hay dùng, hội thoại, bài luyện tập, câu ★, bài khóa đã gõ, hồ sơ và huy hiệu) được lưu ngay trên trình duyệt của máy bạn đang dùng. <b>Đăng nhập</b> (nút trên thanh đầu, bằng Google hoặc email) để tiến độ tự lưu vào tài khoản và học tiếp trên mọi máy. Không đăng nhập thì mỗi máy có tiến độ riêng: muốn chuyển sang máy khác, hãy dùng mã tiến độ bên dưới. Trên điện thoại, nên thêm HanyuPro vào màn hình chính (xem 📲 Cài app) và mở từ icon đó. Trạng thái hiện tại: <b id="syncInfo">${esc($('#sync').textContent)}</b>.<p>Mỗi khi app lên phiên bản mới, app tự cất một bản sao lưu tiến độ cũ (trên máy và trên tài khoản) trước khi đổi bất cứ gì, rồi gộp sang bản mới — không xoá mục nào. Nếu thấy thiếu, bấm nút dưới để bổ sung lại từ các bản sao lưu (chỉ điền vào chỗ đang trống, không đè lên những gì bạn học sau đó).<div class="tool" style="margin-top:8px"><button class="btn" data-restore="1">Khôi phục từ bản sao lưu</button><span class="small" id="rsMsg"></span></div></p><p><b>Chuyển sang máy khác bằng mã:</b> Sao chép đoạn mã tiến độ để cất giữ, hoặc dán mã đã sao chép vào ô dưới rồi bấm "Nạp".<div class="tool" style="margin-top:8px"><button class="btn" data-copy="1">Sao chép tiến độ</button><span class="small" id="cpMsg"></span></div>
    <textarea id="imp" style="min-height:90px;font-size:14px" placeholder="Dán mã tiến độ ở đây"></textarea><div class="tool" style="margin-top:8px"><button class="btn" data-imp="1">Nạp tiến độ</button><span class="small" id="impMsg"></span></div></p><p><b>Sao lưu bằng file:</b> lưu toàn bộ tiến độ thành một file nhỏ, khi cần thì chọn lại file đó để nạp.<div class="tool" style="margin-top:8px"><button class="btn" data-bkfile="1">⬇ Lưu file sao lưu</button><label class="btn" style="cursor:pointer">📂 Nạp từ file<input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden></label><span class="small" id="bkMsg"></span></div></p></div></details>
- <details class="ib"><summary>Giọng đọc</summary><div>Trang dùng giọng đọc tiếng Trung có sẵn trên máy, không cần mạng. <span id="vi2"></span><br><b>iPhone / iPad:</b> tắt chế độ Im lặng (nút Tác vụ hoặc công tắc bên hông) và tăng âm lượng — khi máy ở chế độ Im lặng, trang web không phát được giọng đọc. Nếu trong ứng dụng Claude vẫn không nghe, mở trang bằng Safari.<br>iPhone / iPad / Mac: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Trung (Trung Quốc đại lục) → tải giọng nữ (Tingting) và giọng nam (Li-mu). Windows: Settings › Time & language › Speech › Add voices › 中文(中华人民共和国). Thiếu giọng nam thì vai nam được đọc bằng giọng nữ hạ trầm.</div></details>
+ <details class="ib"><summary>Giọng đọc</summary><div><a href="#cai-dat"><b>⚙️ Chọn giọng và tốc độ đọc trong Cài đặt ›</b></a><br>Trang dùng giọng đọc tiếng Trung có sẵn trên máy, không cần mạng. <span id="vi2"></span><br><b>iPhone / iPad:</b> tắt chế độ Im lặng (nút Tác vụ hoặc công tắc bên hông) và tăng âm lượng — khi máy ở chế độ Im lặng, trang web không phát được giọng đọc. Nếu trong ứng dụng Claude vẫn không nghe, mở trang bằng Safari.<br>iPhone / iPad / Mac: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Trung (Trung Quốc đại lục) → tải giọng nữ (Tingting) và giọng nam (Li-mu). Windows: Settings › Time & language › Speech › Add voices › 中文(中华人民共和国). Thiếu giọng nam thì vai nam được đọc bằng giọng nữ hạ trầm.</div></details>
  <details class="ib"><summary>Cách chấm điểm</summary><div>Gõ chữ Hán: phải đúng từng chữ (bỏ qua khoảng trắng). Gõ nghĩa: đúng trọn một nghĩa, có hoặc không dấu, hòa/hoà đều được, được bỏ "con, cái, quả…" (Trung – Anh: bỏ "to, a, the").</div></details>
  <details class="ib"><summary>Nguồn dữ liệu nét chữ</summary><p class="small">Hoạt hình thứ tự nét và chấm bài tập viết dùng thư viện Hanzi Writer (giấy phép MIT) và dữ liệu nét chữ của dự án Make Me a Hanzi (Arphic Public License).</p></details>
 <details class="ib"><summary>Về tên và logo</summary><div>HanyuPro (汉语 Hànyǔ — tiếng Hán): công cụ tự học tiếng Trung bài bản theo giáo trình Boya và HSK. Logo: chữ 汉 trong ô vở 田字格 trên nền đỏ son, kèm nhãn PRO màu vàng. Nội dung biên soạn để tự học theo giáo trình Boya; không chép nguyên văn sách.</div></details>`;
@@ -1344,7 +1335,7 @@ function vInfo(){app.innerHTML=`<h1 class="h2">Thông tin</h1>
 // ---------- sự kiện ----------
 document.addEventListener('click',e=>{const cv=e.target.closest('.wc .cov');if(cv){cv.closest('.wc').classList.add('open');return}
   const t=e.target.closest('button,[data-flip],[data-dflip],[data-tog]');if(!t)return;const ds=t.dataset;
-  if(ds.say!=null){unlocked=true;stopAll();speak(ds.say,ds.g?ds.g[0]:null,ds.g?(+ds.g[1]||1)-1:undefined);if(!heard&&!warned){warned=true;setTimeout(()=>{if(!heard)toast('Chưa nghe thấy tiếng? Mở “Giọng & tốc độ” › Nghe thử để kiểm tra (iPhone: tắt chế độ Im lặng).')},2500)}return}
+  if(ds.say!=null){unlocked=true;stopAll();speak(ds.say,ds.g?ds.g[0]:null,ds.g?(+ds.g[1]||1)-1:undefined);if(!heard&&!warned){warned=true;setTimeout(()=>{if(!heard)toast('Chưa nghe thấy tiếng? Chạm vào đây để mở ⚙️ Cài đặt › Giọng đọc và nghe thử (iPhone: tắt chế độ Im lặng).')},2500)}return}
   if(ds.lv!=null){SET.tp=TOP.findIndex(x=>x.li==ds.lv);SET.lesson='';go('tu-vung');return}
   if(ds.tp!=null){SET.tp=+ds.tp;SET.lesson='';render();scrollTo(0,0);return}
   if(ds.mode){if(ds.mode==='learn')SET.cov=[];else{const s=new Set(COV());s.has(ds.mode)?s.delete(ds.mode):s.add(ds.mode);SET.cov=['han','py','nghia'].filter(x=>s.has(x))}render();return}
@@ -1416,7 +1407,7 @@ document.addEventListener('click',e=>{const cv=e.target.closest('.wc .cov');if(c
     const before=keysOf(ST).length,res=merge(src),n=fillFrom(x);ST.ts=Date.now();checkAch(true);touch();if(dbRef&&srvSeen)push();render();const m=$('#impMsg');if(m){const dd=m.closest('details');if(dd)dd.open=true;setTimeout(()=>m.scrollIntoView({block:'center',behavior:'smooth'}),60)}if(m)m.textContent=res.changed||n?`✓ Đã gộp tiến độ: nay có ${keysOf(ST).length.toLocaleString('vi-VN')} mục (trước ${before.toLocaleString('vi-VN')}). Mục nào mới hơn thì giữ mục đó.`:'Tiến độ trong mã đã có sẵn ở đây, không có gì mới.'}catch(err){const m=$('#impMsg');if(m)m.textContent='Mã không hợp lệ.'}return}
 });
 let warned=false;
-function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)';t.addEventListener('click',()=>{t.remove();const p=$('#setp');p.hidden=false;showHelp(true);scrollTo(0,0)});document.body.appendChild(t)}t.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>t.remove(),9000)}
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)';t.style.cursor='pointer';t.addEventListener('click',()=>{t.remove();showHelp()});document.body.appendChild(t)}t.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>t.remove(),9000)}
 function focusEl(id){const el=document.getElementById(id);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash','open')}}
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
   if(ds.cz!=null||ds.cm!=null){const i=+(ds.cz??ds.cm),v=t.value,r=t.nextElementSibling;if(!v.trim()){r.textContent='';r.className='res';return}
@@ -1438,12 +1429,80 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
   if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.flip){e.preventDefault();e.target.click()}});
 // ---------- cài đặt ----------
 const hdr=document.querySelector('.top'),hro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px'));hro.observe(hdr);
-$('#sSpeed').innerHTML=Array.from({length:21},(_,k)=>k-10).map(s=>`<option value="${s}">🔊 Tốc độ ${s===0?'0 (chuẩn)':s<0?'−'+(-s):'+'+s}</option>`).join('');
-$('#gear').addEventListener('click',()=>{const p=$('#setp');p.hidden=!p.hidden;$('#gear').setAttribute('aria-expanded',String(!p.hidden));$('#sVoice').value=SET.voice;$('#sSpeed').value=SET.speed;$('#sLang').value=SET.lang;$('#sPy').value=SET.py;loadVoices();if(IOS||!SP)showHelp(false)});
-const HELP_IOS='<b>Không nghe thấy trên iPhone/iPad?</b><br>1. Tắt chế độ Im lặng: bấm nút Tác vụ / gạt công tắc bên hông máy cho tới khi thấy biểu tượng chuông, rồi tăng âm lượng. iPhone ở chế độ Im lặng sẽ tắt tiếng đọc của trang web.<br>2. Tải giọng: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Trung (Trung Quốc đại lục) → Tingting (nữ), Li-mu (nam).<br>3. Nếu mở trong ứng dụng Claude mà vẫn im, hãy mở trang bằng Safari: bấm Share › Copy link rồi dán vào Safari (đăng nhập claude.ai để giữ tiến độ).';
-function showHelp(force){const h=$('#voiceHelp');if(!h)return;if(force||IOS){h.innerHTML=SP?HELP_IOS:'<b>Trình duyệt này không hỗ trợ giọng đọc.</b> Mở trang bằng Safari (iPhone/iPad) hoặc Chrome / Edge (máy tính).';h.style.display='block'}}
-$('#sTest').addEventListener('click',()=>{unlocked=true;stopAll();heard=false;voiceStatus();say('你好，欢迎你来学习汉语。');setTimeout(()=>{if(!heard)showHelp(true)},2500)});
-if(IOS||!SP)showHelp(false);
+// ---------- (2.0) trang Cài đặt: giọng đọc, tốc độ, nghĩa, pinyin, giao diện (thay bảng "Giọng & tốc độ" trên đầu trang) ----------
+var STI=0,STMORE=false,STHELP=0;
+const STS=[['你好！欢迎你来学习汉语。','Nǐ hǎo! Huānyíng nǐ lái xuéxí Hànyǔ.','Xin chào! Chào mừng bạn đến học tiếng Trung.'],
+  ['今天天气很好，我们一起去公园吧。','Jīntiān tiānqì hěn hǎo, wǒmen yìqǐ qù gōngyuán ba.','Hôm nay trời đẹp, chúng mình cùng đi công viên nhé.'],
+  ['我每天学习三十分钟汉语。','Wǒ měitiān xuéxí sānshí fēnzhōng Hànyǔ.','Mỗi ngày tôi học tiếng Trung 30 phút.']];
+const RTS=[[.5,'Rất chậm'],[.75,'Chậm'],[1,'Chuẩn'],[1.25,'Nhanh'],[1.5,'Rất nhanh']];
+function fx(r){return(Math.round(r*100)/100).toLocaleString('vi-VN')+'x'}
+// tốc độ lưu trong SET.speed như cũ (rate = 1,07^speed), nay nhận cả số lẻ để ra đúng 0,75× / 1,25×…
+function setRate(r){r=Math.min(2,Math.max(.5,+r||1));SET.speed=Math.abs(r-1)<.001?0:Math.log(r)/Math.log(1.07);saveLocal()}
+function isHK(v){return/HK|MO|yue/i.test(v.lang||'')}
+function vNm(v){let n=String(v.name||'').trim(),q='';const m=n.match(/[（(]\s*(Enhanced|Premium|增强|高品质|优化)\s*[）)]/i);if(m)q=/premium|高品质/i.test(m[1])?' · Cao cấp':' · Nâng cao';
+  n=n.replace(/^Microsoft\s+/i,'').replace(/\s*Online\s*\(Natural\)/i,'').replace(/\s+-\s+(Chinese|中文).*$/i,'');for(let k=0;k<3;k++)n=n.replace(/\s*[（(][^（()）]*[）)]/g,'');n=n.replace(/[（()）]/g,'').trim();return(n||String(v.name))+q}
+function vGen(v){return MALE.test(v.name)?'M':FEM.test(v.name)?'F':''}
+function vReg(v){const l=String(v.lang||'');return/TW/i.test(l)?'Giọng Đài Loan':/SG/i.test(l)?'Giọng Singapore':vDia(v)?'Phương ngữ':''}
+const PLI='<span class="vpl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>';
+function stVoices(){if(!SP)return'<p class="stempty"><b>Trình duyệt này không có giọng đọc.</b> Hãy mở HanyuPro bằng Safari (iPhone, iPad), Chrome (Android) hoặc Chrome, Edge (máy tính).</p>';
+  const all=VO.filter(v=>!isHK(v)).sort((a,b)=>vScore(b)-vScore(a)||String(a.name).localeCompare(String(b.name))),cur=SET.vname&&all.some(v=>v.name===SET.vname)?SET.vname:'';
+  const auto=g=>{const p=pick(g,0),on=!cur&&(SET.voice==='M'?'M':'F')===g,nm=p.v?vNm(p.v):'';
+    return`<button type="button" class="stv${on?' on':''}" data-st="1" data-stv="@${g}" aria-pressed="${on}"><span class="rd"></span><span class="vav">✨</span><span class="vt"><b>Tự động · giọng ${g==='F'?'nữ':'nam'}</b><small>${g==='M'&&p.fake?'<span class="vtag wn">Máy chưa có giọng nam: đọc bằng giọng nữ hạ trầm</span>':nm?`<span class="vtag">Chọn giọng hay nhất: ${esc(nm)}</span>`:'<span class="vtag">Giọng mặc định của máy</span>'}</small></span>${PLI}</button>`};
+  const row=v=>{const on=cur===v.name,g=vGen(v),reg=vReg(v);
+    const tg=(natural(v)?'<span class="vtag nat">★ Tự nhiên</span>':'')+(g?`<span class="vtag ${g==='F'?'f':'m'}">${g==='F'?'Nữ':'Nam'}</span>`:'')+(reg?`<span class="vtag">${reg}</span>`:'')+(v.localService===false?'<span class="vtag">Cần mạng</span>':'')+(ODD.test(v.name)?'<span class="vtag wn">Kém tự nhiên</span>':'');
+    return`<button type="button" class="stv${on?' on':''}" data-st="1" data-stv="${esc(v.name)}" aria-pressed="${on}"><span class="rd"></span><span class="vav">${g==='M'?'👨':g==='F'?'👩':'🗣️'}</span><span class="vt"><b>${esc(vNm(v))}</b>${tg?`<small>${tg}</small>`:''}</span>${PLI}</button>`};
+  const N=6,ci=all.findIndex(v=>v.name===cur),show=STMORE||all.length<=N+1?all:all.filter((v,i)=>i<N||i===ci);
+  return auto('F')+auto('M')+show.map(row).join('')+(show.length<all.length?`<button type="button" class="stmini stmore" data-stmore="1">Xem thêm ${all.length-show.length} giọng ▾</button>`:STMORE&&all.length>N+1?'<button type="button" class="stmini stmore" data-stmore="1">Thu gọn ▴</button>':'')+
+    (all.length?'':`<p class="stempty">${IOS?'iPhone, iPad đôi khi không liệt kê giọng nhưng vẫn đọc được: bấm nút ▶ ở trên để nghe thử.':'Máy này chưa có giọng tiếng Trung riêng nên đang dùng giọng mặc định. Xem mục “Thêm giọng đọc hay hơn cho máy” bên dưới.'}</p>`)}
+function stSay(txt){unlocked=true;stopAll();heard=false;voiceStatus();const b=document.getElementById('stPlay');if(b)b.classList.add('on');
+  Promise.resolve(speak(txt||STS[STI][0])).then(()=>{const x=document.getElementById('stPlay');if(x)x.classList.remove('on')});
+  setTimeout(()=>{if(!heard){const h=document.getElementById('voiceHelp');if(h)h.open=true}},3500)}
+function stSum(){const v=SET.vname&&VO.find(x=>x.name===SET.vname);
+  return`<ul class="stsum"><li><span>🔊 Giọng đọc</span><b>${v?esc(vNm(v)):'Tự động · giọng '+(SET.voice==='M'?'nam':'nữ')}</b></li><li><span>⏱ Tốc độ</span><b>${fx(rate())}</b></li><li><span>📖 Nghĩa</span><b>${SET.lang==='en'?'Trung – Anh':'Trung – Việt'}</b></li><li><span>🔤 Pinyin</span><b>${SET.py==='0'?'Ẩn':'Hiện'}</b></li><li><span>🎨 Giao diện</span><b>${SET.theme==='dark'?'Tối':SET.theme==='light'?'Sáng':'Theo máy'}</b></li></ul>`}
+function vSettings(){const r=rate(),S=STS[STI],help=STHELP;STHELP=0;
+  const seg=(k,cur,L)=>`<div class="stseg" role="group">${L.map(([v,t])=>`<button type="button" class="${String(cur)===String(v)?'on':''}" data-stset="${k}:${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('')}</div>`;
+  app.innerHTML=`<h1 class="h2">⚙️ Cài đặt</h1><p class="lead">Chọn giọng đọc, tốc độ và cách hiển thị khi học. Cài đặt lưu trên máy này.</p>
+  <div class="stg">
+   <section class="stc" id="stVoice"><h2>🔊 Giọng đọc & tốc độ</h2>
+    <div class="stplay"><button type="button" class="stpb" id="stPlay" data-st="1" data-sttest="1" aria-label="Nghe thử câu mẫu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+     <div class="stst"><div class="stsz zh" lang="zh-CN">${S[0]}</div><div class="stsp">${S[1]}</div><div class="stsv">${S[2]}</div>
+      <div class="stpx"><button type="button" class="stmini" data-st="1" data-stsmp="1">↻ Câu khác</button><button type="button" class="stmini" data-st="1" data-stdlg="1">👥 Nghe hội thoại nữ – nam</button></div></div></div>
+    <p class="stnow" id="voiceInfo"></p>
+    <h3 class="sth">Tốc độ đọc <small>Mới học nên để 0,75x, nghe quen rồi tăng dần lên 1x</small></h3>
+    <div class="strt" role="group" aria-label="Chọn nhanh tốc độ">${RTS.map(([x,t])=>`<button type="button" class="${Math.abs(r-x)<.026?'on':''}" data-st="1" data-strt="${x}" aria-pressed="${Math.abs(r-x)<.026}"><b>${fx(x)}</b><small>${t}</small></button>`).join('')}</div>
+    <div class="strng"><span aria-hidden="true">🐢</span><input type="range" id="stRate" min="0.5" max="2" step="0.05" value="${(Math.round(r*20)/20).toFixed(2)}" aria-label="Tốc độ đọc"><span aria-hidden="true">🐇</span><output id="stRateO" for="stRate">${fx(r)}</output></div>
+    <h3 class="sth">Giọng đọc từ và câu <small>Bấm vào một giọng để chọn và nghe thử. Hội thoại tự chia giọng nữ – nam theo vai.</small></h3>
+    <div class="stvl" id="stVl">${stVoices()}</div>
+    <details class="sthelp" id="voiceHelp"${help?' open':''}><summary>Không nghe thấy tiếng?</summary><ul>
+     <li><b>iPhone, iPad:</b> tắt chế độ Im lặng (gạt công tắc bên hông hoặc bấm nút Tác vụ cho tới khi thấy biểu tượng chuông) rồi tăng âm lượng. Máy đang Im lặng thì trang web không phát được tiếng.</li>
+     <li>Đang mở HanyuPro bên trong ứng dụng khác (Zalo, Facebook, Messenger…) mà vẫn im: mở bằng Safari (iPhone) hoặc Chrome (Android).</li>
+     <li><b>Máy tính:</b> kiểm tra loa, tai nghe và âm lượng; thử trình duyệt Chrome hoặc Edge.</li>
+     <li>Vẫn im: thêm giọng tiếng Trung cho máy theo hướng dẫn ở mục dưới.</li></ul></details>
+    <details class="sthelp"><summary>Thêm giọng đọc hay hơn cho máy</summary><ul>
+     <li><b>iPhone, iPad:</b> Cài đặt › Trợ năng › Đọc & Nói (bản iOS cũ: Nội dung được đọc) › Giọng nói › Tiếng Trung (Trung Quốc đại lục) → tải giọng có chữ Nâng cao hoặc Cao cấp, ví dụ Tingting, Lilian (nữ), Li-mu (nam). Tải xong, mở lại HanyuPro rồi chọn giọng ở trên.</li>
+     <li><b>Android:</b> Cài đặt › Hỗ trợ tiếp cận › Đầu ra chuyển văn bản thành giọng nói → chọn công cụ của Google › Cài đặt dữ liệu giọng nói › Tiếng Trung (Quan Thoại). Tên mục có thể hơi khác tuỳ hãng máy.</li>
+     <li><b>Máy tính Windows:</b> mở HanyuPro bằng Microsoft Edge là có sẵn giọng tự nhiên Xiaoxiao, Yunxi… (cần mạng). Hoặc thêm giọng: Cài đặt › Thời gian & ngôn ngữ › Giọng nói › Thêm giọng nói › Tiếng Trung (giản thể, Trung Quốc).</li>
+     <li><b>Mac:</b> Cài đặt hệ thống › Trợ năng › Nội dung được đọc › Giọng hệ thống › Quản lý giọng nói › Tiếng Trung.</li></ul></details>
+   </section>
+   <div class="stgrid">
+    <section class="stc"><h2>📖 Hiển thị khi học</h2><div class="strow"><span>Nghĩa của từ</span>${seg('lang',SET.lang==='en'?'en':'vi',[['vi','Trung – Việt'],['en','Trung – Anh']])}</div><div class="strow"><span>Pinyin</span>${seg('py',SET.py==='0'?'0':'1',[['1','Hiện'],['0','Ẩn']])}</div></section>
+    <section class="stc"><h2>🎨 Giao diện</h2><div class="strow"><span>Sáng hay tối</span>${seg('theme',SET.theme||'',[['','Theo máy'],['light','Sáng'],['dark','Tối']])}</div><p class="stnote">Giao diện theo mùa và dịp lễ do quản trị viên chọn, tự áp dụng cho mọi người.</p></section>
+    <section class="stc"><h2>🤖 Luyện nói với AI</h2><div class="strow"><span>Câu trả lời của AI</span>${seg('aispk',SET.aispk===0?0:1,[[1,'Tự đọc to'],[0,'Không tự đọc']])}</div></section>
+   </div>
+   <p class="small muted">Tên, ảnh đại diện và mục tiêu học nằm ở <a href="#ho-so">Hồ sơ</a>. Sao lưu tiến độ ở <a href="#thong-tin">Thông tin</a>.</p>
+  </div>`;
+  loadVoices();if(help){const h=document.getElementById('voiceHelp');if(h)setTimeout(()=>h.scrollIntoView({block:'center',behavior:'smooth'}),60)}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-stv],[data-strt],[data-stset],[data-sttest],[data-stdlg],[data-stsmp],[data-stmore]');if(!t)return;const ds=t.dataset;
+  if(ds.stv!=null){const n=ds.stv;if(n[0]==='@'){SET.voice=n.slice(1);SET.vname=''}else{SET.vname=n;const v=VO.find(x=>x.name===n),g=v&&vGen(v);if(g)SET.voice=g}render();stSay();return}
+  if(ds.strt!=null){setRate(+ds.strt);render();stSay();return}
+  if(ds.stset){const c=ds.stset.indexOf(':'),k=ds.stset.slice(0,c),v=ds.stset.slice(c+1);if(k==='lang')SET.lang=v;else if(k==='py')SET.py=v;else if(k==='theme'){SET.theme=v;applyTheme()}else if(k==='aispk')SET.aispk=+v;render();return}
+  if(ds.sttest!=null){stSay();return}
+  if(ds.stdlg!=null){stSay('A：你好！你叫什么名字？B：我叫大卫，很高兴认识你。');return}
+  if(ds.stsmp!=null){STI=(STI+1)%STS.length;render();stSay();return}
+  if(ds.stmore!=null){STMORE=!STMORE;const L=document.getElementById('stVl');if(L)L.innerHTML=stVoices()}});
+document.addEventListener('input',e=>{if(e.target.id==='stRate'){const o=document.getElementById('stRateO');if(o)o.textContent=fx(+e.target.value)}});
+document.addEventListener('change',e=>{if(e.target.id==='stRate'){setRate(+e.target.value);render();stSay()}});
+function showHelp(){STHELP=1;if(view()==='cai-dat')render();else go('cai-dat')}
 // ---------- (1.8) Từ của ngày, mục tiêu tuần ----------
 function wodIdx(){const td=today();let h=7;for(const c of td+LV())h=(h*31+c.charCodeAt(0))>>>0;const L=lvWords(LV()).filter(i=>D.w[i][5]);if(L.length)return L[h%L.length];const N=D.w.length;let i=h%N;for(let k=0;k<N&&!D.w[i][5];k++)i=(i+1)%N;return i}
 function wodCard(){const i=wodIdx(),w=D.w[i],vi=SET.lang==='vi',ok=rt(i)===3;
@@ -1760,8 +1819,8 @@ function pmHtml(){const s=stats(),n=ACHL.filter(a=>ST.ach[a[0]]).length,k=rankOf
   const it=(h,ic,t,sub)=>`<a href="#${h}" class="pmi${v===h?' on':''}" role="menuitem"><span class="pic">${ic}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
   const acct=typeof WEBACCT==='function'?WEBACCT():'';
   return`<div class="pmh">${avHtml(52)}<div><b>${NM()?esc(NM()):'Người học'}</b><small>${rkChip(n,'sm')}<span class="pmlv">Cấp ${lv.L} · 🔥 ${s.sk.cur} ngày</span></small></div></div>${acct}
-   <nav class="pml" role="menu">${it('ho-so','👤','Hồ sơ & tuỳ chỉnh','Tên, ảnh đại diện, khung, màu nền, mục tiêu')}${it('tien-do','📊','Tiến độ học','')}${it('thanh-tuu','🏆','Thành tựu & cấp bậc',`${n}/${ACHL.length} huy hiệu`)}${it('xep-hang','🏅','Bảng xếp hạng','')}
-   <hr>${it('cai-app','📲','Cài app lên máy','')}${it('thong-tin','ℹ️','Thông tin & sao lưu','')}${OWNER?it('quan-tri','🎨','Quản trị giao diện',''):''}</nav>`}
+   <nav class="pml" role="menu">${OWNER?it('quan-tri','🎨','Quản trị giao diện','Chỉ quản trị viên thấy mục này').replace('class="pmi','class="pmi pmadm')+'<hr>':''}${it('ho-so','👤','Hồ sơ & tuỳ chỉnh','Tên, ảnh đại diện, khung, màu nền, mục tiêu')}${it('cai-dat','⚙️','Cài đặt','Giọng đọc, tốc độ, pinyin, giao diện')}${it('tien-do','📊','Tiến độ học','')}${it('thanh-tuu','🏆','Thành tựu & cấp bậc',`${n}/${ACHL.length} huy hiệu`)}${it('xep-hang','🏅','Bảng xếp hạng','')}
+   <hr>${it('cai-app','📲','Cài app lên máy','')}${it('thong-tin','ℹ️','Thông tin & sao lưu','')}</nav>`}
 function pmOpen(){let m=$('#pmenu');if(!m){m=document.createElement('div');m.id='pmenu';m.className='pmenu';document.body.appendChild(m)}
   m.innerHTML=pmHtml();m.hidden=false;document.body.classList.add('pmopen');const h=$('#hav');if(h)h.setAttribute('aria-expanded','true');const r=h?h.getBoundingClientRect():{bottom:60,right:innerWidth-10};
   m.style.top=(r.bottom+8)+'px';m.style.right=Math.max(8,innerWidth-r.right-8)+'px'}
@@ -1803,13 +1862,7 @@ function vProfile(){const p=PF(),got=ACHL.filter(a=>ST.ach[a[0]]),sh=showList().
      <label>Ngày thi dự kiến<input type="date" id="pfExam" value="${esc(p.exam||'')}"></label><button class="btn pri">Lưu mục tiêu</button></form>
      <label class="plab">Mục tiêu mỗi tuần<select id="wgSel">${[3,4,5,6,7].map(n=>`<option value="${n}"${n===WG()?' selected':''}>${n} ngày có học</option>`).join('')}</select></label>
      <label class="plab">Học mỗi ngày<select id="pfDg"><option value="10">10 phút</option><option value="15">15 phút</option></select></label></section>
-   <section class="pbox"><h3>⚙️ Tuỳ chọn học</h3>
-     <label class="plab">Nghĩa hiển thị<select id="pfLang"><option value="vi">Trung – Việt</option><option value="en">Trung – Anh</option></select></label>
-     <label class="plab">Pinyin<select id="pfPy"><option value="1">Hiện pinyin</option><option value="0">Ẩn pinyin</option></select></label>
-     <label class="plab">Giọng máy đọc<select id="pfVoice"><option value="F">Giọng nữ</option><option value="M">Giọng nam</option></select></label>
-     <label class="plab">Giao diện<select id="pfTheme"><option value="">Theo máy</option><option value="light">Sáng</option><option value="dark">Tối</option></select></label>
-     <label class="plab">Câu trả lời của AI<select id="pfAispk"><option value="1">Tự đọc to</option><option value="0">Không tự đọc</option></select></label>
-     <p class="small muted">Tên, ảnh đại diện, châm ngôn, mục tiêu và huy hiệu trưng bày được đồng bộ theo tài khoản; tuỳ chọn học lưu trên từng máy.</p></section>
+   <section class="pbox"><h3>⚙️ Cài đặt</h3><p class="small muted" style="margin:-4px 0 10px">Giọng đọc, tốc độ, nghĩa, pinyin và giao diện nay gom ở trang Cài đặt.</p>${stSum()}<p style="margin:12px 0 0"><a class="btn pri" href="#cai-dat">⚙️ Mở Cài đặt</a></p></section>
   </div>
   <h2 class="ph2">🏅 Huy hiệu trưng bày</h2><p class="small muted">Chạm để chọn tối đa 3 huy hiệu đã mở, hiện trên hồ sơ và Tổng quan${p.lb?' và bảng xếp hạng':''}.</p>
   ${got.length?`<div class="bdg">${got.map(a=>`<button type="button" class="bd on pick ${sh.includes(a[0])&&Array.isArray(p.show)&&p.show.length?'sel':''}" data-show="${a[0]}" aria-pressed="${sh.includes(a[0])}"><div class="bi">${a[1]}</div><div><b>${esc(a[2])}</b><div class="small muted">${esc(a[3])}</div></div></button>`).join('')}</div>`:'<p class="empty">Chưa có huy hiệu nào. Học thêm để mở huy hiệu đầu tiên nhé!</p>'}
@@ -1920,7 +1973,7 @@ function seasonBanner(){const o=seasonNow(),T=SEASONS.find(x=>x[0]===o.k);let h=
     else if(cur&&!still)h+=`<div class="sban adm"><span>🗓 <b>Quản trị:</b> dịp ${esc(cur[1])} đã qua. Đổi về giao diện mặc định?</span><a class="btn" href="#quan-tri">Mở quản trị</a></div>`}
   return h}
 (async()=>{await null;try{const user=await NOCAP('user');OWNER=!!(user&&await user.isOwner());}catch(e){OWNER=false}
-  const f=$('#admLink');if(f)f.hidden=!OWNER;if(OWNER&&D&&(view()==='tong-quan'||view()==='quan-tri')&&!busy())render();
+  const f=$('#admLink');if(f)f.hidden=!OWNER;['hadm','tadm'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=!OWNER});if(OWNER&&D&&(view()==='tong-quan'||view()==='quan-tri')&&!busy())render();
   try{const db=await NOCAP('db');if(!db)return;db.doc('config/theme').onSnapshot(s=>{if(!s.exists&&s.metadata&&s.metadata.fromCache)return;const o=s.exists?s.data():{};
     const nv={k:SEASONS.some(x=>x[0]===o.k)?String(o.k||''):'',msg:String(o.msg||'').slice(0,140),at:+o.at||0};const old=SET.season||{};
     SET.season=nv;saveLocal();if(old.k!==nv.k||old.msg!==nv.msg){applySeason();if(D&&!busy()&&(view()==='tong-quan'||view()==='quan-tri'))render()}},()=>{})}catch(e){}})();
@@ -1930,7 +1983,7 @@ async function setSeason(k,msg){try{const db=await NOCAP('db');if(!db)throw new 
 const ADM={msg:''};
 function vAdmin(){if(!OWNER){app.innerHTML=`<h1 class="h2">Quản trị</h1><p class="empty">Trang này chỉ dành cho quản trị viên của app.</p>`;return}
   const o=SET.season||{k:'',msg:''},cur=SEASONS.find(x=>x[0]===o.k)||SEASONS[0],up=occDates(today(),120);
-  app.innerHTML=`<h1 class="h2">🎨 Quản trị giao diện</h1><p class="lead">Giao diện theo mùa và dịp lễ chỉ đổi màu sắc, đầu trang và lời chào. Tiến độ, bố cục và cách học của người dùng giữ nguyên. Người học không đổi được; thay đổi áp dụng ngay cho mọi người đang dùng app (đã đăng nhập claude.ai).</p>
+  app.innerHTML=`<h1 class="h2">🎨 Quản trị giao diện</h1><p class="lead">Giao diện theo mùa và dịp lễ chỉ đổi màu sắc, đầu trang và lời chào. Tiến độ, bố cục và cách học của người dùng giữ nguyên. Người học không đổi được; thay đổi áp dụng ngay cho mọi người đang dùng app.</p>
   ${ADM.msg?`<div class="expl ${/✓/.test(ADM.msg)?'ok':'bad'}">${esc(ADM.msg)}</div>`:''}
   <section class="pbox"><h3>Đang dùng: ${cur[2]} ${esc(cur[1])}</h3><form class="pform row" id="smForm"><input type="text" id="smIn" maxlength="140" value="${esc(o.msg||'')}" placeholder="Lời chào riêng (để trống = dùng lời chào có sẵn của giao diện)"><button class="btn pri">Lưu lời chào</button></form>
    ${o.k?`<p style="margin:10px 0 0"><button class="btn" data-sset="">Về giao diện mặc định</button></p>`:''}</section>
@@ -2523,6 +2576,82 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
  .pav.frm::before,.pav.frm::after,.pav .fx,.pav .fx::before,.pav .fx::after,.rchip,.rchip::after,.pseal,.pseal::after,.rkp::after,.rk .rks,.rk .rks::after,.rkray,.rkcf i,.rkbig,.rkbig::after,.pcrn,.rkcrn{animation:none!important}
  .pav .sp::before,.pav .sp::after,.pav.fr-ev-tinh .fo,.pav.fr-ev-tinh .fo2{opacity:.9;transform:none}.rkcf{display:none}.rkuc{transition:none}}
 
+/* ===== (2.0) Trang Cài đặt: giọng đọc, tốc độ, hiển thị ===== */
+.stg{display:grid;gap:16px;max-width:1000px}
+.stc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad,16px);padding:16px 18px 18px;box-shadow:var(--sh1);min-width:0}
+.stc>h2{font-size:18.5px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.sth{font-size:15px;font-weight:700;margin:20px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sth small{font-weight:500;color:var(--mute);font-size:12.5px}
+.stplay{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,var(--redbg),color-mix(in srgb,var(--gold) 9%,var(--card)));border:1px solid color-mix(in srgb,var(--red) 16%,var(--line))}
+.stpb{width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer;box-shadow:0 10px 20px -10px var(--red);padding:0;transition:transform .12s}
+.stpb:active{transform:scale(.94)}.stpb svg{width:26px;height:26px;margin-left:3px}
+.stpb.on{animation:stpul 1.1s ease-in-out infinite}
+@keyframes stpul{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
+.stst{min-width:0;flex:1}
+.stsz{font-size:21px;font-weight:700;line-height:1.35;word-break:break-word}
+.stsp{color:var(--red);font-size:14px;margin-top:2px}
+.stsv{color:var(--mute);font-size:13px;margin-top:1px}
+.stpx{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stmini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.stmini:hover{border-color:var(--red);color:var(--red)}
+.stnow{font-size:13.5px;color:var(--mute);margin:10px 2px 0;line-height:1.5}.stnow b{color:var(--ink)}.stnow .ok{color:var(--jade);font-weight:600}
+.strt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.strt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;min-height:58px}
+.strt button b{font-size:16.5px;font-weight:800;line-height:1.1}.strt button small{font-size:11.5px;color:var(--mute);font-weight:600;white-space:nowrap}
+.strt button:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.strt button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 16px -10px var(--red)}.strt button.on small{color:rgba(255,255,255,.88)}
+.strng{display:flex;align-items:center;gap:10px;margin-top:12px}
+.strng>span{font-size:18px;flex:none}
+.strng input[type=range]{flex:1;min-width:0;accent-color:var(--red);height:32px;margin:0}
+.strng output{min-width:66px;text-align:center;font-weight:800;font-size:17px;color:var(--red);background:var(--redbg);border-radius:11px;padding:6px 8px;flex:none}
+.stvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:720px){.stvl{grid-template-columns:minmax(0,1fr)}}
+.stv{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;min-height:60px;min-width:0}
+.stv:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.stv.on{border-color:var(--red);background:var(--redbg);box-shadow:inset 0 0 0 1px var(--red)}
+.stv .rd{width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mute) 55%,transparent);flex:none;display:grid;place-items:center}
+.stv.on .rd{border-color:var(--red)}.stv.on .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.stv .vav{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none;background:var(--bg)}
+.stv .vt{flex:1;min-width:0}.stv .vt b{display:block;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.stv .vt small{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.vtag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--bg);color:var(--mute);border:1px solid var(--line);line-height:1.4}
+.vtag.nat{background:color-mix(in srgb,var(--gold) 18%,var(--card));color:color-mix(in srgb,var(--gold) 55%,var(--ink));border-color:transparent}
+.vtag.f{background:light-dark(#fff0f6,#3a1a28);color:light-dark(#c2255c,#f783ac);border-color:transparent}
+.vtag.m{background:light-dark(#e7f5ff,#14283a);color:light-dark(#1864ab,#74c0fc);border-color:transparent}
+.vtag.wn{background:var(--goldbg);color:color-mix(in srgb,var(--gold) 60%,var(--ink));border-color:transparent}
+.stv .vpl{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--red);background:var(--card)}
+.stv .vpl svg{width:14px;height:14px;margin-left:2px}
+.stv.on .vpl{background:var(--red);border-color:var(--red);color:#fff}
+.stmore{grid-column:1/-1;justify-self:start}
+.stempty{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:12px;background:var(--goldbg);font-size:14px}
+details.sthelp{border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-top:12px;background:var(--bg)}
+details.sthelp summary{font-weight:700;cursor:pointer;font-size:14.5px}
+details.sthelp ul{margin:8px 0 2px;padding-left:20px;font-size:14px;line-height:1.55}details.sthelp li+li{margin-top:5px}
+.stgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.stgrid{grid-template-columns:minmax(0,1fr)}}
+.strow{display:flex;flex-direction:column;gap:7px;margin:0 0 14px}.strow:last-child{margin-bottom:0}.strow>span{font-size:14px;font-weight:600;color:var(--mute)}
+.stseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.stseg button{border:0;background:none;border-radius:10px;padding:8px 6px;font:inherit;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;min-height:42px}
+.stseg button.on{background:var(--card);color:var(--red);box-shadow:var(--sh1)}
+.stc .stnote{font-size:13px;color:var(--mute);margin:12px 0 0}
+.stsum{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stsum li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 10px;border-radius:10px;background:var(--bg)}.stsum li span{color:var(--mute)}.stsum li b{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== (2.0) Quản trị trên menu phía trên (chỉ quản trị viên) ===== */
+.hadm{display:none}
+.tabs a.tadm{margin-left:auto;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);opacity:1}
+.tabs a.tadm:hover{background:rgba(255,255,255,.24)}
+.tabs a.tadm.on{background:#fff;color:var(--red);box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.pmi.pmadm{background:color-mix(in srgb,var(--gold) 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
+.pmi.pmadm:hover,.pmi.pmadm.on{background:color-mix(in srgb,var(--gold) 24%,var(--card))}
+@media(max-width:760px){
+ .hadm:not([hidden]){display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:19px;line-height:1;text-decoration:none;flex:none;color:#fff}
+ .hadm.on{background:#fff;border-color:#fff}
+ .stc{padding:14px 14px 16px}
+ .stplay{padding:12px;gap:12px;align-items:flex-start}.stpb{width:52px;height:52px}.stsz{font-size:19px}
+ .strt{gap:5px}.strt button{min-height:54px;padding:7px 0 6px}.strt button b{font-size:15px}.strt button small{font-size:10.5px}
+}
+@media(max-width:380px){.strt button small{font-size:9.5px;letter-spacing:-.02em}}
+
 </style>
 <script src="fb.js?v=60b93980"></script>
 <style>
@@ -2562,10 +2691,10 @@ select,input[type=text],input[type=search],input[type=email],input[type=password
     else if(SAFARI)show(ICON+'<div style="flex:1;padding-right:18px"><b>Thêm HanyuPro vào màn hình chính</b><span class="s">Bấm '+SHARE+' Chia sẻ bên dưới › <b style="display:inline">Thêm vào MH chính</b>.</span></div>','ios');
   },4000)}}
 </script>
-<script>{const V='2.0.0-beta.11+58321532';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+<script>{const V='2.0.0-beta.12+af373ee0';let busy=0;const chk=()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{busy=0;if(o&&o.v&&o.v!==V){let d='';try{d=sessionStorage.getItem('hp-upd');sessionStorage.setItem('hp-upd',o.v)}catch(e){}if(d!==o.v)location.reload()}}).catch(()=>{busy=0})};
 addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,30*60e3)}</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
-<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.11 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
+<div id="betaBar" style="position:fixed;left:8px;bottom:8px;z-index:90;background:#5f3dc4;color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 16px)">β BETA 2.0.0-beta.12 · bản thử nghiệm, tiến độ lưu riêng <a href="../" style="color:#ffd43b">Mở bản chính</a></div>
 </body>
 </html>
