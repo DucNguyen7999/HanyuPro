@@ -1,4 +1,4 @@
-const CN='hpb-d596b6f8c1',CORE=['./','index.html','data.json','hw.js','fb.js?v=60b93980','logo.svg','manifest.webmanifest','apple-touch-icon.png?v=4c6208c8','icon-192.png?v=4f4211d9','icon-512.png?v=097f694b'];
+const CN='hpb-94c26cdbc1',CORE=['./','index.html','data.json','hw.js','fb.js?v=60b93980','logo.svg','manifest.webmanifest','apple-touch-icon.png?v=4c6208c8','icon-192.png?v=4f4211d9','icon-512.png?v=097f694b'];
 // (2.0) chỉ dùng cache của chính bản này (không lẫn cache bản chính/beta), tải mới bỏ qua cache HTTP khi cài
 const mine=req=>caches.open(CN).then(c=>c.match(req)),mineAny=req=>caches.open(CN).then(c=>c.match(req,{ignoreSearch:true}));
 const SC=new URL('./',location).pathname;
