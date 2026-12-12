@@ -7,6 +7,13 @@
  "background_color": "#fbf7f0",
  "theme_color": "#c62f22",
  "lang": "vi",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://ducnguyen7999.github.io/HanyuPro/manifest.webmanifest",
+   "id": "https://ducnguyen7999.github.io/HanyuPro/"
+  }
+ ],
  "icons": [
   {
    "src": "icon-192.png?v=44e16539",
