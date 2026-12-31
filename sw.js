@@ -1,4 +1,4 @@
-const CN='hp-f65a95264a',CORE=['./','index.html','data.json','hw.js','fb.js?v=60b93980','logo.svg','manifest.webmanifest','apple-touch-icon.png?v=cce9f851','icon-192.png?v=44e16539','icon-512.png?v=6c768084'];
+const CN='hp-213df420e6',CORE=['./','index.html','data.json','hw.js','fb.js?v=60b93980','logo.svg','manifest.webmanifest','apple-touch-icon.png?v=cce9f851','icon-192.png?v=44e16539','icon-512.png?v=6c768084'];
 // (2.0) chỉ dùng cache của chính bản này (không lẫn cache bản chính/beta), tải mới bỏ qua cache HTTP khi cài
 // (2.4.1) nét chữ: cache riêng SN (đổi tên chỉ khi dữ liệu nét đổi) nên không phải tải lại mỗi bản mới
 const SP=CN.startsWith('hpb-')?'hpbs-':'hps-',SN=SP+'1b207b1f34',SF=["strokes/s0.json", "strokes/s1.json", "strokes/s10.json", "strokes/s11.json", "strokes/s12.json", "strokes/s13.json", "strokes/s14.json", "strokes/s15.json", "strokes/s2.json", "strokes/s3.json", "strokes/s4.json", "strokes/s5.json", "strokes/s6.json", "strokes/s7.json", "strokes/s8.json", "strokes/s9.json"],NT=3000;
